@@ -25,7 +25,7 @@
     "lint:css": "stylelint \"**/*.{css,astro}\"",
     "lint:knip": "knip",
     "format": "prettier --write .",
-    "prepare": "if [ -e .git ] && [ -z \"$CI\" ] && [ \"$LEFTHOOK\" != 0 ]; then lefthook install; fi",
+    "postinstall": "node -e \"const e=process.env;if(require('fs').existsSync('.git')&&!e.CI&&e.LEFTHOOK!=='0')require('child_process').execSync('yarn lefthook install',{stdio:'inherit'})\"",
     "lint:secrets": "sh scripts/gitleaks.sh range",
     "lint:commits": "commitlint --from f5e146e661fccca7fd74a38f094cc5071e834a43 --to HEAD"
   },
