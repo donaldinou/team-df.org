@@ -1,0 +1,47 @@
+// PROVISIONAL: every string below is a placeholder until the content phase.
+// French is the source of truth: the `Dictionary` type is derived from it and
+// `en.ts` must satisfy that type (a missing or extra key is a compile error).
+// `{name}` style placeholders are filled in by `interpolate()`.
+export const fr = {
+  site: {
+    name: 'Team [*DF*]',
+    description: 'Site de la team [*DF*], en construction.',
+  },
+  nav: {
+    label: 'Navigation principale',
+    home: 'Accueil',
+    placeholderOne: 'Page à venir',
+    placeholderTwo: 'Autre page à venir',
+  },
+  skipLink: 'Aller au contenu',
+  language: {
+    label: 'Langue',
+    fr: 'Français',
+    en: 'English',
+  },
+  theme: {
+    label: 'Thème',
+    auto: 'Auto',
+    light: 'Clair',
+    dark: 'Sombre',
+  },
+  motion: {
+    label: 'Animations',
+    on: 'Activées',
+    off: 'Désactivées',
+  },
+  footer: {
+    line: '© {year} {name}',
+  },
+  home: {
+    title: 'Accueil',
+    underConstruction: 'Site en construction.',
+  },
+  notFound: {
+    title: 'Page introuvable',
+    text: 'Cette page n’existe pas ou a été déplacée.',
+    back: 'Retour à l’accueil',
+  },
+};
+
+export type Dictionary = typeof fr;
