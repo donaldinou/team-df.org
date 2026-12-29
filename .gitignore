@@ -1,51 +1,54 @@
-# --- Configuration sensible (identifiants MySQL, hash/clé du site) ---
-# Utiliser conf.inc.php.example comme modèle
+# Dependencies and package manager
+node_modules/
+.yarn/cache
+.yarn/install-state.gz
+.pnp.*
+
+# Build output and generated files
+dist/
+.astro/
+.generated/
+.wrangler/
+.dev.vars
+
+# Test, coverage and report output
+coverage/
+test-results/
+playwright-report/
+.lighthouseci/
+vitest-benchmark*.json
+benchmark-results/
+
+# Local agent and tooling state (never committed)
+.worktrees/
+.agents/
+.kiro/settings/
+.history/
+
+# Editor and OS junk
+.idea/
+.project
+.settings/
+*.code-workspace
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Environment files (keep only the example)
+.env
+.env.*
+!.env.example
+
+# Legacy 1.x local leftovers.
+# The 1.x site is gone from the tree, but a developer checkout may still hold
+# untracked 1.x files (database credentials, uploads, DB dumps). Keeping these
+# rules makes sure they can never be committed to the public repository.
 /conf.inc.php
-
-# --- Fichiers envoyés par les utilisateurs ---
-# On garde les dossiers et leurs index.html (protection contre le listing)
-/upload/**
-!/upload/
-!/upload/**/
-!/upload/**/index.html
-# Icônes du dossier upload (fournies avec le CMS)
-!/upload/*.gif
-
-# --- Sauvegardes de base de données (générées depuis l'admin) ---
+/upload/
 /Backup/
 /modules/Admin/Backup/
 *.sql.gz
 *.sql.bak
 *.bak
 *.dump
-
-# --- Cache, logs, fichiers temporaires ---
-/cache/
-/tmp/
-*.log
-*.tmp
-*.swp
-*~
-.DS_Store
-Thumbs.db
-
-# --- Dépendances et outils ---
-/vendor/
-/node_modules/
-
-# --- IDE ---
-.history/
-.idea/
-.vscode/
-.project
-.settings/
-.buildpath
-*.sublime-*
-nbproject/
-
-# --- Environnement local ---
-.env
-.env.*
-*.local.php
-.htpasswd
-*.code-workspace

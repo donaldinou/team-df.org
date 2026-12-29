@@ -1,1 +1,0 @@
-user_id 	prenom 	age 	sexe 	ville 	photo 	motherboard 	cpu 	ram 	typeram 	video 	resolution 	son 	casque 	ecran 	souris 	clavier 	connexion 	modem 	branche 	system 	pref_1 	pref_2 	pref_3 	pref_4 	pref_5 	level

@@ -1,3 +1,0 @@
-Victoire(s);408;;#80C65A
-Nul(s);37;true;#76A4FB
-Defaite(s);204;true;#FF0000

@@ -1,0 +1,8 @@
+Archived sources for a future SVG redraw, never published.
+Format: new name <- original path @ commit
+
+favicon.ico <- favicon.ico @ f5e146e661fccca7fd74a38f094cc5071e834a43
+favicon-images.ico <- images/favicon.ico @ f5e146e661fccca7fd74a38f094cc5071e834a43
+logodf.jpg <- images/logodf.jpg @ f5e146e661fccca7fd74a38f094cc5071e834a43
+head_logo.jpg <- themes/disney_family_v02/images/head_logo.jpg @ f5e146e661fccca7fd74a38f094cc5071e834a43
+df_logo.png <- modules/News/images/df_logo.png @ f5e146e661fccca7fd74a38f094cc5071e834a43
