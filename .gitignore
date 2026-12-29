@@ -48,3 +48,4 @@ nbproject/
 .env.*
 *.local.php
 .htpasswd
+*.code-workspace
