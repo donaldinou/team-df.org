@@ -1,0 +1,88 @@
+body
+{ 
+font-family: verdana, Tahoma, serif;
+font-size: 10px;
+color: #ffffff;
+background-color: #000000;
+background-image: url(images/bg.jpg);
+background-repeat: repeat-x;
+margin:0px;
+padding: 0px;
+}
+
+textarea
+{
+background-color: #ffffff;
+font-family: Verdana, Tahoma, sans-serif; 
+font-size: 9px;
+color: #2e2e2e;
+border-color : #2e2e2e;
+border-style: solid; 
+border-top-width: 1px; 
+border-right-width: 1px; 
+border-bottom-width: 1px; 
+border-left-width: 1px; 
+text-indent : 2px;
+}
+
+input
+{
+background-color: #ffffff;
+font-family: Verdana, Tahoma, sans-serif; 
+font-size: 9px;
+color: #2e2e2e;
+border-color : #2e2e2e;
+border-style: solid; 
+border-top-width: 1px; 
+border-right-width: 1px; 
+border-bottom-width: 1px; 
+border-left-width: 1px; 
+text-indent : 2px;
+margin: 0px;
+}
+
+select 
+{
+background-color: #ffffff;
+font-family: Verdana, Tahoma, sans-serif; 
+font-size: 9px;
+color: #2e2e2e;
+}
+
+.checkbox
+{
+background-color: #121212;
+border: none;
+}
+
+td, th
+{ 
+font-size: 10px;
+}
+
+p
+{
+margin: 0px;
+}
+
+a img
+{
+border: 0px;
+}
+
+.contenu_colonnes
+{
+padding-top: 10px;
+padding-bottom: 10px;
+padding-left: 5px;
+padding-right: 5px;
+}
+
+
+.contenu_news
+{
+padding-top: 10px;
+padding-left: 20px;
+padding-right: 20px;
+padding-bottom: 0px;
+}

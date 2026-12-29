@@ -1,0 +1,42 @@
+body		{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #FFFFFF; FONT-SIZE: 11px; scrollbar-face-color: #666666; scrollbar-track-color: White; scrollbar-arrow-color: #333333; scrollbar-shadow-color: Navy; scrollbar-3dlight-color: #999999; scrollbar-darkshadow-color: Black;buttonface: #333333;}
+TD		{FONT-FAMILY: Arial, Helvetica, sans-serif; FONT-SIZE: 11px;}
+P		{FONT-FAMILY: Arial, Helvetica, sans-serif; FONT-SIZE: 11px;}
+DIV		{FONT-FAMILY: Arial, Helvetica, sans-serif; FONT-SIZE: 11px;}
+INPUT		{FONT-FAMILY: Arial, Helvetica, sans-serif; FONT-SIZE: 10px;}
+TEXTAREA	{FONT-FAMILY: Arial, Helvetica, sans-serif; FONT-SIZE: 10px;}
+FORM		{FONT-FAMILY: Arial, Helvetica, sans-serif; FONT-SIZE: 10px;}
+SELECT		{FONT-FAMILY: Arial, Helvetica, sans-serif; FONT-SIZE: 10px;}
+A:link		{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #CCCCCC; FONT-SIZE: 11px; TEXT-DECORATION: none; BACKGROUND: none;  font-variant : normal; }
+A:active	{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #CCCCCC; FONT-SIZE: 11px; TEXT-DECORATION: none; BACKGROUND: none;  font-variant : normal; }
+A:visited	{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #CCCCCC; FONT-SIZE: 11px; TEXT-DECORATION: none; BACKGROUND: none;  font-variant : normal; }
+A:hover		{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #FFFFFF; FONT-SIZE: 11px; TEXT-DECORATION: none; BACKGROUND: none;  font-variant : normal; }
+.note           {FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #FF9900; FONT-SIZE: 10px; FONT-WEIGHT: bold; TEXT-DECORATION: none; BACKGROUND: none;}
+.title		{FONT-FAMILY: Verdana, Geneva, Arial, Helvetica, sans-serif; COLOR: #FFFFFF; FONT-SIZE: 11px; FONT-WEIGHT: bold; TEXT-DECORATION: none; BACKGROUND: none;}
+.storytitle	{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #FFFFFF; FONT-SIZE: 11px; FONT-WEIGHT: bold; TEXT-DECORATION: none; BACKGROUND: none;}
+.boxtitle	{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #FFFFFF; FONT-SIZE: 12px; FONT-WEIGHT: bold; TEXT-DECORATION: none; font-variant : normal; BACKGROUND: none;}
+.option		{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #FFFFFF; FONT-SIZE: 11px; FONT-WEIGHT: bold; TEXT-DECORATION: none; BACKGROUND: none;}
+.storycat	{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #FFFFFF; FONT-SIZE: 11px; FONT-WEIGHT: bold; TEXT-DECORATION: underline; BACKGROUND: none;}
+.tiny		{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #FFFFFF; FONT-SIZE: 10px; FONT-WEIGHT: normal; TEXT-DECORATION: none; BACKGROUND: none;}
+.slogan		{COLOR: #FFFFFF; TEXT-DECORATION: none; BACKGROUND: none;  font : bold small-caps 12px Arial, Helvetica, sans-serif; }
+.content	{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #FFFFFF; FONT-SIZE: 11px; BACKGROUND: none;}
+.boxcontent	{FONT-FAMILY: Arial, Helvetica, sans-serif; COLOR: #FFFFFF; FONT-SIZE: 11px; BACKGROUND: none;}
+
+
+HR{
+COLOR: #CCCCCC;
+HEIGHT: 1px;
+}
+
+
+.blocktitre {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #000000;
+	font-weight: bold;
+	font-style: normal;
+}
+.texte {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #FFFFFF;
+}

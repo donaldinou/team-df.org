@@ -1,0 +1,5 @@
+<FilesMatch "\.(pl|cgi|py|php|php3|php4|php5|phtml?|shtml?)$">
+deny from all
+</FilesMatch>
+
+RemoveHandler .php .php1 .php2 .php3 .php4 .html .htm .phtml .shtml .pl .cgi .js .c .exe

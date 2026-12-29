@@ -1,0 +1,50 @@
+# --- Configuration sensible (identifiants MySQL, hash/clé du site) ---
+# Utiliser conf.inc.php.example comme modèle
+/conf.inc.php
+
+# --- Fichiers envoyés par les utilisateurs ---
+# On garde les dossiers et leurs index.html (protection contre le listing)
+/upload/**
+!/upload/
+!/upload/**/
+!/upload/**/index.html
+# Icônes du dossier upload (fournies avec le CMS)
+!/upload/*.gif
+
+# --- Sauvegardes de base de données (générées depuis l'admin) ---
+/Backup/
+/modules/Admin/Backup/
+*.sql.gz
+*.sql.bak
+*.bak
+*.dump
+
+# --- Cache, logs, fichiers temporaires ---
+/cache/
+/tmp/
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- Dépendances et outils ---
+/vendor/
+/node_modules/
+
+# --- IDE ---
+.history/
+.idea/
+.vscode/
+.project
+.settings/
+.buildpath
+*.sublime-*
+nbproject/
+
+# --- Environnement local ---
+.env
+.env.*
+*.local.php
+.htpasswd

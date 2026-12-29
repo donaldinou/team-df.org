@@ -1,0 +1,13 @@
+# Development version:
+* Tue Aug 11 2009 DUCK Donald <donald_duck@team-df.org> v0.0.1:
+- Add:        Plugin architecture
+- Add:        Initial functions
+- Add:        Initial Model/Controller
+
+* Mon Aug 17 2009 DUCK Donald <donald_duck@team-df.org> v0.0.2:
+- Add:        PoC architecture plugin
+- Add:        Tabbed config style
+- Add:        functions main() and view()
+
+# Beta version:
+* Tue Aug 11 2009 DUCK Donald <donald_duck@team-df.org> v0.1.0:

@@ -1,0 +1,45 @@
+<?php
+define("_DEFY","Match Request");
+define("_IAGREE","I agree");
+define("_IDESAGREE","I disagree");
+define("_NONICK","Please enter your nick!");
+define("_NOCLAN","Please enter your clan name!");
+define("_BADMAIL","Invalid email address!");
+define("_NOICQ","Please enter your instant messenger address!");
+define("_NICK","Nick");
+define("_CLAN","Clan");
+define("_COUNTRY","Country");
+define("_GAME","Game");
+define("_MAIL","Email");
+define("_ICQMSN","Messenger");
+define("_CHANIRC","IrC Channel");
+define("_WEBSITE","Website");
+define("_THE","The");
+define("_AT","@");
+define("_DATE","Date");
+define("_HOUR","Hour");
+define("_SERVER","Server");
+define("_TYPE","Type");
+define("_MAP","Map");
+define("_COMMENT","Comment");
+define("_SEND","Send");
+define("_MATCH","Match");
+define("_BACK","Back");
+define("_SENDMAIL","Match request was successfully sent");
+define("_NEWDEFY","sent a new match request :");
+
+define("_NOENTRANCE","Sorry you have no permission to access this page");
+define("_ZONEADMIN","This zone is reserved for the Admin, sorry...");
+define("_TRANSFERT","Add this next match");
+define("_DELETEMATCH","You are about to remove the match request of");
+define("_CONFIRM","Continue?");
+define("_REMOVE","Remove");
+define("_DEFIEDELETE","Match Request was successfully removed.");
+define("_DEFIETRANSFERT","Match was successfully added.");
+define("_EDITPREF","Modify Preferences");
+define("_MAILAVERT","Be notified via email");
+define("_INBOXAVERT","Be notified via private message");
+define("_CHARTE","Charter");
+define("_PREFUPDATE","Preferences was successfully modified.");
+define("_NODEFY","No match request in the database");
+?>

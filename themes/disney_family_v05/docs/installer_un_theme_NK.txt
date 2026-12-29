@@ -1,0 +1,7 @@
+Installer un thème Nuked Klan c' est très simple.
+
+.Tout d' abord décompressez l' archive du thème que vous avez téléchargé. Vous devriez avoir un dossier avec à l' intérieur 3 fichiers comme ceci : theme.php / style.css / color.php
+
+.Connectez vous à votre FTP et dans le dossier "Themes" transferez le dossier que vous avez décompressé.
+
+C' est tout, vous n' avez plus qu' à sélectionner votre thème dans les préférences général

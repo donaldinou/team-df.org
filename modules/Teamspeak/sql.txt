@@ -1,0 +1,22 @@
+INSERT INTO `phoenixc-dft`.`dft_config` (
+`name` ,
+`value` 
+)
+VALUES (
+'idactivets', '1'
+);
+
+
+INSERT INTO `phoenixc-dft`.`dft_config` (
+`name` ,
+`value` 
+)
+VALUES (
+'tsdisplaymod', '0'
+), (
+'istsviewerimage', 'false'
+);
+
+ALTER TABLE `dft_teamspeak` ADD `idtsviewer` VARCHAR( 16 ) NULL ;
+
+ALTER TABLE `dft_teamspeak` ADD INDEX ( `idtsviewer` ) ;

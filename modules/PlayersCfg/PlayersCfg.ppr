@@ -1,0 +1,425 @@
+[Config]
+Relative path=1
+Compilator.SaveAll=0
+Compilator.Capture=0
+Compilator.HideOutput=0
+Compilator.LogType=0
+DefaultCPIndex=0
+LogtoEnd=1
+DontOpen=0
+FileFormat=0
+[Project tree]
+PlayersCfg
+	+PlayersCfg
+		+etc
+			etc\modules.xml
+		+ini
+			bin\index.html
+			ini\constants.ini.php
+		+using
+			+libdf
+				+ini
+					using\libdf\ini\libdf.ini.php
+					using\libdf\ini\index.html
+				+html
+					+img
+						+black
+							using\libdf\html\img\black\tab-bg.png
+						using\libdf\html\img\ajax-loader.gif
+						using\libdf\html\img\index.html
+					+css
+						using\libdf\html\css\index.html
+						using\libdf\html\css\dfstyle.black.css
+					+js
+						using\libdf\html\js\index.html
+						using\libdf\html\js\ajaxtabs.js
+						using\libdf\html\js\jquery-1.3.2.min.js
+						using\libdf\html\js\dflibscripts.js
+				-helper
+					using\libdf\helper\index.html
+				+lib
+					using\libdf\misc\index.html
+					using\libdf\lib\functions.php
+					using\libdf\lib\zipFunctions.php
+				+class
+					+history
+						using\libdf\class\history\History.class.php
+					+files
+						using\libdf\class\files\Upload.class.php
+						using\libdf\class\files\HttpFiles.class.php
+						using\libdf\class\files\Fileinfo.class.php
+					+zip
+						using\libdf\class\zip\ZipArchive.class.php
+						using\libdf\class\zip\ZipExtract.class.php
+						using\libdf\class\zip\ZipFile.class.php
+					+collection
+						using\libdf\class\collection\PcfgSubmenus.class.php
+						using\libdf\class\collection\PcfgMenus.class.php
+						using\libdf\class\collection\arrayList.class.php
+						using\libdf\class\collection\Users.class.php
+						using\libdf\class\collection\PcfgCommandsPlayers.class.php
+						using\libdf\class\collection\PcfgCommands.class.php
+						using\libdf\class\collection\index.html
+						using\libdf\class\collection\Games.class.php
+						using\libdf\class\collection\arrayListDatabase.class.php
+						using\libdf\class\collection\Teams.class.php
+					-string
+						using\libdf\class\string\StringBuilder.class.php
+					+controllers
+						using\libdf\class\controllers\Meta.controller.php
+						using\libdf\class\controllers\PlayersCfg.controller.php
+					+model
+						using\libdf\class\model\Meta.model.php
+						using\libdf\class\model\ConfigCS.model.php
+						using\libdf\class\model\PcfgSubmenu.model.php
+						using\libdf\class\model\PcfgMenu.model.php
+						using\libdf\class\model\PcfgCommandPlayers.model.php
+						using\libdf\class\model\PcfgCommand.model.php
+						using\libdf\class\model\User.model.php
+						using\libdf\class\model\UserDetails.model.php
+						using\libdf\class\model\index.html
+						using\libdf\class\model\Game.model.php
+						using\libdf\class\model\Team.model.php
+					+parser
+						using\libdf\class\parser\ParseFile.class.php
+						using\libdf\class\parser\ParseUserconfig.class.php
+						using\libdf\class\parser\ParseConfig.class.php
+					+pagination
+						using\libdf\class\pagination\index.html
+						using\libdf\class\pagination\TrailingLayout.class.php
+						using\libdf\class\pagination\Paginated.class.php
+						using\libdf\class\pagination\PageLayout.class.php
+						using\libdf\class\pagination\NukedLayout.class.php
+						using\libdf\class\pagination\DoubleBarLayout.class.php
+					+misc
+						using\libdf\class\misc\help.class.php
+						using\libdf\class\misc\cookie.class.php
+						using\libdf\class\misc\index.html
+						using\libdf\class\misc\scriptingerror.class.php
+					+database
+						using\libdf\class\database\PDO_sqlite.class.php
+						using\libdf\class\database\index.html
+						using\libdf\class\database\PDO_mysql.class.php
+						using\libdf\class\database\PDO.class.php
+						using\libdf\class\database\PDO_pgsql.class.php
+						using\libdf\class\database\PDOStatement_mysql.class.php
+						using\libdf\class\database\PDOStatement_sqlite.class.php
+						using\libdf\class\database\PDOStatement_pgsql.class.php
+					-simpelxml
+						using\libdf\class\index.html
+						using\libdf\class\SimpleXml\Makefile
+						using\libdf\class\SimpleXml\IsterXmlSimpleXMLImpl.php
+						using\libdf\class\SimpleXml\IsterXmlNode.php
+						using\libdf\class\SimpleXml\IsterLoggerStd.php
+						using\libdf\class\SimpleXml\IsterXmlExpatNonValid.php
+						using\libdf\class\SimpleXml\IsterLogger.php
+						using\libdf\class\SimpleXml\IsterXmlExpatDumper.php
+						using\libdf\class\SimpleXml\index.html
+						using\libdf\class\SimpleXml\IsterXmlExpat.php
+						using\libdf\class\SimpleXml\IsterSimpleXMLElement.php
+						using\libdf\class\SimpleXml\IsterObjectChecker.php
+						using\libdf\class\SimpleXml\IsterObject.php
+				using\libdf\index.html
+				using\libdf\licence
+				using\libdf\changelog
+				using\libdf\authors
+				using\libdf\libdf.lib.php
+			using\index.html
+		+html
+			+files
+				-blok
+				+index
+					html\files\index\view.html.php
+					html\files\index\main.html.php
+					html\files\index\header.html.php
+					html\files\index\footer.html.php
+					html\files\index\edit.html.php
+					html\files\index\upload.html.php
+				+admin
+					html\files\admin\main.html.php
+					html\files\admin\header.html.php
+					html\files\admin\footer.html.php
+					html\files\admin\edit.html.php
+					html\files\admin\delete.html.php
+			-docs
+			+css
+				html\css\index.html
+				html\css\module_playerscfg.css
+			-img
+				html\img\index.html
+			-js
+				html\js\index.html
+				html\js\module_playerscfg.js
+			html\index.html
+		+lang
+			lang\english.lang.php
+			lang\french.lang.php
+			lang\index.html
+		+sql
+			sql\base.sql
+		admin.php
+		blok.php
+		index.html
+		index.php
+		install.php
+		changelog
+[Open project files]
+0=ini\constants.ini.php
+1=..\server\blok.php
+2=..\fiche\admin.php
+3=..\fiche\blok.php
+4=..\teamspeak\index.php
+5=..\teamspeak\admin.php
+6=..\teamspeak\blok.php
+7=..\block_leader.php
+8=..\server\index.php
+9=html\files\index\edit.html.php
+10=using\libdf\class\parser\ParseFile.class.php
+11=index.php
+12=using\libdf\lib\functions.php
+13=using\libdf\class\controllers\Meta.controller.php
+14=using\libdf\class\model\PcfgMenu.model.php
+15=using\libdf\class\model\Meta.model.php
+16=using\libdf\class\model\PcfgSubmenu.model.php
+17=using\libdf\class\model\PcfgCommand.model.php
+18=using\libdf\class\collection\PcfgMenus.class.php
+19=using\libdf\libdf.lib.php
+20=using\libdf\class\collection\PcfgSubmenus.class.php
+21=sql\base.sql
+22=using\libdf\ini\libdf.ini.php
+23=html\css\module_playerscfg.css
+24=using\libdf\class\model\User.model.php
+25=using\libdf\class\collection\Users.class.php
+26=using\libdf\class\pagination\TrailingLayout.class.php
+27=using\libdf\class\pagination\Paginated.class.php
+28=using\libdf\class\pagination\PageLayout.class.php
+29=using\libdf\class\pagination\NukedLayout.class.php
+30=using\libdf\html\css\dfstyle.black.css
+31=using\libdf\class\model\UserDetails.model.php
+32=changelog
+33=using\libdf\html\js\dflibscripts.js
+34=html\files\index\header.html.php
+35=html\files\index\view.html.php
+36=html\files\index\main.html.php
+37=html\files\index\upload.html.php
+38=admin.php
+39=html\files\admin\main.html.php
+40=using\libdf\class\zip\ZipArchive.class.php
+41=using\libdf\class\zip\ZipExtract.class.php
+42=using\libdf\class\zip\ZipFile.class.php
+43=html\files\admin\header.html.php
+44=html\files\admin\footer.html.php
+45=using\libdf\class\files\HttpFiles.class.php
+46=using\libdf\class\files\Fileinfo.class.php
+47=using\libdf\class\files\Upload.class.php
+48=using\libdf\class\model\PcfgCommandPlayers.model.php
+49=using\libdf\class\collection\PcfgCommandsPlayers.class.php
+50=using\libdf\class\controllers\PlayersCfg.controller.php
+51=using\libdf\class\collection\PcfgCommands.class.php
+52=using\libdf\class\collection\arrayList.class.php
+53=html\files\admin\delete.html.php
+54=using\libdf\class\model\Game.model.php
+55=using\libdf\class\collection\Games.class.php
+56=using\libdf\class\collection\arrayListDatabase.class.php
+57=lang\english.lang.php
+58=lang\french.lang.php
+59=using\libdf\class\collection\Teams.class.php
+60=using\libdf\class\model\Team.model.php
+61=using\libdf\class\database\PDOStatement_mysql.class.php
+62=html\files\index\footer.html.php
+63=using\libdf\class\history\History.class.php
+[Selected Project Files]
+Main=
+Selected=using\libdf\class\history\History.class.php
+[ini\constants.ini.php]
+TopLine=47
+Caret=22,67
+[..\server\blok.php]
+TopLine=254
+Caret=1,1
+[..\fiche\admin.php]
+TopLine=238
+Caret=2,272
+[..\fiche\blok.php]
+TopLine=1
+Caret=1,1
+[..\teamspeak\index.php]
+TopLine=211
+Caret=1,1
+[..\teamspeak\admin.php]
+TopLine=35
+Caret=15,40
+[..\teamspeak\blok.php]
+TopLine=1
+Caret=1,1
+[..\block_leader.php]
+TopLine=1
+Caret=1,1
+[..\server\index.php]
+TopLine=44
+Caret=2,44
+[html\files\index\edit.html.php]
+TopLine=14
+Caret=7,52
+[using\libdf\class\parser\ParseFile.class.php]
+TopLine=3
+Caret=5,20
+[index.php]
+TopLine=10
+Caret=49,38
+[using\libdf\lib\functions.php]
+TopLine=251
+Caret=2,258
+[using\libdf\class\controllers\Meta.controller.php]
+TopLine=15
+Caret=6,46
+[using\libdf\class\model\PcfgMenu.model.php]
+TopLine=61
+Caret=2,100
+[using\libdf\class\model\Meta.model.php]
+TopLine=1
+Caret=38,38
+[using\libdf\class\model\PcfgSubmenu.model.php]
+TopLine=39
+Caret=21,70
+[using\libdf\class\model\PcfgCommand.model.php]
+TopLine=23
+Caret=24,64
+[using\libdf\class\collection\PcfgMenus.class.php]
+TopLine=1
+Caret=3,8
+[using\libdf\libdf.lib.php]
+TopLine=1
+Caret=27,20
+[using\libdf\class\collection\PcfgSubmenus.class.php]
+TopLine=1
+Caret=3,8
+[sql\base.sql]
+TopLine=79
+Caret=3,117
+[using\libdf\ini\libdf.ini.php]
+TopLine=1
+Caret=26,6
+[html\css\module_playerscfg.css]
+TopLine=1
+Caret=2,4
+[using\libdf\class\model\User.model.php]
+TopLine=141
+Caret=17,155
+[using\libdf\class\collection\Users.class.php]
+TopLine=125
+Caret=38,139
+[using\libdf\class\pagination\TrailingLayout.class.php]
+TopLine=1
+Caret=7,6
+[using\libdf\class\pagination\Paginated.class.php]
+TopLine=104
+Caret=21,110
+[using\libdf\class\pagination\PageLayout.class.php]
+TopLine=1
+Caret=3,14
+[using\libdf\class\pagination\NukedLayout.class.php]
+TopLine=1
+Caret=7,7
+[using\libdf\html\css\dfstyle.black.css]
+TopLine=1
+Caret=3,9
+[using\libdf\class\model\UserDetails.model.php]
+TopLine=1
+Caret=211,1
+[changelog]
+TopLine=1
+Caret=42,10
+[using\libdf\html\js\dflibscripts.js]
+TopLine=1
+Caret=22,14
+[html\files\index\header.html.php]
+TopLine=1
+Caret=30,20
+[html\files\index\view.html.php]
+TopLine=22
+Caret=117,51
+[html\files\index\main.html.php]
+TopLine=1
+Caret=45,25
+[html\files\index\upload.html.php]
+TopLine=1
+Caret=4,1
+[admin.php]
+TopLine=11
+Caret=22,13
+[html\files\admin\main.html.php]
+TopLine=1
+Caret=55,29
+[using\libdf\class\zip\ZipArchive.class.php]
+TopLine=261
+Caret=1,1
+[using\libdf\class\zip\ZipExtract.class.php]
+TopLine=615
+Caret=1,1
+[using\libdf\class\zip\ZipFile.class.php]
+TopLine=18
+Caret=30,24
+[html\files\admin\header.html.php]
+TopLine=1
+Caret=8,15
+[html\files\admin\footer.html.php]
+TopLine=1
+Caret=1,1
+[using\libdf\class\files\HttpFiles.class.php]
+TopLine=50
+Caret=5,50
+[using\libdf\class\files\Fileinfo.class.php]
+TopLine=302
+Caret=27,341
+[using\libdf\class\files\Upload.class.php]
+TopLine=2106
+Caret=55,2106
+[using\libdf\class\model\PcfgCommandPlayers.model.php]
+TopLine=41
+Caret=7,41
+[using\libdf\class\collection\PcfgCommandsPlayers.class.php]
+TopLine=1
+Caret=3,8
+[using\libdf\class\controllers\PlayersCfg.controller.php]
+TopLine=108
+Caret=18,108
+[using\libdf\class\collection\PcfgCommands.class.php]
+TopLine=1
+Caret=2,5
+[using\libdf\class\collection\arrayList.class.php]
+TopLine=30
+Caret=24,30
+[html\files\admin\delete.html.php]
+TopLine=1
+Caret=8,1
+[using\libdf\class\model\Game.model.php]
+TopLine=204
+Caret=3,245
+[using\libdf\class\collection\Games.class.php]
+TopLine=27
+Caret=23,38
+[using\libdf\class\collection\arrayListDatabase.class.php]
+TopLine=1
+Caret=15,4
+[lang\english.lang.php]
+TopLine=1
+Caret=34,5
+[lang\french.lang.php]
+TopLine=1
+Caret=36,5
+[using\libdf\class\collection\Teams.class.php]
+TopLine=1
+Caret=31,24
+[using\libdf\class\model\Team.model.php]
+TopLine=101
+Caret=33,101
+[using\libdf\class\database\PDOStatement_mysql.class.php]
+TopLine=313
+Caret=16,329
+[html\files\index\footer.html.php]
+TopLine=1
+Caret=1,1
+[using\libdf\class\history\History.class.php]
+TopLine=17
+Caret=64,30

@@ -1,0 +1,56 @@
+Toute la documentation Nuked Klan sur:
+http://docs.nuked-klan.org/
+http://nk.gamez.solexine.fr/
+
+
+-------------------
+Modifier les images
+-------------------
+
+La modification des thèmes de Nuked-klan est conseillée bien sûr, ne serait-ce pour que vos sites ne se ressemblent pas tous comme deux gouttes d'eaux.
+
+La 1ère partie est la modification des images de ce thème, ouvrez le repertoire images de votre thème, vous y trouverez toutes les images de votre thème, pour la plus part au format jpg ou gif.
+A partir de ces images vous pourrez les modifier pour en obtenir des originales, correspodant à votre site. Pour les modifier vous pouvez utiliser de nombreux logiciels dans le style de photoshop, The Gimp, Paint Shop pro etc … pour lesquels vous trouverez des aides sur le net.
+
+---------------------
+Modifier les couleurs
+---------------------
+
+La 2éme partie est les $bgcolors, editez le fichier colors.php de votre thème. vous y touverez ce genre de code :
+
+$bgcolor1 = "#EEEEEE";
+$bgcolor2 = "#000000";
+$bgcolor3 = "#0E1831";
+$bgcolor4 = "#0E1831";
+
+A ce niveau il vous suffit de changer le code couleur html comme par exemple #000000 qui correspond au noir.
+
+-----------------
+Modifier le style
+-----------------
+
+La 3éme partie concerne le fichier style.css qui contient les fonts, les couleurs et la taille des ecriture mais aussi celle des champs de texte ou encore la barre (scrollbar) de internet explorer. Editez ce fichier avec le bloc note par exemple, la encore vous changer essentielement la couleur mais aussi la taille et eventuellement le type de caractére.
+
+Voila c'est a peut prés tout, en modifiant cela vous aurez un thème assez different de l'original, vous pouvez également modifier la structure qui se trouve dans theme.php mais là, mieux vaut s'y connaître au moin en html.
+
+------------------------------
+Modifier le nom de votre thème
+------------------------------
+
+Vous l'aurez remarqué chaque thème porte un nom !
+
+Mais il peut arriver que vous soyez obligé d'en créer un doublon, car vous jouez sur différent jeux par exemple.
+
+--> Comment est définit le nom de votre thème:
+
+Le nom d'un théme est définit par le nom que porte le dossier qui le contient. Si par exemple, votre dossier s'appelle “coucou-bouh”, alors il sera affiché dans NK comme s'appelant “coucou-bouh”.
+
+--> Modifier le nom du thème : la pratique:
+
+Changer le nom du dossier ne suffit pas ! En effet, si vous avez déjà edité votre fichier theme.php, vous avez peut-être remarqué que certaines url contenaient également le nom de votre thème favoris. Il vous faut donc modifier ces noms aussi.
+
+--> Modifier le nom du thème : l'astuce:
+
+Devoir lire des centaines de lignes d'un code qu'on ne comprend pas est souvent trés saoulant, mais ne vous inquiètez pas il existe un moyen bien plus simple et plus rapide que devoir se “taper” la lecture complète d'un code pour ce genre de modification.
+
+Pour allez plus vite, vous pouvez tout simplement utiliser la fonction Remplacer par, fonction que vous pouvez retrouver dans la plupart des éditeurs de code ou encore des éditeurs de texte comme le Bloc-note par exemple.

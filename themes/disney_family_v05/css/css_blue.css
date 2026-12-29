@@ -1,0 +1,40 @@
+a:link, a.span:link
+{
+color: #ffffff;
+text-decoration: none;
+}
+
+a:visited, a.span:visited
+{
+color: #ffffff;
+text-decoration: none;
+}
+
+a:hover, a.span:hover
+{
+color : #0a9d9e;
+text-decoration: none;
+}
+
+a:active, a.span:active
+{
+color: #ffffff;
+text-decoration: none;
+}
+
+a:focus, a.span:focus
+{
+-moz-outline-style: none;
+}
+
+a
+{
+	font-family: verdana, Tahoma, serif;
+	font-size: 10px; 
+}
+
+a.span
+{
+	font-size:12px;
+	font-weight:bold;
+}
