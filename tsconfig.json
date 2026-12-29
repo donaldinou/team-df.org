@@ -5,7 +5,13 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": [".astro/types.d.ts", "astro.config.ts", "config/**/*", "scripts/**/*", "src/**/*"],
+  "include": [
+    ".astro/types.d.ts",
+    "astro.config.ts",
+    "config/**/*",
+    "scripts/**/*",
+    "src/**/*"
+  ],
   "exclude": [
     "node_modules",
     ".worktrees",
