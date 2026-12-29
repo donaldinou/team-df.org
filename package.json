@@ -24,11 +24,16 @@
     "lint:format": "prettier --check .",
     "lint:css": "stylelint \"**/*.{css,astro}\"",
     "lint:knip": "knip",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "prepare": "if [ -e .git ] && [ -z \"$CI\" ] && [ \"$LEFTHOOK\" != 0 ]; then lefthook install; fi",
+    "lint:secrets": "sh scripts/gitleaks.sh range",
+    "lint:commits": "commitlint --from f5e146e661fccca7fd74a38f094cc5071e834a43 --to HEAD"
   },
   "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.5.3",
@@ -37,6 +42,7 @@
     "eslint-plugin-jsx-a11y-x": "0.2.1",
     "globals": "17.15.1",
     "knip": "6.59.0",
+    "lefthook": "2.3.3",
     "postcss-html": "2.0.1",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",

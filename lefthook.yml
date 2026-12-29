@@ -1,0 +1,26 @@
+# Git hooks. Skip one hook for a single commit with LEFTHOOK_EXCLUDE=<name>.
+commit-msg:
+  commands:
+    commitlint:
+      run: yarn commitlint --edit {1}
+
+pre-commit:
+  parallel: true
+  commands:
+    prettier:
+      glob: '*.{js,mjs,ts,astro,css,json,md,yml,yaml,html}'
+      run: yarn prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    eslint:
+      glob: '*.{js,mjs,ts,astro}'
+      run: yarn eslint --max-warnings=0 --no-warn-ignored {staged_files}
+    stylelint:
+      glob: '*.{css,astro}'
+      run: yarn stylelint --allow-empty-input {staged_files}
+    gitleaks:
+      run: sh scripts/gitleaks.sh staged
+
+pre-push:
+  commands:
+    typecheck:
+      run: yarn typecheck

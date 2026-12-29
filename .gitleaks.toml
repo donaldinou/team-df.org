@@ -1,0 +1,3 @@
+# Extend the default gitleaks rules. Add an allowlist entry only with a written reason.
+[extend]
+useDefault = true
