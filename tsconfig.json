@@ -10,7 +10,8 @@
     "astro.config.ts",
     "config/**/*",
     "scripts/**/*",
-    "src/**/*"
+    "src/**/*",
+    "vitest.config.ts"
   ],
   "exclude": [
     "node_modules",

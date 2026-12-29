@@ -19,6 +19,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro check && tsc --noEmit",
+    "test": "vitest run --coverage",
+    "test:unit": "vitest run --project unit",
+    "test:property": "vitest run --project property",
+    "test:quick": "vitest run",
+    "bench": "vitest bench --run",
     "lint": "yarn lint:js && yarn lint:format && yarn lint:css && yarn lint:knip",
     "lint:js": "eslint --max-warnings=0 .",
     "lint:format": "prettier --check .",
@@ -36,6 +41,7 @@
     "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
     "@tailwindcss/vite": "4.3.5",
+    "@vitest/coverage-v8": "5.1.2",
     "astro": "7.5.3",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
@@ -52,6 +58,7 @@
     "stylelint-config-tailwindcss": "1.0.1",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0"
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
   }
 }

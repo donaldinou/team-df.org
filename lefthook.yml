@@ -24,3 +24,5 @@ pre-push:
   commands:
     typecheck:
       run: yarn typecheck
+    test:
+      run: yarn test:quick
