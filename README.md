@@ -16,7 +16,7 @@ The following items are **PROVISIONAL** and marked as such in the code:
 - the Lighthouse budgets (`lighthouserc.json`);
 - the visual baselines (`e2e/__screenshots__/`).
 
-The license file is pending: the repository owner adds `LICENSE` (the `license` field of `package.json` already says MIT).
+The source code is released under the [MIT license](LICENSE). The site content, the logo, the mascot illustrations and the Team DF brand are not covered by it: all rights reserved.
 
 ## Requirements
 
@@ -152,7 +152,6 @@ These are GitHub and Cloudflare settings. The repository does not change them.
 - [ ] Add branch protection on `2.x` that requires the `ci-ok` status check. It is the only status to require.
 - [ ] Leave the CodeQL default setup off: `ci.yml` already runs CodeQL, and the two would conflict.
 - [ ] Enable the dependency graph and code scanning if they are off (the dependency review and CodeQL jobs need them).
-- [ ] Add the `LICENSE` file (MIT is declared in `package.json`).
 - [ ] Decide the content, the final design and the provisional items listed at the top of this file.
 - [ ] Prepare the DNS cutover with [docs/runbooks/dns-cutover.md](docs/runbooks/dns-cutover.md). Mail must keep working.
 
