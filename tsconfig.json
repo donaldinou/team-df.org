@@ -8,6 +8,7 @@
   "include": [
     ".astro/types.d.ts",
     "astro.config.ts",
+    "commitlint.config.test.ts",
     "config/**/*",
     "e2e/**/*",
     "playwright.config.ts",
