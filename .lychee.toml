@@ -1,0 +1,20 @@
+# lychee link checker. Runs from compose.tools.yaml with the build output mounted at
+# /work/dist (yarn links = offline, yarn links:external = also checks other websites).
+
+# Absolute links of the site (canonical, hreflang, sitemap, llms.txt, Open Graph) are
+# verified against the build, not against the production server that may not serve it yet.
+remap = ["^https://www\\.team-df\\.org/?(.*)$ file:///work/dist/$1"]
+# Root-relative links such as /en/ resolve inside the build output.
+root_dir = "/work/dist"
+# A directory link must have an index.html (matches Astro's directory output).
+index_files = ["index.html"]
+include_fragments = "anchor-only"
+# .well-known/security.txt is in a dot directory.
+hidden = true
+no_progress = true
+
+# External links only (links:external): be patient with flaky servers, and treat
+# rate limiting (429) as reachable.
+max_retries = 3
+retry_wait_time = 2
+accept = ["200..=299", "429"]

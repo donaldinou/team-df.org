@@ -66,7 +66,7 @@ COPY config/ ./config/
 COPY src/lib/ ./src/lib/
 COPY src/i18n/ ./src/i18n/
 COPY e2e/ ./e2e/
-COPY playwright.config.ts tsconfig.json ./
+COPY playwright.config.ts lighthouserc.json tsconfig.json ./
 USER pwuser
 HEALTHCHECK NONE
 CMD ["yarn", "playwright", "test"]

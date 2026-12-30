@@ -81,3 +81,32 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+  lychee:
+    # lychee v0.25.0 (official image). Offline: local files only, no network at all.
+    image: &lychee-image lycheeverse/lychee:0.25.0@sha256:8ee9f98d9812310c5b20b14b8f805df0360acce988ea3cb50fcb3a6a8505643f
+    user: &lychee-user '${HOST_UID:-1000}:${HOST_GID:-1000}'
+    command: ['--config', '/work/.lychee.toml', '--offline', '/work/dist']
+    environment: &lychee-env
+      HOME: /tmp
+    volumes: &lychee-volumes
+      - './dist:/work/dist:ro'
+      - './.lychee.toml:/work/.lychee.toml:ro'
+    network_mode: none
+    read_only: true
+    tmpfs: &lychee-tmpfs
+      - /tmp
+    cap_drop: &lychee-caps
+      - ALL
+    security_opt: &lychee-secopt
+      - no-new-privileges:true
+  lychee-external:
+    # Same checker with network access, for the links to other websites (yarn links:external).
+    image: *lychee-image
+    user: *lychee-user
+    command: ['--config', '/work/.lychee.toml', '/work/dist']
+    environment: *lychee-env
+    volumes: *lychee-volumes
+    read_only: true
+    tmpfs: *lychee-tmpfs
+    cap_drop: *lychee-caps
+    security_opt: *lychee-secopt

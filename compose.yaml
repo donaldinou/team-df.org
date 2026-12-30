@@ -66,5 +66,6 @@ services:
       - ./e2e/__screenshots__:/app/e2e/__screenshots__
       - ./playwright-report:/app/playwright-report
       - ./test-results:/app/test-results
+      - ./.lighthouseci:/app/.lighthouseci
 volumes:
   node_modules:
