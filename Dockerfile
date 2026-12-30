@@ -76,6 +76,17 @@ LABEL org.opencontainers.image.title="team-df.org preview" \
       org.opencontainers.image.description="Static Team [*DF*] site served by unprivileged nginx with the production security headers" \
       org.opencontainers.image.source="https://github.com/donaldinou/team-df.org" \
       org.opencontainers.image.licenses="MIT"
+# The upstream image is rebuilt rarely (1.30.6, October) while Alpine publishes security
+# fixes for nginx, OpenSSL, BusyBox and others in between: apply them, so the Trivy gate of
+# ci.yml (HIGH and CRITICAL with a fix) measures this image and not the age of its base.
+# The base stays pinned by digest; this layer is the only moving part. The image pins nginx
+# and four dynamic modules to one exact version, and the modules (from nginx.org, not in
+# the Alpine repository) require that exact nginx: this site loads none of them, so they
+# are removed, which also unblocks the nginx upgrade and drops libxml2 and libxslt.
+USER root
+RUN apk del --no-cache nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-module-xslt \
+    && sed -i 's/^nginx=.*$/nginx/' /etc/apk/world \
+    && apk upgrade --no-cache
 COPY docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /app/.generated/nginx/ /etc/nginx/snippets/
 COPY --from=build /app/dist/ /usr/share/nginx/site/
