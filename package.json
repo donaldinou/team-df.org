@@ -24,7 +24,7 @@
     "test:property": "vitest run --project property",
     "test:quick": "vitest run",
     "bench": "vitest bench --run --project \"unit (bench)\" --reporter=verbose",
-    "lint": "yarn lint:js && yarn lint:format && yarn lint:css && yarn lint:knip",
+    "lint": "yarn lint:js && yarn lint:format && yarn lint:css && yarn lint:knip && yarn lint:consistency",
     "lint:js": "eslint --max-warnings=0 .",
     "lint:format": "prettier --check .",
     "lint:css": "stylelint \"**/*.{css,astro}\"",
@@ -48,7 +48,8 @@
     "lhci": "mkdir -p e2e/__screenshots__ playwright-report test-results .lighthouseci && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm test yarn lhci:run",
     "lhci:run": "CHROME_PATH=$(node -p \"require('@playwright/test').chromium.executablePath()\") node node_modules/@lhci/cli/src/cli.js autorun",
     "links": "COMPOSE_IGNORE_ORPHANS=true docker compose -f compose.tools.yaml run --rm lychee",
-    "links:external": "COMPOSE_IGNORE_ORPHANS=true docker compose -f compose.tools.yaml run --rm lychee-external"
+    "links:external": "COMPOSE_IGNORE_ORPHANS=true docker compose -f compose.tools.yaml run --rm lychee-external",
+    "lint:consistency": "node scripts/check-consistency.ts"
   },
   "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
   "devDependencies": {
