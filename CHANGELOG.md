@@ -21,6 +21,8 @@ The history of the 1.x site (the Nuked-Klan 1.7.7 PHP portal) is not listed here
 - **pages:** Add placeholder home, bilingual 404 and SEO endpoints
 - **security:** Generate _headers and nginx snippets in the build
 - **deploy:** Add wrangler config for Workers Static Assets
+- **release:** Add git-cliff changelog, trailer rule and release helper
+- **supply-chain:** Add license policy check and audit scripts
 
 ### Removed
 
@@ -30,5 +32,6 @@ The history of the 1.x site (the Nuked-Klan 1.7.7 PHP portal) is not listed here
 
 - **style:** Use animation longhands so the scroll reveal runs
 - **build:** Bundle cookie so the prerender step ignores hoisting
+- **docker:** Apply Alpine security fixes in the runtime image
 
 
