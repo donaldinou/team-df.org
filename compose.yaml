@@ -2,6 +2,7 @@
 # does not become the compose project name. Ports are published on 127.0.0.1 only.
 #   dev      Astro dev server with HMR:        docker compose up dev
 #   preview  production-like nginx, same headers: docker compose up -d --wait preview
+#   test     Playwright image, runs the browser tests against preview: yarn test:e2e
 name: team-df
 services:
   dev:
@@ -37,5 +38,33 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+  test:
+    build:
+      context: .
+      target: e2e
+    depends_on:
+      preview:
+        condition: service_healthy
+    # Share the network namespace of preview: the browser then reaches it at
+    # http://localhost:8080, a "potentially trustworthy" origin. On http://preview:8080
+    # Chromium ignores Cross-Origin-Opener-Policy and logs a console error.
+    network_mode: 'service:preview'
+    environment:
+      BASE_URL: http://localhost:8080
+      HOME: /tmp
+    # Same uid as the host user so snapshots and reports are not owned by root.
+    user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+    init: true
+    # Chromium needs more shared memory than the container default.
+    ipc: host
+    tmpfs:
+      - /tmp
+    # Only outputs are mounted: the sources are baked into the image, so a stale
+    # checkout cannot leak into a run. Create the folders first (yarn test:e2e does),
+    # otherwise Docker creates them as root.
+    volumes:
+      - ./e2e/__screenshots__:/app/e2e/__screenshots__
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
 volumes:
   node_modules:

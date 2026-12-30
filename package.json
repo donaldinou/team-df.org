@@ -42,7 +42,9 @@
     "cf:dev": "WRANGLER_SEND_METRICS=false wrangler dev --env staging --port 8787",
     "lint:docker": "COMPOSE_IGNORE_ORPHANS=true docker compose -f compose.tools.yaml run --rm hadolint",
     "docker:build": "docker compose build",
-    "docker:preview": "docker compose up -d --wait preview"
+    "docker:preview": "docker compose up -d --wait preview",
+    "test:e2e": "mkdir -p e2e/__screenshots__ playwright-report test-results && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm test",
+    "test:e2e:update": "mkdir -p e2e/__screenshots__ playwright-report test-results && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm test yarn playwright test --project 'visual-*' --update-snapshots"
   },
   "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
   "devDependencies": {
@@ -53,6 +55,7 @@
     "@eslint/js": "10.0.1",
     "@fast-check/vitest": "0.6.2",
     "@fontsource-variable/inter": "6.0.1",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "4.3.5",
     "@types/culori": "4.0.1",
     "@types/node": "24.19.5",
@@ -62,7 +65,9 @@
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "eslint-plugin-jsx-a11y-x": "0.2.1",
+    "eslint-plugin-playwright": "2.12.3",
     "fast-check": "5.0.1",
+    "fast-xml-parser": "5.12.2",
     "globals": "17.15.1",
     "html-validate": "11.30.0",
     "knip": "6.59.0",

@@ -9,6 +9,8 @@
     ".astro/types.d.ts",
     "astro.config.ts",
     "config/**/*",
+    "e2e/**/*",
+    "playwright.config.ts",
     "scripts/**/*",
     "src/**/*",
     "src/pages/.well-known/**/*",

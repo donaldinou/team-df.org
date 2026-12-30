@@ -1,5 +1,6 @@
 import js from '@eslint/js';
 import astro from 'eslint-plugin-astro';
+import playwright from 'eslint-plugin-playwright';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -46,6 +47,10 @@ export default tseslint.config(
       // JSX element type in .astro files, so every callback return is flagged.
       '@typescript-eslint/no-unsafe-return': 'off',
     },
+  },
+  {
+    ...playwright.configs['flat/recommended'],
+    files: ['e2e/**/*.ts'],
   },
   {
     // Classic scripts served as is from public/ run in the browser.

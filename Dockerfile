@@ -3,6 +3,7 @@
 #   deps     production and development dependencies (yarn install --immutable)
 #   dev      Astro dev server with HMR (sources come from the compose bind mount)
 #   build    astro build + header generation, output in /app/dist and /app/.generated
+#   e2e      Playwright image with the test sources (compose service `test`)
 #   runtime  unprivileged nginx serving dist/ with the same security headers as production
 # The last stage is the default target: `docker build .` produces the runtime image.
 #
@@ -42,6 +43,33 @@ CMD ["yarn", "astro", "dev", "--host", "0.0.0.0"]
 FROM deps AS build
 COPY --chown=node:node . .
 RUN yarn build
+
+FROM mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199 AS e2e
+# The image tag must equal the @playwright/test version (checked by scripts/check-consistency.ts):
+# the browsers baked into the image are the ones that exact version drives.
+# The compose service runs this stage with the host uid; only the output folders are mounted.
+ENV LEFTHOOK=0 \
+    CI=1 \
+    COREPACK_HOME=/opt/corepack \
+    COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
+    ASTRO_TELEMETRY_DISABLED=1
+# The image ships Yarn 1 as /usr/local/bin/yarn, which would collide with the Corepack shim.
+RUN rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg \
+    && npm install --global corepack@0.37.0 \
+    && corepack enable \
+    && mkdir /app /opt/corepack
+WORKDIR /app
+COPY package.json yarn.lock .yarnrc.yml ./
+RUN yarn install --immutable \
+    && yarn cache clean
+COPY config/ ./config/
+COPY src/lib/ ./src/lib/
+COPY src/i18n/ ./src/i18n/
+COPY e2e/ ./e2e/
+COPY playwright.config.ts tsconfig.json ./
+USER pwuser
+HEALTHCHECK NONE
+CMD ["yarn", "playwright", "test"]
 
 FROM nginxinc/nginx-unprivileged:1.30.6-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS runtime
 LABEL org.opencontainers.image.title="team-df.org preview" \
