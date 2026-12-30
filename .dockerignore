@@ -24,6 +24,10 @@ CHANGELOG.md
 .env
 .env.*
 *.log
+# Untracked leftovers of the old Nuked-Klan checkout: conf.inc.php holds database credentials.
+conf.inc.php
+upload
+modules
 # The Dockerfile and compose files do not need to be in the context.
 Dockerfile
 .dockerignore
