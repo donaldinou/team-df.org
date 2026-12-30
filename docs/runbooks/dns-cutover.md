@@ -105,11 +105,11 @@ The 12 **Keep** records (rows 4 to 6, 8, 13 to 18, 20 and 21) are 3 MX, 1 SPF, 2
 
 ### 4.1 Record-by-record comparison against both nameserver sets
 
-Cloudflare answers for its assigned nameservers even while the zone is Pending (if it does not, wait a few minutes after the import). Put the two Cloudflare nameservers into `CF_NS`. Save the names to check, one `name type` pair per line, in `checks.txt` (a scratch file outside the repository):
+Cloudflare answers for its assigned nameservers even while the zone is Pending (if it does not, wait a few minutes after the import). Put the two Cloudflare nameservers into `CF_NS`. Save the names to check, one `name type` pair per line, in `checks.txt` (a scratch file outside the repository). An optional third field keeps only the answer lines that contain it. It is used once, on the apex `TXT`: OVH publishes two TXT records there, the SPF record and the OVH-only marker `4|www.team-df.org` (row 9) that is deliberately not copied, so the line is compared on the SPF record alone:
 
 ```text
 team-df.org MX
-team-df.org TXT
+team-df.org TXT v=spf1
 ovhmo380906-selector1._domainkey.team-df.org CNAME
 ovhmo380906-selector2._domainkey.team-df.org CNAME
 mail.team-df.org CNAME
@@ -132,11 +132,11 @@ www.tournois.team-df.org A
 
 ```sh
 CF_NS="first.ns.cloudflare.com second.ns.cloudflare.com"   # the two names shown by Cloudflare
-while read -r name type; do
+while read -r name type filter; do
   [ -n "$name" ] || continue
-  ref=$(dig +norec +short "$name" "$type" @dns10.ovh.net | sort)
+  ref=$(dig +norec +short "$name" "$type" @dns10.ovh.net | grep -F -- "$filter" | sort)
   for ns in ns10.ovh.net $CF_NS; do
-    got=$(dig +norec +short "$name" "$type" @"$ns" | sort)
+    got=$(dig +norec +short "$name" "$type" @"$ns" | grep -F -- "$filter" | sort)
     if [ "$got" = "$ref" ]; then echo "same  $name $type @$ns"; else echo "DIFF  $name $type @$ns"; fi
   done
 done < checks.txt
@@ -144,11 +144,11 @@ done < checks.txt
 
 Expected result:
 
-- Rows 1 to 10 of `checks.txt` (all the mail records): `same` everywhere. **Any `DIFF` there blocks the switch**: fix the Cloudflare record.
+- Rows 1 to 10 of `checks.txt` (all the mail records, the apex `TXT` compared on its SPF record): `same` everywhere. **Any `DIFF` there blocks the switch**: fix the Cloudflare record. The marker `4|www.team-df.org` does not count: it is filtered out of that line, and a plain `dig +short TXT team-df.org @dns10.ovh.net` still shows both records at OVH.
 - `team-df.org A` and `www.team-df.org A`: `DIFF` is expected (OVH answers the old address, Cloudflare answers its proxy addresses or nothing yet).
 - The dropped names (`audio` to `www.tournois`): the OVH servers still answer, the Cloudflare servers must answer nothing. A `DIFF` is expected, and an answer from Cloudflare is a mistake to delete.
 
-To compare TTLs too, repeat with `dig +norec +noall +answer` and read the second column.
+The loop compares values, not TTLs. To compare TTLs too, repeat with `dig +norec +noall +answer` and read the second column: 86400 for every kept record except the SPF record, which is 600.
 
 ## 5. Cutover window
 
