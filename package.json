@@ -32,7 +32,12 @@
     "format": "prettier --write .",
     "postinstall": "node -e \"const e=process.env;if(require('fs').existsSync('.git')&&!e.CI&&e.LEFTHOOK!=='0')require('child_process').execSync('yarn lefthook install',{stdio:'inherit'})\"",
     "lint:secrets": "sh scripts/gitleaks.sh range",
-    "lint:commits": "commitlint --from f5e146e661fccca7fd74a38f094cc5071e834a43 --to HEAD"
+    "lint:commits": "commitlint --from f5e146e661fccca7fd74a38f094cc5071e834a43 --to HEAD",
+    "test:dist": "node scripts/check-dist.ts dist",
+    "validate:html:structure": "html-validate \"dist/**/*.html\"",
+    "validate:html:nu": "docker compose -f compose.tools.yaml run --rm vnu",
+    "validate:html": "yarn validate:html:structure && yarn validate:html:nu",
+    "verify": "yarn lint && yarn typecheck && yarn test && yarn build && yarn test:dist && yarn validate:html"
   },
   "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
   "devDependencies": {
@@ -54,8 +59,10 @@
     "eslint-plugin-jsx-a11y-x": "0.2.1",
     "fast-check": "5.0.1",
     "globals": "17.15.1",
+    "html-validate": "11.30.0",
     "knip": "6.59.0",
     "lefthook": "2.3.3",
+    "parse5": "8.1.1",
     "postcss": "8.5.35",
     "postcss-html": "2.0.1",
     "prettier": "3.10.3",

@@ -38,20 +38,15 @@ const isHome = path === '/';
             {t.nav.home}
           </a>
         </li>
-        {/* PROVISIONAL: placeholders, not links, until the pages exist. */}
+        {/* PROVISIONAL: placeholders, not links, until the pages exist.
+           aria-disabled is not used: the Nu validator rejects it on a span (generic role). */}
         <li>
-          <span
-            aria-disabled="true"
-            class="text-fg-muted inline-flex items-center"
-          >
+          <span class="text-fg-muted inline-flex items-center">
             {t.nav.placeholderOne}
           </span>
         </li>
         <li>
-          <span
-            aria-disabled="true"
-            class="text-fg-muted inline-flex items-center"
-          >
+          <span class="text-fg-muted inline-flex items-center">
             {t.nav.placeholderTwo}
           </span>
         </li>

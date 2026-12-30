@@ -16,10 +16,46 @@ services:
       GIT_CONFIG_VALUE_0: '*'
     # The worktree's .git file points to the common git dir by absolute path, so both
     # must be mounted read-only at their real host paths (scripts/gitleaks.sh exports them).
+    # Compose interpolates the whole file for every service, so these variables cannot be
+    # required (`:?`) without breaking the other services: the placeholder default does not
+    # exist and create_host_path is false, so running without the wrapper fails at once.
     volumes:
-      - '${REPO_DIR:?run through scripts/gitleaks.sh}:${REPO_DIR}:ro'
-      - '${GIT_COMMON_DIR:?run through scripts/gitleaks.sh}:${GIT_COMMON_DIR}:ro'
-    working_dir: '${REPO_DIR}'
+      - type: bind
+        source: '${REPO_DIR:-/run-through-scripts-gitleaks-sh}'
+        target: '${REPO_DIR:-/run-through-scripts-gitleaks-sh}'
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: '${GIT_COMMON_DIR:-/run-through-scripts-gitleaks-sh}'
+        target: '${GIT_COMMON_DIR:-/run-through-scripts-gitleaks-sh}'
+        read_only: true
+        bind:
+          create_host_path: false
+    working_dir: '${REPO_DIR:-/}'
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+  vnu:
+    # Nu Html Checker (https://github.com/validator/validator). The project publishes
+    # one rolling "latest" release and no version tags: the digest is the pin.
+    image: ghcr.io/validator/validator:latest@sha256:4bf1a4d1f44dc2cd5efc1ac7c411c701e7dc60f44d6bb36f2e05162128cddc3a
+    user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+    # Replace the image's default command (a server) with a one-shot CLI run.
+    # --Werror turns warnings into failures. CSS is not checked: the validator
+    # predates @property, @view-transition and animation-timeline, which Tailwind
+    # v4 and motion.css use on purpose.
+    entrypoint: ['java', '-jar', '/vnu.jar']
+    command: ['--skip-non-html', '--Werror', '/work/dist']
+    environment:
+      HOME: /tmp
+    volumes:
+      - './dist:/work/dist:ro'
     network_mode: none
     read_only: true
     tmpfs:

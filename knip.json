@@ -4,7 +4,8 @@
     "src/pages/**/*.{astro,ts}",
     "src/pages/.well-known/*.ts",
     "scripts/**/*.ts",
-    "config/**/*.ts"
+    "config/**/*.ts",
+    ".htmlvalidate.mjs"
   ],
   "project": ["**/*.{ts,mjs,astro,css}"]
 }
