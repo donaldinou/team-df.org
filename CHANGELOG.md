@@ -33,5 +33,8 @@ The history of the 1.x site (the Nuked-Klan 1.7.7 PHP portal) is not listed here
 - **style:** Use animation longhands so the scroll reveal runs
 - **build:** Bundle cookie so the prerender step ignores hoisting
 - **docker:** Apply Alpine security fixes in the runtime image
+- **hooks:** Expose hooks:install so knip sees lefthook in every run
+- **scripts:** Ignore compose orphans in the gitleaks and vnu runs
+- **lint:** Generate Astro types before the typed ESLint run
 
 
