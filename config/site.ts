@@ -16,7 +16,12 @@ export const SITE_NAMES: Readonly<Record<Locale, string>> = {
   en: TEAM_NAME,
 };
 
-/** Other names of the team, used in structured data. */
+/**
+ * PROVISIONAL other names of the team, sent as `alternateName` in the JSON-LD
+ * of every page. The owner agreed that "Disney Family" may be cited as the
+ * original name in prose, not that it is asserted to search engines, and has
+ * raised copyright concerns about it: decide in the content phase.
+ */
 export const ALTERNATE_NAMES = ['Duck Family', 'Disney Family'] as const;
 
 export const REPOSITORY_URL = 'https://github.com/donaldinou/team-df.org';

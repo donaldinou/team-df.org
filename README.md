@@ -11,6 +11,7 @@ The following items are **PROVISIONAL** and marked as such in the code:
 - design token values (palette, in `src/styles/tokens.css`);
 - the Inter Variable font (`@fontsource-variable/inter`, OFL-1.1);
 - `public/favicon.svg` and `public/og-default.png`;
+- the alternate names of the team in the structured data (`ALTERNATE_NAMES` in `config/site.ts`, includes "Disney Family");
 - site descriptions and navigation labels (`src/i18n/`);
 - the Lighthouse budgets (`lighthouserc.json`);
 - the visual baselines (`e2e/__screenshots__/`).
