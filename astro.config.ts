@@ -33,5 +33,10 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     build: { assetsInlineLimit: 0 },
+    // The prerender bundle is written to dist/ and resolves its bare imports from
+    // the root node_modules. Astro needs cookie 2.x, but another dependency tree
+    // (@lhci/cli -> express) can hoist cookie 0.x there, which has no named exports.
+    // Bundling it removes the dependency on how packages are hoisted.
+    resolve: { noExternal: ['cookie'] },
   },
 });
