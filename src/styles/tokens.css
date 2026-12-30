@@ -1,59 +1,71 @@
 /*
- * Design tokens.
- * PROVISIONAL: values not decided. The direction (sand tones, duck-yellow
- * accent) is validated, the exact values are not. Only the token names and the
- * contrast rules are meant to stay (see tokens.contrast.test.ts).
+ * Design tokens: palette "dune" (warm cream sand, duck yellow, rust-brown
+ * links). The values come from design/mascot/palettes/dune.json, and
+ * tokens.palette.test.ts fails when one of them drifts.
  *
- * Components use the SEMANTIC tokens (--color-surface, --color-fg, ...), which
- * switch with the colour scheme through light-dark(). Yellow is a fill with
- * dark text (--color-accent + --color-accent-fg), never text on sand.
- * One exception is pending an owner decision: the link token uses the duck
- * ramp as TEXT on sand (duck-700 on light, duck-300 on dark). It passes the
- * AA contrast test but breaks that rule. The owner either accepts yellow link
- * text or links move to the sand or ink scale (underlined), with yellow kept
- * for fills.
+ * Components use the SEMANTIC tokens, which switch with the colour scheme
+ * through light-dark(). The names kept from the foundation, with the dune role
+ * they carry:
+ *   surface = ui.bg                 surface-raised = ui.surface
+ *   fg = ui.text                    fg-muted = ui.text-muted
+ *   border = ui.border              control-border = ui.border-strong
+ *   link = ui.link                  accent = ui.accent
+ *   accent-fg = ui.on-accent        focus = ui.focus-ring
+ * New names: surface-alt = ui.bg-alt, surface-overlay = ui.surface-raised,
+ * focus-inverse = ui.focus-ring-inverse. Every other ui.* role keeps its name.
+ *
+ * Yellow is a fill with dark text (--color-accent + --color-accent-fg), never
+ * text on sand: links use the rust brown (light) and the pale yellow (dark)
+ * and stay underlined. tokens.contrast.test.ts holds the rule.
  *
  * src/lib/contrast.ts reads this file: every --color-* declaration must sit in
  * :root or @theme and be a colour, var(--x) or light-dark(a, b) of those.
  */
 @theme static {
-  /* Primitive scales */
-  --color-sand-50: #faf6ee;
-  --color-sand-100: #f3ecdc;
-  --color-sand-200: #e7dcc3;
-  --color-sand-300: #d6c5a0;
-  --color-sand-400: #bfa874;
-  --color-sand-500: #a08a58;
-  --color-sand-600: #7d6a41;
-  --color-sand-700: #5f5033;
-  --color-sand-800: #433825;
-  --color-sand-900: #2b2318;
-  --color-sand-950: #1b160f;
-  --color-duck-300: #ffe066;
-  --color-duck-400: #ffd43b;
-  --color-duck-500: #fcc419;
-  --color-duck-700: #8a6100;
-  --color-ink: #1d1a14;
-  --color-paper: #fffdf8;
-  --color-focus-light: #1a4fd6;
-  --color-focus-dark: #8ab4ff;
+  /* Surfaces and text */
+  --color-surface: light-dark(#f4ead2, #1c1710);
+  --color-surface-alt: light-dark(#ebdcb8, #15110b);
+  --color-surface-raised: light-dark(#fbf5e4, #2a2216);
+  --color-surface-overlay: light-dark(#fffdf6, #352b1b);
+  --color-border: light-dark(#d8c79a, #4a3d28);
+  --color-control-border: light-dark(#8a7650, #9a8761);
+  --color-fg: light-dark(#2a2014, #f3e8cb);
+  --color-fg-muted: light-dark(#5e4f37, #c3b392);
 
-  /* Semantic tokens: light, dark */
-  --color-surface: light-dark(var(--color-sand-50), var(--color-sand-950));
-  --color-surface-raised: light-dark(var(--color-paper), var(--color-sand-900));
-  --color-fg: light-dark(var(--color-ink), var(--color-sand-100));
-  --color-fg-muted: light-dark(var(--color-sand-700), var(--color-sand-300));
-  --color-border: light-dark(var(--color-sand-300), var(--color-sand-700));
-  --color-control-border: light-dark(
-    var(--color-sand-600),
-    var(--color-sand-400)
-  );
-  --color-link: light-dark(var(--color-duck-700), var(--color-duck-300));
-  --color-accent: light-dark(var(--color-duck-400), var(--color-duck-400));
-  --color-accent-fg: light-dark(var(--color-ink), var(--color-ink));
-  --color-focus: light-dark(var(--color-focus-light), var(--color-focus-dark));
+  /* Links, accent (yellow fills) and focus */
+  --color-link: light-dark(#8a3b00, #f5c04a);
+  --color-link-hover: light-dark(#5e2800, #ffe08a);
+  --color-accent: light-dark(#f7c51e, #f7c51e);
+  --color-accent-hover: light-dark(#ffd23c, #ffd23c);
+  --color-accent-soft: light-dark(#fbe58a, #4a3d12);
+  --color-accent-fg: light-dark(#1c1710, #1c1710);
+  --color-accent-ink: light-dark(#7a5200, #f7c51e);
+  --color-btn-border: light-dark(#2a2014, #f7c51e);
+  --color-focus: light-dark(#0b5cad, #ffe08a);
+  --color-focus-inverse: light-dark(#ffe08a, #ffe08a);
 
-  /* Typography (PROVISIONAL, see fonts.css) */
+  /* Stats, timeline */
+  --color-win: light-dark(#2e7d32, #5fd08a);
+  --color-loss: light-dark(#b3261e, #ff7b6b);
+  --color-draw: light-dark(#6d6455, #b0a58a);
+  --color-timeline-line: light-dark(#8f7a4c, #9a8761);
+
+  /* Dark panels (dark in both themes) */
+  --color-inverse-bg: light-dark(#1f1a12, #120e08);
+  --color-inverse-text: light-dark(#fff6dc, #fff6dc);
+  --color-inverse-muted: light-dark(#d4c49a, #d4c49a);
+  --color-inverse-accent: light-dark(#f7c51e, #f7c51e);
+
+  /* Decorative effects */
+  --color-impact: light-dark(#1c1710, #e8d9ad);
+  --color-crosshair: light-dark(#c2331f, #ff7a59);
+
+  /* Logo and favicon */
+  --color-logo-badge: light-dark(#f7c51e, #f7c51e);
+  --color-logo-ink: light-dark(#1c1710, #1c1710);
+  --color-logo-mono: light-dark(#2a2014, #f3e8cb);
+
+  /* Typography (see fonts.css) */
   --font-sans:
     'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI',
     'Roboto', sans-serif;

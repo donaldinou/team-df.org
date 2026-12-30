@@ -23,9 +23,16 @@
     outline: none;
   }
 
+  /* Links stay underlined (preflight resets it): colour alone is not enough. */
   a {
     color: var(--color-link);
+    text-decoration-line: underline;
     text-underline-offset: 0.2em;
+  }
+
+  a:hover,
+  a:active {
+    color: var(--color-link-hover);
   }
 
   :focus-visible {

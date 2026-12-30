@@ -17,6 +17,7 @@ export default tseslint.config(
       'playwright-report/',
       '.lighthouseci/',
       'design/legacy-logos/',
+      'design/mascot/',
       'e2e/__screenshots__/',
       'node_modules/',
     ],

@@ -29,6 +29,7 @@
     "playwright-report",
     ".lighthouseci",
     "design/legacy-logos",
+    "design/mascot",
     "e2e/__screenshots__"
   ]
 }

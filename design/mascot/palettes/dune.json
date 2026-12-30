@@ -1,0 +1,378 @@
+{
+  "$comment": "Source of truth for palette \"dune\". tools/contrast.mjs --write-css generates dune.css from this file and writes contrast.json.",
+  "name": "dune",
+  "title": "Dune",
+  "summary": "Warm cream sand, brand yellow exactly as in the logo and mascot, rust-brown links.",
+  "rationale": "The reference palette: the sand is the colour the mascot sheets were drawn on, the yellow is the logo yellow (#f7c51e), the ink is the logo ink. Links are rust brown so that they read as links without a second hue competing with the duck. Dark theme: the logo ink becomes the page, sand becomes the text. The duck keeps a near-black outline (tested against a cream outline: that one washed out the faces).",
+  "groups": {
+    "ui": {
+      "title": "Interface (--ui-*)",
+      "prefix": "--ui-",
+      "tokens": {
+        "bg": {
+          "light": "#f4ead2",
+          "dark": "#1c1710",
+          "use": "Page background (the sand)"
+        },
+        "bg-alt": {
+          "light": "#ebdcb8",
+          "dark": "#15110b",
+          "use": "Alternate section band, footer, table stripes"
+        },
+        "surface": {
+          "light": "#fbf5e4",
+          "dark": "#2a2216",
+          "use": "Cards, panels, inputs"
+        },
+        "surface-raised": {
+          "light": "#fffdf6",
+          "dark": "#352b1b",
+          "use": "Popovers, hovered cards, modals"
+        },
+        "border": {
+          "light": "#d8c79a",
+          "dark": "#4a3d28",
+          "use": "Decorative dividers and card edges (not relied on to find a control)"
+        },
+        "border-strong": {
+          "light": "#8a7650",
+          "dark": "#9a8761",
+          "use": "Borders of inputs and secondary buttons (3:1 on page and cards)"
+        },
+        "text": {
+          "light": "#2a2014",
+          "dark": "#f3e8cb",
+          "use": "Body text and headings"
+        },
+        "text-muted": {
+          "light": "#5e4f37",
+          "dark": "#c3b392",
+          "use": "Captions, dates, legal text (4.5:1 on every surface)"
+        },
+        "link": {
+          "light": "#8a3b00",
+          "dark": "#f5c04a",
+          "use": "Inline links (always underlined as well)"
+        },
+        "link-hover": {
+          "light": "#5e2800",
+          "dark": "#ffe08a",
+          "use": "Link hover and active"
+        },
+        "accent": {
+          "light": "#f7c51e",
+          "dark": "#f7c51e",
+          "use": "Duck yellow: fills only (primary button, badges, highlights). Never text on the page"
+        },
+        "accent-hover": {
+          "light": "#ffd23c",
+          "dark": "#ffd23c",
+          "use": "Hover state of the yellow fill"
+        },
+        "accent-soft": {
+          "light": "#fbe58a",
+          "dark": "#4a3d12",
+          "use": "Pale yellow wash: marked text, selected row, tag background (body text on top)"
+        },
+        "on-accent": {
+          "light": "#1c1710",
+          "dark": "#1c1710",
+          "use": "Text and icons placed on the yellow fill"
+        },
+        "accent-ink": {
+          "light": "#7a5200",
+          "dark": "#f7c51e",
+          "use": "Emphasis text in the accent family (dark amber in light; bright yellow in dark, whose surfaces are not sand)"
+        },
+        "btn-border": {
+          "light": "#2a2014",
+          "dark": "#f7c51e",
+          "use": "Outline of the primary (yellow) button; gives the pale fill its shape on sand"
+        },
+        "focus-ring": {
+          "light": "#0b5cad",
+          "dark": "#ffe08a",
+          "use": "Keyboard focus ring, 2 px with a 2 px offset"
+        },
+        "focus-ring-inverse": {
+          "light": "#ffe08a",
+          "dark": "#ffe08a",
+          "use": "Focus ring inside the dark kill-feed panel (the panel is dark in both themes, so the page ring would vanish)"
+        },
+        "win": {
+          "light": "#2e7d32",
+          "dark": "#5fd08a",
+          "use": "Stats: wins (counter, gauge segment)"
+        },
+        "loss": {
+          "light": "#b3261e",
+          "dark": "#ff7b6b",
+          "use": "Stats: losses"
+        },
+        "draw": {
+          "light": "#6d6455",
+          "dark": "#b0a58a",
+          "use": "Stats: draws"
+        },
+        "timeline-line": {
+          "light": "#8f7a4c",
+          "dark": "#9a8761",
+          "use": "History timeline line and nodes"
+        },
+        "inverse-bg": {
+          "light": "#1f1a12",
+          "dark": "#120e08",
+          "use": "Kill-feed quote panel and other dark panels (dark in both themes)"
+        },
+        "inverse-text": {
+          "light": "#fff6dc",
+          "dark": "#fff6dc",
+          "use": "Text on the dark panel"
+        },
+        "inverse-muted": {
+          "light": "#d4c49a",
+          "dark": "#d4c49a",
+          "use": "Secondary text on the dark panel (author, title)"
+        },
+        "inverse-accent": {
+          "light": "#f7c51e",
+          "dark": "#f7c51e",
+          "use": "Yellow highlight on the dark panel (kill-feed weapon icon, counter)"
+        },
+        "impact": {
+          "light": "#1c1710",
+          "dark": "#e8d9ad",
+          "use": "Bullet-hole impact effect (decorative)"
+        },
+        "crosshair": {
+          "light": "#c2331f",
+          "dark": "#ff7a59",
+          "use": "Crosshair cursor and its dot (decorative, desktop only)"
+        }
+      }
+    },
+    "mascot": {
+      "title": "Duck roles read by the mascot SVGs (--df-<role>)",
+      "prefix": "--df-",
+      "tokens": {
+        "outline": {
+          "light": "#1c1710",
+          "dark": "#0b0803",
+          "use": "Every outline of the duck. Light: the ink of the logo. Dark: a near-black darker than the page, so the yellow body carries the silhouette and the cartoon line work keeps its weight"
+        },
+        "shadow": {
+          "light": "#1c1710",
+          "dark": "#000000",
+          "use": "Ground shadow and chin shadow (drawn at low opacity)"
+        },
+        "body": {
+          "light": "#f7c51e",
+          "dark": "#f7c51e",
+          "use": "Feathers: the brand yellow"
+        },
+        "body-shade": {
+          "light": "#e0951a",
+          "dark": "#d98a12",
+          "use": "Shade crescent of body and head"
+        },
+        "belly": {
+          "light": "#fff0b3",
+          "dark": "#f4dc92",
+          "use": "Belly and muzzle"
+        },
+        "beak": {
+          "light": "#ff8a24",
+          "dark": "#ff8a24",
+          "use": "Upper bill, legs, feet"
+        },
+        "beak-shade": {
+          "light": "#e2681a",
+          "dark": "#d4600f",
+          "use": "Lower bill, nostrils, foot lines"
+        },
+        "accent": {
+          "light": "#ff6f61",
+          "dark": "#ff7a6b",
+          "use": "Tongue and blush (the duck's coral, not the site accent: that one is --ui-accent)"
+        },
+        "eye": {
+          "light": "#ffffff",
+          "dark": "#fffaf0",
+          "use": "Eye white"
+        },
+        "pupil": {
+          "light": "#1c1710",
+          "dark": "#1c1710",
+          "use": "Pupil"
+        },
+        "mouth": {
+          "light": "#7a1d17",
+          "dark": "#5a120d",
+          "use": "Inside of an open beak"
+        },
+        "hi": {
+          "light": "#ffffff",
+          "dark": "#ffffff",
+          "use": "Glints and shine"
+        }
+      }
+    },
+    "accessories": {
+      "title": "Accessory roles adapted in the dark theme only (--df-<role>)",
+      "prefix": "--df-",
+      "emitLight": false,
+      "tailwind": false,
+      "tokens": {
+        "tophat": {
+          "light": "#2c2733",
+          "dark": "#4a4458",
+          "use": "Top hat (Balthazar_Picsou)"
+        },
+        "tophat-shade": {
+          "light": "#15121b",
+          "dark": "#322d3f",
+          "use": "Top hat shade"
+        },
+        "witch": {
+          "light": "#3d2c5e",
+          "dark": "#64499a",
+          "use": "Witch hat (Miss_Tick)"
+        },
+        "witch-shade": {
+          "light": "#261a3f",
+          "dark": "#46336e",
+          "use": "Witch hat shade"
+        },
+        "crow": {
+          "light": "#2b2e3d",
+          "dark": "#4a4f68",
+          "use": "Miss_Tick's crow"
+        },
+        "crow-shade": {
+          "light": "#171925",
+          "dark": "#2f3348",
+          "use": "Crow shade"
+        },
+        "hair": {
+          "light": "#5b3523",
+          "dark": "#7a4a30",
+          "use": "Long hair (Popop_Duck)"
+        },
+        "hair-shade": {
+          "light": "#38200f",
+          "dark": "#53301a",
+          "use": "Long hair shade"
+        }
+      }
+    },
+    "logo": {
+      "title": "Logo and favicon SVGs (--df-logo-<part>)",
+      "prefix": "--df-logo-",
+      "tokens": {
+        "badge": {
+          "light": "#f7c51e",
+          "dark": "#f7c51e",
+          "use": "Colour logo and favicon: rounded badge fill (duck yellow)"
+        },
+        "ink": {
+          "light": "#1c1710",
+          "dark": "#1c1710",
+          "use": "Colour logo and favicon: the d/F mark (dark ink on the yellow)"
+        },
+        "mono": {
+          "light": "#2a2014",
+          "dark": "#f3e8cb",
+          "use": "Monochrome logo: mark colour (follows the text colour of the page)"
+        }
+      }
+    }
+  },
+  "members": {
+    "kyoukou": {
+      "body": {
+        "light": "#4f93e0",
+        "dark": "#5aa0ec"
+      },
+      "body-shade": {
+        "light": "#2f68b8",
+        "dark": "#3470c4"
+      },
+      "belly": {
+        "light": "#b2d8f5",
+        "dark": "#bfe0f8"
+      }
+    },
+    "kiwi": {
+      "body": {
+        "light": "#9a6b3d",
+        "dark": "#b07a46"
+      },
+      "body-shade": {
+        "light": "#6b4524",
+        "dark": "#7d5230"
+      },
+      "belly": {
+        "light": "#dcb87e",
+        "dark": "#e2c18a"
+      }
+    },
+    "archibald-gripsou": {
+      "tophat": {
+        "light": null,
+        "dark": "#939aa8"
+      },
+      "tophat-shade": {
+        "light": null,
+        "dark": "#666d7c"
+      }
+    }
+  },
+  "tailwind": {
+    "note": "Tailwind v3: theme.extend.colors = this map, darkMode: [\"selector\", \"[data-theme=\\\"dark\\\"]\"]. Tailwind v4: write each entry as --color-<key>: var(--...) inside @theme inline, and @custom-variant dark (&:where([data-theme=\"dark\"], [data-theme=\"dark\"] *)). The values are CSS variables, so opacity modifiers (bg-accent/50) need color-mix or an rgb-triplet variant (not provided).",
+    "colors": {
+      "bg": "var(--ui-bg)",
+      "bg-alt": "var(--ui-bg-alt)",
+      "surface": "var(--ui-surface)",
+      "surface-raised": "var(--ui-surface-raised)",
+      "border": "var(--ui-border)",
+      "border-strong": "var(--ui-border-strong)",
+      "text": "var(--ui-text)",
+      "text-muted": "var(--ui-text-muted)",
+      "link": "var(--ui-link)",
+      "link-hover": "var(--ui-link-hover)",
+      "accent": "var(--ui-accent)",
+      "accent-hover": "var(--ui-accent-hover)",
+      "accent-soft": "var(--ui-accent-soft)",
+      "on-accent": "var(--ui-on-accent)",
+      "accent-ink": "var(--ui-accent-ink)",
+      "btn-border": "var(--ui-btn-border)",
+      "focus-ring": "var(--ui-focus-ring)",
+      "focus-ring-inverse": "var(--ui-focus-ring-inverse)",
+      "win": "var(--ui-win)",
+      "loss": "var(--ui-loss)",
+      "draw": "var(--ui-draw)",
+      "timeline-line": "var(--ui-timeline-line)",
+      "inverse-bg": "var(--ui-inverse-bg)",
+      "inverse-text": "var(--ui-inverse-text)",
+      "inverse-muted": "var(--ui-inverse-muted)",
+      "inverse-accent": "var(--ui-inverse-accent)",
+      "impact": "var(--ui-impact)",
+      "crosshair": "var(--ui-crosshair)",
+      "duck-outline": "var(--df-outline)",
+      "duck-shadow": "var(--df-shadow)",
+      "duck-body": "var(--df-body)",
+      "duck-body-shade": "var(--df-body-shade)",
+      "duck-belly": "var(--df-belly)",
+      "duck-beak": "var(--df-beak)",
+      "duck-beak-shade": "var(--df-beak-shade)",
+      "duck-accent": "var(--df-accent)",
+      "duck-eye": "var(--df-eye)",
+      "duck-pupil": "var(--df-pupil)",
+      "duck-mouth": "var(--df-mouth)",
+      "duck-hi": "var(--df-hi)",
+      "logo-badge": "var(--df-logo-badge)",
+      "logo-ink": "var(--df-logo-ink)",
+      "logo-mono": "var(--df-logo-mono)"
+    }
+  }
+}

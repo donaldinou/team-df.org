@@ -6,6 +6,7 @@ import {
   parseTokens,
   resolveColor,
   tokenHex,
+  type ColorMode,
   type ContrastPair,
 } from '../lib/contrast.ts';
 
@@ -16,37 +17,79 @@ const tokensCss = readFileSync(
 
 const TEXT = 4.5;
 const NON_TEXT = 3;
-
-/** Pairs that must hold in BOTH light and dark mode (WCAG 2.2 AA). */
+/** Page, alternate band, cards and popovers (dune ui.bg, bg-alt, surface, surface-raised). */
+const SURFACES = [
+  '--color-surface',
+  '--color-surface-alt',
+  '--color-surface-raised',
+  '--color-surface-overlay',
+] as const;
+/** Surfaces that carry statistics and decorations (dune: bg, bg-alt, surface). */
+const WIDE_SURFACES = SURFACES.slice(0, 3);
+/** One foreground on several backgrounds, optionally for one mode only. */
+function on(
+  fg: string,
+  bgs: readonly string[],
+  min: number,
+  modes?: readonly ColorMode[],
+): ContrastPair[] {
+  return bgs.map((bg) => ({ fg, bg, min, ...(modes ? { modes } : {}) }));
+}
+/**
+ * Required pairs of palette dune (design/mascot/palettes/contrast.json).
+ * Both modes unless the pair names one: some borders and fills only matter
+ * where the other mode has a different surface.
+ */
 const PAIRS: readonly ContrastPair[] = [
-  { fg: '--color-fg', bg: '--color-surface', min: TEXT },
-  { fg: '--color-fg', bg: '--color-surface-raised', min: TEXT },
-  { fg: '--color-fg-muted', bg: '--color-surface', min: TEXT },
-  { fg: '--color-fg-muted', bg: '--color-surface-raised', min: TEXT },
-  { fg: '--color-link', bg: '--color-surface', min: TEXT },
-  { fg: '--color-link', bg: '--color-surface-raised', min: TEXT },
-  { fg: '--color-accent-fg', bg: '--color-accent', min: TEXT },
-  { fg: '--color-focus', bg: '--color-surface', min: NON_TEXT },
-  { fg: '--color-control-border', bg: '--color-surface', min: NON_TEXT },
+  ...on('--color-fg', SURFACES, TEXT),
+  ...on('--color-fg', ['--color-accent-soft'], TEXT),
+  ...on('--color-fg-muted', [...SURFACES, '--color-accent-soft'], TEXT),
+  ...on('--color-link', [...SURFACES, '--color-accent-soft'], TEXT),
+  ...on('--color-link-hover', SURFACES, TEXT),
+  ...on('--color-accent-ink', [...SURFACES, '--color-accent-soft'], TEXT),
+  ...on('--color-accent-fg', ['--color-accent', '--color-accent-hover'], TEXT),
+  ...on('--color-control-border', SURFACES, NON_TEXT),
+  ...on('--color-focus', SURFACES, NON_TEXT),
+  ...on('--color-focus-inverse', ['--color-inverse-bg'], NON_TEXT),
+  ...on('--color-win', WIDE_SURFACES, NON_TEXT),
+  ...on('--color-loss', WIDE_SURFACES, NON_TEXT),
+  ...on('--color-draw', WIDE_SURFACES, NON_TEXT),
+  ...on('--color-timeline-line', SURFACES.slice(0, 2), NON_TEXT),
+  ...on('--color-crosshair', WIDE_SURFACES, NON_TEXT),
+  ...on('--color-inverse-text', ['--color-inverse-bg'], TEXT),
+  ...on('--color-inverse-muted', ['--color-inverse-bg'], TEXT),
+  ...on('--color-inverse-accent', ['--color-inverse-bg'], TEXT),
+  ...on('--color-logo-ink', ['--color-logo-badge'], NON_TEXT),
+  ...on('--color-logo-mono', ['--color-surface', '--color-surface-raised'], 3),
+  // Light only: the yellow fill is pale on sand, the dark outline gives it shape.
+  ...on(
+    '--color-btn-border',
+    ['--color-surface', '--color-surface-raised', '--color-accent'],
+    NON_TEXT,
+    ['light'],
+  ),
+  // Dark only: the yellow fill itself stands out on the dark surfaces.
+  ...on(
+    '--color-accent',
+    ['--color-surface', '--color-surface-raised'],
+    NON_TEXT,
+    ['dark'],
+  ),
 ];
-
 describe('design tokens contrast (WCAG 2.2 AA)', () => {
   const tokens = parseTokens(tokensCss);
-
   it('declares every token used by the pairs', () => {
     for (const { fg, bg } of PAIRS) {
       expect(tokens.has(fg)).toBe(true);
       expect(tokens.has(bg)).toBe(true);
     }
   });
-
   it.each(checkContrast(tokens, PAIRS))(
     '$mode: $fg on $bg is at least $min',
     (result) => {
       expect(result.ratio).toBeGreaterThanOrEqual(result.min);
     },
   );
-
   it('resolves light and dark to different colours', () => {
     expect(
       contrastRatio(tokens, '--color-fg', '--color-surface', 'light'),
@@ -55,8 +98,24 @@ describe('design tokens contrast (WCAG 2.2 AA)', () => {
       resolveColor('var(--color-surface)', 'dark', tokens),
     );
   });
+  it('yellow is never text on a light surface', () => {
+    for (const surface of SURFACES) {
+      expect(
+        contrastRatio(tokens, '--color-accent', surface, 'light'),
+      ).toBeLessThan(TEXT);
+    }
+    // The text tokens of the accent family are not the yellow fill in light mode.
+    for (const name of ['--color-link', '--color-accent-ink']) {
+      expect(tokenHex(tokens, name, 'light')).not.toBe(
+        tokenHex(tokens, '--color-accent', 'light'),
+      );
+    }
+  });
+  it('links use the rust brown in light mode and the pale yellow in dark mode', () => {
+    expect(tokenHex(tokens, '--color-link', 'light')).toBe('#8a3b00');
+    expect(tokenHex(tokens, '--color-link', 'dark')).toBe('#f5c04a');
+  });
 });
-
 describe('contrast helper', () => {
   const sample = parseTokens(`
     @theme {
@@ -88,6 +147,28 @@ describe('contrast helper', () => {
     expect(results[0]?.ratio).toBeCloseTo(21, 5);
   });
 
+  it('checks a pair in the listed modes only', () => {
+    const light = checkContrast(sample, [
+      { fg: '--color-a', bg: '--color-b', min: 4.5, modes: ['light'] },
+    ]);
+    expect(light.map((result) => result.mode)).toEqual(['light']);
+    const mixed = checkContrast(sample, [
+      { fg: '--color-a', bg: '--color-b', min: 4.5, modes: ['dark'] },
+      { fg: '--color-a', bg: '--color-b', min: 4.5 },
+    ]);
+    expect(mixed.map((result) => result.mode)).toEqual([
+      'light',
+      'dark',
+      'dark',
+    ]);
+  });
+  it('throws on a pair that lists no mode', () => {
+    expect(() =>
+      checkContrast(sample, [
+        { fg: '--color-a', bg: '--color-b', min: 4.5, modes: [] },
+      ]),
+    ).toThrow(/no mode/);
+  });
   it('computes 21:1 for black on white and swaps with light-dark()', () => {
     expect(
       contrastRatio(sample, '--color-a', '--color-b', 'light'),

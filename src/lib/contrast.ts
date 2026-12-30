@@ -11,6 +11,8 @@ export interface ContrastPair {
   bg: string;
   /** Minimum WCAG 2.x contrast ratio. */
   min: number;
+  /** Modes the pair applies to; both modes when omitted. */
+  modes?: readonly ColorMode[];
 }
 
 export interface ContrastResult extends ContrastPair {
@@ -122,17 +124,28 @@ export function contrastRatio(
   return wcagContrast(lookup(fg), lookup(bg));
 }
 
-/** Checks every pair in both modes and reports each result, passing or not. */
+/**
+ * Checks every pair and reports each result, passing or not. A pair is checked
+ * in both modes unless it lists its own `modes`; an empty list throws, so a
+ * pair can never be skipped silently.
+ */
 export function checkContrast(
   tokens: TokenMap,
   pairs: readonly ContrastPair[],
 ): ContrastResult[] {
   const modes: readonly ColorMode[] = ['light', 'dark'];
   return modes.flatMap((mode) =>
-    pairs.map((pair) => {
-      const ratio = contrastRatio(tokens, pair.fg, pair.bg, mode);
-      return { ...pair, mode, ratio, pass: ratio >= pair.min };
-    }),
+    pairs
+      .filter((pair) => {
+        if (pair.modes?.length === 0) {
+          throw new Error(`${pair.fg} on ${pair.bg} lists no mode`);
+        }
+        return pair.modes === undefined || pair.modes.includes(mode);
+      })
+      .map((pair) => {
+        const ratio = contrastRatio(tokens, pair.fg, pair.bg, mode);
+        return { ...pair, mode, ratio, pass: ratio >= pair.min };
+      }),
   );
 }
 

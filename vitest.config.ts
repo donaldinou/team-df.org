@@ -12,6 +12,7 @@ const excluded = [
   'playwright-report/**',
   '.lighthouseci/**',
   'design/legacy-logos/**',
+  'design/mascot/**',
   'e2e/**',
 ];
 
