@@ -8,7 +8,7 @@ src/content/     collections members, quotes, stats, timeline: schemas.ts + JSON
 src/pages/       index.astro, en/index.astro, 404.astro, robots.txt.ts, llms*.txt.ts, .well-known/security.txt.ts
 src/layouts/, src/components/, src/scripts/, src/styles/   BaseLayout, shell components, preferences module, tokens/base/motion CSS
 public/          favicon.svg, og-default.png, theme-init.js (blocking classic script)
-scripts/         postbuild.ts, check-{dist,consistency,changelog,licenses}.ts, release-prepare.ts, gitleaks.sh, lint-actions.sh, post-deploy-check.sh
+scripts/         postbuild.ts, check-{dist,consistency,changelog,licenses,release-tag}.ts, release-prepare.ts, gitleaks.sh, lint-actions.sh, post-deploy-check.sh
 docker/nginx/    nginx.conf of the preview
 e2e/             Playwright specs, helpers, __screenshots__ (visual baselines)
 docs/adr/        architecture decision records (0001-0014 + README)

@@ -9,7 +9,8 @@ The deploy jobs print "Cloudflare credentials missing" and stop when `CLOUDFLARE
 In the repository, under Settings, Environments:
 
 1. Create `staging`. No reviewer is needed.
-2. Create `production`. Add **required reviewers** (the person who approves a release). Optionally restrict deployment to the default branch and tags.
+2. Create `production`. Add **required reviewers** (the person who approves a release).
+3. On **both** environments, set Deployment branches and tags to **Selected branches and tags** and add one **tag** rule: `v*`. Do this before the first release. `deploy.yml` already refuses a tag that is not `vX.Y.Z` (or `vX.Y.Z-rc.1` on a release flagged as a prerelease) or that differs from the `package.json` version, but only this rule stops a run from any other ref from using the Cloudflare secrets, and staging has no reviewer to catch it.
 
 Secrets are set per environment, not at repository level, so a staging job can never read the production token.
 
@@ -44,7 +45,7 @@ Copy the token value once, paste it into the secret `CLOUDFLARE_API_TOKEN` of th
 
 ## 4. Check
 
-1. Publish a GitHub prerelease with a tag such as `v2.0.0-rc.1`. `deploy.yml` builds, deploys to `staging` and stops. `release.yml` only accepts `vX.Y.Z` tags, so its run on a prerelease tag fails by design: ignore it.
+1. Publish a GitHub prerelease (tick "Set as a pre-release") with a tag such as `v2.0.0-rc.1`. The part before the dash must equal the version in `package.json` (run `yarn release:prepare` first for a later version), or the tag check of `deploy.yml` stops the run. `deploy.yml` builds, deploys to `staging` and stops. `release.yml` only accepts `vX.Y.Z` tags, so its run on a prerelease tag fails by design: ignore it.
 2. Open the `workers.dev` URL printed by the job. `scripts/post-deploy-check.sh` already checks HTTP 200, the security headers and `/.well-known/security.txt`.
 3. Confirm the response carries `X-Robots-Tag: noindex` (host rule for `workers.dev`).
 4. Publish a normal release to see the `production` job wait for approval.

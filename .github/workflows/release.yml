@@ -25,19 +25,6 @@ jobs:
           # git-cliff reads the history and the tags.
           fetch-depth: 0
           persist-credentials: false
-      - name: Check the tag
-        env:
-          TAG: ${{ github.event.release.tag_name }}
-        run: |
-          if ! printf '%s' "$TAG" | grep -Eq '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
-            echo "::error::the tag $TAG is not a SemVer vX.Y.Z tag"
-            exit 1
-          fi
-          version=$(node -p "require('./package.json').version")
-          if [ "$TAG" != "v$version" ]; then
-            echo "::error::the tag $TAG does not match package.json version $version (run yarn release:prepare)"
-            exit 1
-          fi
       - name: Enable Corepack
         run: npm install --global corepack@0.37.0 && corepack enable
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -45,6 +32,11 @@ jobs:
           node-version-file: .nvmrc
           # A release workflow never restores a cache that other workflows can write.
           package-manager-cache: false
+      # Same script as deploy.yml. It needs Node (from .nvmrc) but no dependency.
+      - name: Check the tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: node scripts/check-release-tag.ts "$TAG"
       - run: yarn install --immutable --mode=skip-build
       - name: Check the changelog has this release
         env:

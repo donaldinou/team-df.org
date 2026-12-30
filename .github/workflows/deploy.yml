@@ -4,6 +4,8 @@ name: deploy
 # not trigger it). The site is built once from the tagged commit, deployed to staging, then
 # to production once the `production` environment is approved (required reviewers are
 # configured by the repository owner in GitHub). A prerelease only reaches staging.
+# The build job checks the release tag (scripts/check-release-tag.ts) before it installs
+# or builds anything.
 # Cloudflare secrets exist only in the staging and production environments: ci never needs
 # them, so ci is green without any Cloudflare account.
 on:
@@ -34,6 +36,19 @@ jobs:
           node-version-file: .nvmrc
           # The artifact that reaches production is never built from a restored cache.
           package-manager-cache: false
+      # Nothing is built or deployed for a tag that is not vX.Y.Z (or vX.Y.Z-rc.1 when
+      # the release is flagged as a pre-release) equal to the package.json version. The
+      # script needs Node (from .nvmrc) but no dependency: it runs before the install.
+      - name: Check the release tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          if [ "$PRERELEASE" = "true" ]; then
+            node scripts/check-release-tag.ts "$TAG" --allow-prerelease
+          else
+            node scripts/check-release-tag.ts "$TAG"
+          fi
       - run: yarn install --immutable
       - run: yarn build
       - run: yarn test:dist
