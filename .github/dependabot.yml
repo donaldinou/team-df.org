@@ -1,0 +1,81 @@
+# Dependabot (not Renovate): no app to install, no secret, and it updates the SHA pins of
+# GitHub Actions, the Yarn lockfile and the image digests of Dockerfile and compose files.
+# Every pull request targets 2.x and gets a Conventional Commit title that satisfies
+# commitlint: chore(deps): ..., chore(deps-dev): ..., ci(deps): ...
+# A dependency update that fixes a vulnerability should be reworded by the maintainer to
+# `fix(deps): ...` with a `Changelog: Security` trailer so it reaches the changelog.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: 2.x
+    schedule:
+      interval: weekly
+      day: monday
+    # A new release must be a week old before it is proposed.
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      include: scope
+    ignore:
+      # Held on 6.0.x until typescript-eslint and @astrojs/check support 7: see ADR 0003.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: 2.x
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: ci
+      include: scope
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: docker
+    directory: /
+    target-branch: 2.x
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      include: scope
+    ignore:
+      # The Node major follows .nvmrc (the newest LTS): changed by hand, see ADR 0003.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
+    open-pull-requests-limit: 5
+
+  # Matches compose.yaml and compose.tools.yaml (the pinned tool images).
+  - package-ecosystem: docker-compose
+    directory: /
+    target-branch: 2.x
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      compose-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      include: scope
+    open-pull-requests-limit: 5

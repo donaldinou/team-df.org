@@ -1,8 +1,10 @@
 // Versions that live in two files and that Dependabot bumps separately must not drift:
 // .nvmrc vs the Node image of the Dockerfile, and @playwright/test vs the Playwright
-// image (its browsers must match the library). Also: every FROM is pinned by digest.
+// image (its browsers must match the library). Also: every FROM is pinned by digest, the
+// workflows read the Node version from .nvmrc, bootstrap the same Corepack as the
+// Dockerfile and pin every action by commit SHA.
 // Run: node scripts/check-consistency.ts
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 export interface Source {
   /** Content of .nvmrc. */
@@ -11,6 +13,8 @@ export interface Source {
   dockerfile: string;
   /** Content of package.json. */
   packageJson: string;
+  /** Content of each .github/workflows file, by file name. */
+  workflows: Record<string, string>;
 }
 interface From {
   /** `name:tag@sha256:digest` as written. */
@@ -57,6 +61,44 @@ function playwrightVersion(packageJson: string): string | undefined {
   };
   return parsed.devDependencies?.['@playwright/test'];
 }
+function corepackVersions(text: string): string[] {
+  return [...text.matchAll(/\bcorepack@(\d[^\s'"]*)/g)].map(
+    (match) => match[1] ?? '',
+  );
+}
+
+/** Drifts in the workflows: Node version source, Corepack version, unpinned actions. */
+function checkWorkflows(source: Source): string[] {
+  const problems: string[] = [];
+  const dockerfileCorepack = new Set(corepackVersions(source.dockerfile));
+  for (const [file, text] of Object.entries(source.workflows)) {
+    const setups = text.match(/uses:\s*actions\/setup-node@/g)?.length ?? 0;
+    const files =
+      text.match(/^\s*node-version-file:\s*\.nvmrc\s*$/gm)?.length ?? 0;
+    if (setups !== files || /^\s*node-version:/m.test(text)) {
+      problems.push(
+        `${file}: every actions/setup-node step must use node-version-file: .nvmrc and no node-version`,
+      );
+    }
+    for (const version of corepackVersions(text)) {
+      if (!dockerfileCorepack.has(version)) {
+        problems.push(
+          `${file}: corepack@${version} differs from the Dockerfile (${[...dockerfileCorepack].join(', ') || 'none'})`,
+        );
+      }
+    }
+    for (const match of text.matchAll(/^\s*-?\s*uses:\s*(\S+)/gm)) {
+      const reference = match[1] ?? '';
+      if (reference.startsWith('./') || reference.startsWith('docker://'))
+        continue;
+      if (!/@[0-9a-f]{40}$/.test(reference)) {
+        problems.push(`${file}: ${reference} is not pinned by a commit SHA`);
+      }
+    }
+  }
+  return problems;
+}
+
 /** Every drift between the files, one sentence each. Empty when consistent. */
 export function checkConsistency(source: Source): string[] {
   const problems: string[] = [];
@@ -92,15 +134,26 @@ export function checkConsistency(source: Source): string[] {
       );
     }
   }
+  problems.push(...checkWorkflows(source));
   return problems;
 }
 /** CLI body: reads the files below `root`, prints the result, returns the exit code. */
 export function main(root: string): number {
   const read = (file: string) => readFileSync(join(root, file), 'utf8');
+  const workflowDirectory = join(root, '.github', 'workflows');
+  const workflows: Record<string, string> = {};
+  if (existsSync(workflowDirectory)) {
+    for (const file of readdirSync(workflowDirectory).sort()) {
+      if (/\.ya?ml$/.test(file)) {
+        workflows[file] = readFileSync(join(workflowDirectory, file), 'utf8');
+      }
+    }
+  }
   const problems = checkConsistency({
     nvmrc: read('.nvmrc'),
     dockerfile: read('Dockerfile'),
     packageJson: read('package.json'),
+    workflows,
   });
   if (problems.length > 0) {
     console.error(problems.map((problem) => `- ${problem}`).join('\n'));

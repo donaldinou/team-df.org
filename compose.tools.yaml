@@ -110,3 +110,42 @@ services:
     tmpfs: *lychee-tmpfs
     cap_drop: *lychee-caps
     security_opt: *lychee-secopt
+  actionlint:
+    # actionlint v1.7.12 (official image, ships shellcheck and pyflakes for the run: scripts).
+    # The files are listed explicitly because the image has no .git to detect a project.
+    image: rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+    user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+    working_dir: /repo
+    entrypoint: ['sh', '-c', 'exec actionlint -color .github/workflows/*.yml']
+    volumes:
+      - './.github:/repo/.github:ro'
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+  zizmor:
+    # zizmor v1.34.0 (official image). scripts/lint-actions.sh runs it offline unless
+    # GH_TOKEN is set; with a token the online audits (known vulnerable actions, ref
+    # confusion, impostor commits) also run, so this service keeps network access.
+    image: ghcr.io/zizmorcore/zizmor:1.34.0@sha256:7f345fd799c6c70a228d2e32e36cd5cf679fd622bc4431bc9cd8a8c02cda27c3
+    user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+    working_dir: /repo
+    command: ['--no-progress', '.github/workflows', '.github/dependabot.yml']
+    environment:
+      HOME: /tmp
+      ZIZMOR_OFFLINE: '${ZIZMOR_OFFLINE:-true}'
+      # Passed through only when it is set in the calling environment (zizmor rejects an empty one).
+      GH_TOKEN:
+    volumes:
+      - './.github:/repo/.github:ro'
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

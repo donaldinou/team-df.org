@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,7 +12,7 @@ const D = `sha256:${'a'.repeat(64)}`;
 const E = `sha256:${'b'.repeat(64)}`;
 const DOCKERFILE = `# comment
 FROM node:26.15.1-alpine3.25@${D} AS base
-RUN true
+RUN npm install --global corepack@0.37.0 && corepack enable
 FROM mcr.microsoft.com/playwright:v1.66.1-noble@${E} AS e2e
 FROM base AS deps
 FROM nginxinc/nginx-unprivileged:1.30.6-alpine@${D} AS runtime
@@ -20,10 +20,21 @@ FROM nginxinc/nginx-unprivileged:1.30.6-alpine@${D} AS runtime
 const PACKAGE = JSON.stringify({
   devDependencies: { '@playwright/test': '1.66.1' },
 });
+const WORKFLOW = `jobs:
+  a:
+    steps:
+      - uses: actions/checkout@${'c'.repeat(40)} # v7.0.1
+      - run: npm install --global corepack@0.37.0 && corepack enable
+      - uses: actions/setup-node@${'d'.repeat(40)} # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: ./local-action
+`;
 const GOOD: Source = {
   nvmrc: '26\n',
   dockerfile: DOCKERFILE,
   packageJson: PACKAGE,
+  workflows: { 'ci.yml': WORKFLOW },
 };
 describe('parseFroms', () => {
   it('reads name, tag and digest of every FROM', () => {
@@ -106,7 +117,7 @@ describe('checkConsistency', () => {
   });
   it('reports a Dockerfile without node or Playwright image', () => {
     const dockerfile = `FROM alpine@${D}\n`;
-    expect(checkConsistency({ ...GOOD, dockerfile })).toEqual([
+    expect(checkConsistency({ ...GOOD, dockerfile, workflows: {} })).toEqual([
       'No node image in the Dockerfile',
       'No Playwright image in the Dockerfile',
     ]);
@@ -117,12 +128,39 @@ describe('checkConsistency', () => {
     );
   });
 });
+describe('checkConsistency of the workflows', () => {
+  const check = (workflow: string) =>
+    checkConsistency({ ...GOOD, workflows: { 'ci.yml': workflow } });
+  it('reports a setup-node step that does not read .nvmrc', () => {
+    const problems = check(
+      WORKFLOW.replace('node-version-file: .nvmrc', 'node-version: 26'),
+    );
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('node-version-file: .nvmrc');
+  });
+  it('reports a Corepack version that differs from the Dockerfile', () => {
+    expect(
+      check(WORKFLOW.replace('corepack@0.37.0', 'corepack@0.38.0')),
+    ).toEqual(['ci.yml: corepack@0.38.0 differs from the Dockerfile (0.37.0)']);
+  });
+  it('reports an action that is not pinned by a commit SHA', () => {
+    expect(check(WORKFLOW.replace(`@${'c'.repeat(40)}`, '@v7'))).toEqual([
+      'ci.yml: actions/checkout@v7 is not pinned by a commit SHA',
+    ]);
+  });
+  it('accepts a project without workflows', () => {
+    expect(checkConsistency({ ...GOOD, workflows: {} })).toEqual([]);
+  });
+});
 describe('main', () => {
   let root: string;
   beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'consistency-'));
     writeFileSync(join(root, 'Dockerfile'), DOCKERFILE);
     writeFileSync(join(root, 'package.json'), PACKAGE);
+    mkdirSync(join(root, '.github', 'workflows'), { recursive: true });
+    writeFileSync(join(root, '.github', 'workflows', 'ci.yml'), WORKFLOW);
+    writeFileSync(join(root, '.github', 'workflows', 'notes.txt'), 'x');
   });
   afterEach(() => {
     rmSync(root, { recursive: true, force: true });

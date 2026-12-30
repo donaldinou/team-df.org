@@ -1,0 +1,13 @@
+# zizmor configuration. Accept a finding only here, with the reason next to it.
+rules:
+  adhoc-packages:
+    # Every job bootstraps Corepack with `npm install --global corepack@0.37.0`. Node 25 and
+    # later no longer ship Corepack, and the runner's own Node may carry an old one. The
+    # version is pinned exactly (the same one as in the Dockerfile, checked by
+    # scripts/check-consistency.ts) and the package only provides Yarn: the project's own
+    # dependencies are installed from yarn.lock with `yarn install --immutable`.
+    ignore:
+      - ci.yml
+      - deploy.yml
+      - links.yml
+      - release.yml
