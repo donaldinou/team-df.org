@@ -53,6 +53,7 @@ Yarn refuses package versions published less than 24 hours ago (the Yarn 4.19 de
 | `yarn lint:css`                            | Stylelint on `.css` and `.astro`.                                                                                                              |
 | `yarn lint:knip`                           | Unused files, exports and dependencies (knip).                                                                                                 |
 | `yarn lint:consistency`                    | `scripts/check-consistency.ts`: `.nvmrc` against the Dockerfile, Playwright package against its image, digests, action SHAs, Corepack version. |
+| `yarn hooks:install`                       | Installs the Git hooks of `lefthook.yml` (`yarn install` runs it for you, see CONTRIBUTING.md).                                                |
 | `yarn lint:secrets`                        | gitleaks over the 2.x commits (`f5e146e..HEAD`), in its container.                                                                             |
 | `yarn lint:commits`                        | commitlint over every 2.x commit.                                                                                                              |
 | `yarn lint:docker`                         | hadolint on the Dockerfile, in its container.                                                                                                  |
@@ -94,7 +95,7 @@ Notes:
 
 ```text
 config/        site.ts, security-headers.ts, crawlers.ts, changelog.ts, licenses.json
-src/lib/       pure TypeScript (URLs, dates, i18n keys, robots, llms.txt, JSON-LD, headers, preferences, contrast)
+src/lib/       pure TypeScript (URLs, dates, i18n keys, robots, llms.txt, security.txt, JSON-LD, headers, preferences, contrast)
 src/i18n/      typed dictionaries fr.ts and en.ts (EN must satisfy the FR type)
 src/content/   content collections: schemas.ts and the JSON files (fixtures for now)
 src/pages/     Astro pages and text endpoints (/, /en/, 404, robots.txt, llms.txt, security.txt)

@@ -2,7 +2,7 @@
 
 ```
 config/          site.ts, security-headers.ts, crawlers.ts, changelog.ts, licenses.json (single sources)
-src/lib/         pure TypeScript: urls, dates, i18nKeys, robots, llms, jsonld, headers, preferences, contrast, pages
+src/lib/         pure TypeScript: urls, dates, i18nKeys, robots, llms, jsonld, securityTxt, headers, preferences, contrast, pages
 src/i18n/        fr.ts and en.ts typed dictionaries (en must satisfy the fr type), index.ts
 src/content/     collections members, quotes, stats, timeline: schemas.ts + JSON (fixtures only for now)
 src/pages/       index.astro, en/index.astro, 404.astro, robots.txt.ts, llms*.txt.ts, .well-known/security.txt.ts
