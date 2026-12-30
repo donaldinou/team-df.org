@@ -17,6 +17,7 @@ test-results/
 playwright-report/
 .lighthouseci/
 vitest-benchmark*.json
+bench-results.json
 benchmark-results/
 
 # Local agent and tooling state (never committed)

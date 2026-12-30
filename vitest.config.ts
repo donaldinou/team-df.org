@@ -18,6 +18,7 @@ const excluded = [
 export default defineConfig({
   test: {
     environment: 'node',
+    benchmark: { include: ['**/*.bench.ts'], exclude: excluded },
     projects: [
       {
         extends: true,
