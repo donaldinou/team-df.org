@@ -1,20 +1,30 @@
 # Structure
 
 ```
-index.php, nuked.php, globals.php   Entry point, core functions (connect, translate, nivo_mod, admin_mod, BBcode, get_blok...), request globals
-conf.inc.php(.example)              DB config (untracked), see tech.md
-intro.php, ban.php, captcha.php, opensearch.php, rss/   Misc entry points
-Includes/                           Shared code: constants.php, version.php, nkCaptcha.php, nkSessions.php, html2fpdf/, blocks/ (sidebar/center blocks: block_*.php)
-modules/<Name>/                     One folder per feature: index.php (public), admin.php (admin), blok.php (block), lang/, images/
-lang/                               Global translations: french.lang.php, english.lang.php
-themes/Na_BluSpace/                 Active theme
-css/, js/, images/, extra/, help/   Static assets and help pages
-sql/                                install.sql, update16_17.sql, module patches
-upload/                             User uploads (untracked content)
-changelog.txt, changelog_fr.txt     Release notes
+config/          site.ts, security-headers.ts, crawlers.ts, changelog.ts, licenses.json (single sources)
+src/lib/         pure TypeScript: urls, dates, i18nKeys, robots, llms, jsonld, headers, preferences, contrast, pages
+src/i18n/        fr.ts and en.ts typed dictionaries (en must satisfy the fr type), index.ts
+src/content/     collections members, quotes, stats, timeline: schemas.ts + JSON (fixtures only for now)
+src/pages/       index.astro, en/index.astro, 404.astro, robots.txt.ts, llms*.txt.ts, .well-known/security.txt.ts
+src/layouts/, src/components/, src/scripts/, src/styles/   BaseLayout, shell components, preferences module, tokens/base/motion CSS
+public/          favicon.svg, og-default.png, theme-init.js (blocking classic script)
+scripts/         postbuild.ts, check-{dist,consistency,changelog,licenses}.ts, release-prepare.ts, gitleaks.sh, lint-actions.sh, post-deploy-check.sh
+docker/nginx/    nginx.conf of the preview
+e2e/             Playwright specs, helpers, __screenshots__ (visual baselines)
+docs/adr/        architecture decision records (0001-0014 + README)
+docs/runbooks/   dns-cutover.md, cloudflare-deploy-setup.md
+design/legacy-logos/   archived 1.x logos, never published
+.github/         workflows (ci, release, deploy, links), dependabot.yml, zizmor.yml
+.kiro/steering/  these three files
 ```
 
-## Module layout
-A module `modules/Foo/` contains `index.php`, `admin.php`, optional `blok.php`, `lang/{french,english}.lang.php`, and `images/`. Every folder keeps an `index.html` stub to prevent directory listing: add one to any new folder.
+Root files: `Dockerfile`, `compose.yaml` (dev, preview, test), `compose.tools.yaml` (pinned tool images), `wrangler.jsonc`, `astro.config.ts`, `cliff.toml`, `commitlint.config.mjs`, `lefthook.yml`, `knip.json`, `vitest.config.ts`, `playwright.config.ts`, `lighthouserc.json`, `.nvmrc`, `package.json`, `yarn.lock`, `CHANGELOG.md` (generated), `README.md`, `CONTRIBUTING.md`, `SECURITY.md`.
 
-Modules are reached as `index.php?file=Foo` (public) and `index.php?file=Foo&page=admin` (admin). New modules must register their SQL in `sql/` and their strings in both language files.
+## Single sources
+- URL, locales, names: `config/site.ts`. Headers and CSP: `config/security-headers.ts` (rendered to `dist/_headers` and nginx snippets by `scripts/postbuild.ts`). robots.txt: `config/crawlers.ts`. Texts: `src/i18n/`. Content schemas: `src/content/schemas.ts`. Changelog sections: `config/changelog.ts`.
+
+## Generated, git-ignored
+`dist/`, `.astro/`, `.generated/`, `coverage/`, `test-results/`, `playwright-report/`, `.lighthouseci/`, `bench-results.json`. `CHANGELOG.md` and `e2e/__screenshots__/` are generated but committed.
+
+## Tests
+Colocated: `*.test.ts` (unit), `*.property.test.ts` (fast-check), `*.bench.ts` (benchmarks). Browser tests only in `e2e/`.
