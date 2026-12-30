@@ -5360,6 +5360,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"robots-parser@npm:3.1.3":
+  version: 3.1.3
+  resolution: "robots-parser@npm:3.1.3"
+  checksum: 10c0/b80c2c3ea3b53a513b7c85c67f94463c60fbd7e12485d6a0fd695c38dcf6000bdbdd5682fafd4e81d034ba441491fe4258c2a4c34b88f026cb60551ea0f632fb
+  languageName: node
+  linkType: hard
+
 "rolldown@npm:~1.5.0":
   version: 1.5.1
   resolution: "rolldown@npm:1.5.1"
@@ -5550,6 +5557,22 @@ __metadata:
   version: 1.6.1
   resolution: "sax@npm:1.6.1"
   checksum: 10c0/c91a71043d60da50fdf1e2cee936fc7ad4c9376afb8d1022aef5655f279433640859ec06b3b49abfcbe578fc7da2828cc1661e45aaedf835f5393496193437fa
+  languageName: node
+  linkType: hard
+
+"schema-dts-lib@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "schema-dts-lib@npm:1.1.0"
+  checksum: 10c0/ee8992c0363b2a37de3562fb21dce3c04db8376ff0e5447c5b4ee5984d904b67507897011dad819c1e3673e0339dd7f07cd0ee0e620a70195b0f7119eeedb463
+  languageName: node
+  linkType: hard
+
+"schema-dts@npm:2.1.0":
+  version: 2.1.0
+  resolution: "schema-dts@npm:2.1.0"
+  dependencies:
+    schema-dts-lib: "npm:^1.1.0"
+  checksum: 10c0/93fc3df29744b9f55e5c8453bbc1969145fa32fa2d132e85d68f3647861d2d22f9b3cc2c0e28e04c7e778d333e2d83d7790d75df0b675d3381fbdb11f4e4309b
   languageName: node
   linkType: hard
 
@@ -5918,6 +5941,8 @@ __metadata:
     prettier: "npm:3.10.3"
     prettier-plugin-astro: "npm:1.1.2"
     prettier-plugin-tailwindcss: "npm:0.8.1"
+    robots-parser: "npm:3.1.3"
+    schema-dts: "npm:2.1.0"
     slugify: "npm:1.6.9"
     stylelint: "npm:18.3.0"
     stylelint-config-standard: "npm:41.1.0"
