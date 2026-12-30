@@ -25,7 +25,7 @@
     "test:quick": "vitest run",
     "bench": "vitest bench --run --project \"unit (bench)\" --reporter=verbose",
     "lint": "yarn lint:js && yarn lint:format && yarn lint:css && yarn lint:knip && yarn lint:consistency",
-    "lint:js": "eslint --max-warnings=0 .",
+    "lint:js": "astro sync && eslint --max-warnings=0 .",
     "lint:format": "prettier --check .",
     "lint:css": "stylelint \"**/*.{css,astro}\"",
     "lint:knip": "knip",

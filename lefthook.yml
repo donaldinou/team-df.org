@@ -13,7 +13,8 @@ pre-commit:
       stage_fixed: true
     eslint:
       glob: '*.{js,mjs,ts,astro}'
-      run: yarn eslint --max-warnings=0 --no-warn-ignored {staged_files}
+      # Typed rules need the types that astro sync generates into .astro/ (git-ignored).
+      run: yarn astro sync && yarn eslint --max-warnings=0 --no-warn-ignored {staged_files}
     stylelint:
       glob: '*.{css,astro}'
       run: yarn stylelint --allow-empty-input {staged_files}

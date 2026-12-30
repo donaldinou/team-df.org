@@ -48,7 +48,7 @@ Yarn refuses package versions published less than 24 hours ago (the Yarn 4.19 de
 | `yarn test:quick`                          | Vitest without coverage (used by the pre-push hook).                                                                                           |
 | `yarn bench`                               | Vitest micro-benchmarks (`*.bench.ts`).                                                                                                        |
 | `yarn lint`                                | `lint:js`, `lint:format`, `lint:css`, `lint:knip`, `lint:consistency`.                                                                         |
-| `yarn lint:js`                             | ESLint, zero warnings allowed.                                                                                                                 |
+| `yarn lint:js`                             | `astro sync` (generates `.astro/types.d.ts`, which the typed rules need), then ESLint with zero warnings allowed.                              |
 | `yarn lint:format`, `yarn format`          | Prettier check, Prettier write.                                                                                                                |
 | `yarn lint:css`                            | Stylelint on `.css` and `.astro`.                                                                                                              |
 | `yarn lint:knip`                           | Unused files, exports and dependencies (knip).                                                                                                 |
