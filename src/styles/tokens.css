@@ -7,6 +7,11 @@
  * Components use the SEMANTIC tokens (--color-surface, --color-fg, ...), which
  * switch with the colour scheme through light-dark(). Yellow is a fill with
  * dark text (--color-accent + --color-accent-fg), never text on sand.
+ * One exception is pending an owner decision: the link token uses the duck
+ * ramp as TEXT on sand (duck-700 on light, duck-300 on dark). It passes the
+ * AA contrast test but breaks that rule. The owner either accepts yellow link
+ * text or links move to the sand or ink scale (underlined), with yellow kept
+ * for fills.
  *
  * src/lib/contrast.ts reads this file: every --color-* declaration must sit in
  * :root or @theme and be a colour, var(--x) or light-dark(a, b) of those.
