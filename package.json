@@ -36,7 +36,7 @@
     "lint:commits": "commitlint --from f5e146e661fccca7fd74a38f094cc5071e834a43 --to HEAD",
     "test:dist": "node scripts/check-dist.ts dist",
     "validate:html:structure": "html-validate \"dist/**/*.html\"",
-    "validate:html:nu": "docker compose -f compose.tools.yaml run --rm vnu",
+    "validate:html:nu": "COMPOSE_IGNORE_ORPHANS=true docker compose -f compose.tools.yaml run --rm vnu",
     "validate:html": "yarn validate:html:structure && yarn validate:html:nu",
     "verify": "yarn lint && yarn typecheck && yarn test && yarn build && yarn test:dist && yarn validate:html",
     "cf:dryrun": "WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --env staging && WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --env production",

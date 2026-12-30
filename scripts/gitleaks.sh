@@ -23,6 +23,8 @@ GIT_COMMON_DIR=$(cd "$(git rev-parse --git-common-dir)" && pwd)
 HOST_UID=$(id -u)
 HOST_GID=$(id -g)
 export REPO_DIR GIT_COMMON_DIR HOST_UID HOST_GID
+# The preview service of compose.yaml may be running: do not warn about it.
+export COMPOSE_IGNORE_ORPHANS=true
 
 case "$mode" in
   staged) set -- git --staged --redact --no-banner --verbose "$REPO_DIR" ;;
