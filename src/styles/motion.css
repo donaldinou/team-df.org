@@ -22,8 +22,15 @@
       }
     }
 
+    /*
+     * Longhands on purpose: with `animation:` plus `animation-timeline`, the CSS
+     * minifier merges them into `animation: ... view()`, a form Chromium rejects
+     * (the whole declaration is dropped and nothing animates).
+     */
     .scroll-reveal {
-      animation: scroll-reveal linear both;
+      animation-name: scroll-reveal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% cover 30%;
     }
