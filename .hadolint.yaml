@@ -1,0 +1,3 @@
+# hadolint configuration. No rule is ignored: add one only with a written reason.
+failure-threshold: style
+ignored: []

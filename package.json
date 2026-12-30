@@ -39,7 +39,10 @@
     "validate:html": "yarn validate:html:structure && yarn validate:html:nu",
     "verify": "yarn lint && yarn typecheck && yarn test && yarn build && yarn test:dist && yarn validate:html",
     "cf:dryrun": "WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --env staging && WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --env production",
-    "cf:dev": "WRANGLER_SEND_METRICS=false wrangler dev --env staging --port 8787"
+    "cf:dev": "WRANGLER_SEND_METRICS=false wrangler dev --env staging --port 8787",
+    "lint:docker": "COMPOSE_IGNORE_ORPHANS=true docker compose -f compose.tools.yaml run --rm hadolint",
+    "docker:build": "docker compose build",
+    "docker:preview": "docker compose up -d --wait preview"
   },
   "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
   "devDependencies": {

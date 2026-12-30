@@ -1,0 +1,31 @@
+# Keep the build context small and free of local state (trap: the git worktree and
+# agent folders sit inside the checkout).
+.git
+.worktrees
+.agents
+.kiro
+.history
+.github
+.yarn
+node_modules
+dist
+.astro
+.generated
+.wrangler
+coverage
+test-results
+playwright-report
+.lighthouseci
+bench-results.json
+design
+docs
+e2e/__screenshots__
+CHANGELOG.md
+.env
+.env.*
+*.log
+# The Dockerfile and compose files do not need to be in the context.
+Dockerfile
+.dockerignore
+compose.yaml
+compose.tools.yaml

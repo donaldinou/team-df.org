@@ -64,3 +64,20 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+  hadolint:
+    # hadolint v2.17.0 (official image, no shell: call the binary directly)
+    image: ghcr.io/hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569
+    user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+    command:
+      ['/bin/hadolint', '--config', '/work/.hadolint.yaml', '/work/Dockerfile']
+    volumes:
+      - './Dockerfile:/work/Dockerfile:ro'
+      - './.hadolint.yaml:/work/.hadolint.yaml:ro'
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
