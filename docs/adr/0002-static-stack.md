@@ -5,7 +5,7 @@
 
 ## Context
 
-Team [_DF_] is dormant and stays a group of friends. The 1.x site was Nuked-Klan 1.7.7, a PHP and MySQL portal that needs a database, a PHP host and constant patching. The new site shows a home page, a team page and a history timeline in French and English, and needs no accounts, forum or admin area.
+Team [\*DF\*] is dormant and stays a group of friends. The 1.x site was Nuked-Klan 1.7.7, a PHP and MySQL portal that needs a database, a PHP host and constant patching. The new site shows a home page, a team page and a history timeline in French and English, and needs no accounts, forum or admin area.
 
 ## Decision
 

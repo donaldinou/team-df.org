@@ -1,6 +1,6 @@
-# Team [_DF_]: website 2.x
+# Team [\*DF\*]: website 2.x
 
-Static, bilingual (French default at `/`, English under `/en/`) website of Team [_DF_], a gaming clan that is now dormant and stays a group of friends. Built with Astro 7 in static mode, served by Cloudflare Workers Static Assets in production and by an unprivileged nginx container for the local and CI preview.
+Static, bilingual (French default at `/`, English under `/en/`) website of Team [\*DF\*], a gaming clan that is now dormant and stays a group of friends. Built with Astro 7 in static mode, served by Cloudflare Workers Static Assets in production and by an unprivileged nginx container for the local and CI preview.
 
 This is the successor of the Nuked-Klan 1.7.7 PHP site. The 1.x history stays available on the `1.x` branch and the `v1.7.7` tag. The 2.x line starts from a clean tree (see [ADR 0002](docs/adr/0002-static-stack.md)).
 
