@@ -1,0 +1,48 @@
+---
+import { TEAM_NAME, type Locale } from '../../config/site.ts';
+import { getDictionary } from '../i18n/index.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  breadcrumbListJsonLd,
+  organizationJsonLd,
+  webPageJsonLd,
+  webSiteJsonLd,
+} from '../lib/jsonld.ts';
+import { canonicalUrl } from '../lib/urls.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+// PROVISIONAL: placeholder home page, the real content comes in a later phase.
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const title = `${t.home.title} | ${t.site.name}`;
+const jsonLd = [
+  organizationJsonLd(),
+  webSiteJsonLd(locale),
+  webPageJsonLd({
+    path: '/',
+    locale,
+    name: title,
+    description: t.site.description,
+  }),
+  breadcrumbListJsonLd([{ name: t.nav.home, url: canonicalUrl('/', locale) }]),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={t.site.description}
+  path="/"
+  jsonLd={jsonLd}
+>
+  <h1 class="text-4xl font-bold">{TEAM_NAME}</h1>
+  <p class="text-fg-muted mt-4 text-lg">{t.home.underConstruction}</p>
+  <!-- Decorative demo of the scroll-driven reveal (see motion.css). -->
+  <div
+    aria-hidden="true"
+    class="scroll-reveal bg-accent mt-16 h-32 rounded-xl"
+  ></div>
+</BaseLayout>

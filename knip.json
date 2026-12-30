@@ -1,5 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["src/pages/**/*.{astro,ts}", "scripts/**/*.ts", "config/**/*.ts"],
+  "entry": [
+    "src/pages/**/*.{astro,ts}",
+    "src/pages/.well-known/*.ts",
+    "scripts/**/*.ts",
+    "config/**/*.ts"
+  ],
   "project": ["**/*.{ts,mjs,astro,css}"]
 }

@@ -11,6 +11,7 @@
     "config/**/*",
     "scripts/**/*",
     "src/**/*",
+    "src/pages/.well-known/**/*",
     "vitest.config.ts"
   ],
   "exclude": [

@@ -1,16 +1,5 @@
 ---
-import { getDictionary } from '../i18n/index.ts';
-import BaseLayout from '../layouts/BaseLayout.astro';
-
-const t = getDictionary('fr');
+import HomePlaceholder from '../components/HomePlaceholder.astro';
 ---
 
-<BaseLayout
-  locale="fr"
-  title={`${t.home.title} | ${t.site.name}`}
-  description={t.site.description}
-  path="/"
->
-  <h1>{t.site.name}</h1>
-  <p>{t.home.underConstruction}</p>
-</BaseLayout>
+<HomePlaceholder locale="fr" />

@@ -1,0 +1,33 @@
+---
+import { getDictionary } from '../i18n/index.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath } from '../lib/urls.ts';
+
+// One bilingual page: a static host serves a single 404 file for every URL.
+const fr = getDictionary('fr');
+const en = getDictionary('en');
+---
+
+<BaseLayout
+  locale="fr"
+  title={`${fr.notFound.title} | ${fr.site.name}`}
+  description={fr.notFound.text}
+  path="/404/"
+  noindex
+  languageSwitch={false}
+>
+  <section>
+    <h1 class="text-3xl font-bold">{fr.notFound.title}</h1>
+    <p class="mt-4">{fr.notFound.text}</p>
+    <p class="mt-4">
+      <a href={localizePath('/', 'fr')}>{fr.notFound.back}</a>
+    </p>
+  </section>
+  <section lang="en" class="border-border mt-12 border-t pt-8">
+    <h2 class="text-3xl font-bold">{en.notFound.title}</h2>
+    <p class="mt-4">{en.notFound.text}</p>
+    <p class="mt-4">
+      <a href={localizePath('/', 'en')}>{en.notFound.back}</a>
+    </p>
+  </section>
+</BaseLayout>
