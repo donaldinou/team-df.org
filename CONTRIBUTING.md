@@ -92,7 +92,7 @@ Changelog: Security
 
 ## Git hooks (Lefthook)
 
-`yarn install` runs a `postinstall` script that installs the hooks with `yarn lefthook install`. It does nothing when there is no `.git`, when `CI` is set or when `LEFTHOOK=0`. The hooks are defined in `lefthook.yml`:
+`yarn install` runs a `postinstall` script that installs the hooks with `yarn hooks:install`. It does nothing when there is no `.git`, when `CI` is set or when `LEFTHOOK=0`. The hooks are defined in `lefthook.yml`:
 
 | Hook         | What it runs                                                                                                                                    |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
