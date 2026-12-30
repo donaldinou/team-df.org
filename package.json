@@ -37,7 +37,9 @@
     "validate:html:structure": "html-validate \"dist/**/*.html\"",
     "validate:html:nu": "docker compose -f compose.tools.yaml run --rm vnu",
     "validate:html": "yarn validate:html:structure && yarn validate:html:nu",
-    "verify": "yarn lint && yarn typecheck && yarn test && yarn build && yarn test:dist && yarn validate:html"
+    "verify": "yarn lint && yarn typecheck && yarn test && yarn build && yarn test:dist && yarn validate:html",
+    "cf:dryrun": "WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --env staging && WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --env production",
+    "cf:dev": "WRANGLER_SEND_METRICS=false wrangler dev --env staging --port 8787"
   },
   "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
   "devDependencies": {
@@ -77,6 +79,7 @@
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   }
 }

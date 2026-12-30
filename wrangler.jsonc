@@ -1,0 +1,31 @@
+// Cloudflare Workers Static Assets: no Worker script, the build output is the site.
+// No secret belongs in this file: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+// come from the environment (see deploy.yml). The same dist/ is deployed to both
+// environments; the noindex header of the workers.dev and staging hosts comes from
+// the host rules of dist/_headers, not from a build flag.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "team-df",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": "./dist",
+    // Matches Astro's build.format 'directory' with trailingSlash 'always':
+    // /en redirects to /en/.
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths answer 404 with dist/404.html.
+    "not_found_handling": "404-page",
+  },
+  "env": {
+    "staging": {
+      "name": "team-df-staging",
+      "workers_dev": true,
+    },
+    "production": {
+      "name": "team-df",
+      "workers_dev": true,
+      // ENABLE AT DNS CUTOVER: see docs/runbooks/dns-cutover.md
+      // wrangler cannot attach a custom domain while the zone is not on Cloudflare.
+      // "routes": [{ "pattern": "www.team-df.org", "custom_domain": true }]
+    },
+  },
+}
