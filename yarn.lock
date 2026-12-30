@@ -1093,6 +1093,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/inter@npm:6.0.1":
+  version: 6.0.1
+  resolution: "@fontsource-variable/inter@npm:6.0.1"
+  checksum: 10c0/665781305f25155885b01501fea3dd1f2efb64ad21da1f96dcc65984234204562447c1c063c59c2c70fd91ba3c935074d4762650e9db1d950069032f3a7a3820
+  languageName: node
+  linkType: hard
+
 "@humanfs/core@npm:^0.19.2":
   version: 0.19.2
   resolution: "@humanfs/core@npm:0.19.2"
@@ -5950,6 +5957,7 @@ __metadata:
     "@commitlint/config-conventional": "npm:21.3.0"
     "@eslint/js": "npm:10.0.1"
     "@fast-check/vitest": "npm:0.6.2"
+    "@fontsource-variable/inter": "npm:6.0.1"
     "@tailwindcss/vite": "npm:4.3.5"
     "@types/culori": "npm:4.0.1"
     "@types/node": "npm:24.19.5"

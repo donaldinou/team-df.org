@@ -29,6 +29,7 @@ export const fr = {
     label: 'Animations',
     on: 'Activées',
     off: 'Désactivées',
+    stop: 'Arrêter les animations',
   },
   footer: {
     line: '© {year} {name}',

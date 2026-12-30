@@ -28,6 +28,7 @@ export const en: Dictionary = {
     label: 'Animations',
     on: 'On',
     off: 'Off',
+    stop: 'Stop animations',
   },
   footer: {
     line: '© {year} {name}',

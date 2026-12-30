@@ -43,6 +43,11 @@ export default tseslint.config(
     },
   },
   {
+    // Classic scripts served as is from public/ run in the browser.
+    files: ['public/**/*.js'],
+    languageOptions: { sourceType: 'script', globals: { ...globals.browser } },
+  },
+  {
     // Plain JavaScript files (root configs) are not part of the TypeScript project.
     files: ['**/*.{js,mjs,cjs}'],
     extends: [tseslint.configs.disableTypeChecked],
