@@ -1,0 +1,6 @@
+{
+  "fixture": true,
+  "text": { "fr": "Fixture citation", "en": "Fixture quote" },
+  "author": "fixture-member",
+  "context": { "fr": "Fixture contexte", "en": "Fixture context" }
+}

@@ -1,0 +1,8 @@
+{
+  "fixture": true,
+  "pseudo": "fixture-member",
+  "aliases": ["fixture-alias"],
+  "category": "fixture-category",
+  "rank": { "fr": "Fixture rang", "en": "Fixture rank" },
+  "bio": { "fr": "Fixture biographie", "en": "Fixture biography" }
+}

@@ -1,0 +1,6 @@
+{
+  "fixture": true,
+  "date": "2000",
+  "text": { "fr": "Fixture évènement", "en": "Fixture event" },
+  "participants": ["fixture-member"]
+}
