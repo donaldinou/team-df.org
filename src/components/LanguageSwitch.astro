@@ -1,0 +1,25 @@
+---
+import { LOCALES, type Locale } from '../../config/site.ts';
+import { getDictionary } from '../i18n/index.ts';
+import { switchLocalePath } from '../lib/urls.ts';
+
+interface Props {
+  locale: Locale;
+  /** Locale-free path of the current page. */
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const target = LOCALES.find((candidate) => candidate !== locale) ?? locale;
+// The name of the target language, written in that language.
+const name = getDictionary(target).language[target];
+---
+
+<a
+  href={switchLocalePath(path, target)}
+  hreflang={target}
+  lang={target}
+  class="border-control-border bg-surface-raised text-fg inline-flex items-center rounded-md border px-3 text-sm font-medium no-underline"
+>
+  {name}
+</a>

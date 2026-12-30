@@ -1,0 +1,85 @@
+---
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import type { Locale } from '../../config/site.ts';
+import JsonLd from '../components/JsonLd.astro';
+import Seo from '../components/Seo.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SkipLink from '../components/SkipLink.astro';
+import { parseTokens, tokenHex } from '../lib/contrast.ts';
+import '../styles/global.css';
+import tokensCss from '../styles/tokens.css?raw';
+
+interface Props {
+  locale: Locale;
+  /** Full document title. */
+  title: string;
+  description: string;
+  /** Locale-free path of the page ("/" for both home pages). */
+  path: string;
+  noindex?: boolean;
+  /** Hides the language switch on pages that exist in one URL only (404). */
+  languageSwitch?: boolean;
+  jsonLd?: readonly object[];
+}
+
+const {
+  locale,
+  title,
+  description,
+  path,
+  noindex = false,
+  languageSwitch = true,
+  jsonLd = [],
+} = Astro.props;
+// theme-color comes from the same tokens as the CSS, so they cannot drift.
+const tokens = parseTokens(tokensCss);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content={tokenHex(tokens, '--color-surface', 'light')}
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content={tokenHex(tokens, '--color-surface', 'dark')}
+    />
+    <title>{title}</title>
+    <Seo
+      locale={locale}
+      title={title}
+      description={description}
+      path={path}
+      noindex={noindex}
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/theme-init.js"></script>
+    <link
+      rel="preload"
+      href={interLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <JsonLd data={jsonLd} />
+  </head>
+  <body class="bg-surface text-fg">
+    <SkipLink locale={locale} />
+    <SiteHeader locale={locale} path={path} languageSwitch={languageSwitch} />
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl px-4 py-10">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+    <script>
+      import '../scripts/preferences.ts';
+    </script>
+  </body>
+</html>

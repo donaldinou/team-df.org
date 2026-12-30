@@ -6,6 +6,7 @@ export const fr = {
   site: {
     name: 'Team [*DF*]',
     description: 'Site de la team [*DF*], en construction.',
+    ogImageAlt: 'Visuel provisoire de la Team [*DF*]',
   },
   nav: {
     label: 'Navigation principale',

@@ -1,0 +1,14 @@
+---
+import type { Locale } from '../../config/site.ts';
+import { getDictionary } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<a href="#main" class="skip-link">
+  {getDictionary(locale).skipLink}
+</a>

@@ -1,19 +1,16 @@
 ---
-import '../styles/global.css';
-import { TEAM_NAME } from '../../config/site.ts';
+import { getDictionary } from '../i18n/index.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const t = getDictionary('fr');
 ---
 
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{TEAM_NAME}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{TEAM_NAME}</h1>
-      <p>Placeholder page. FEAT-003 replaces it.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  locale="fr"
+  title={`${t.home.title} | ${t.site.name}`}
+  description={t.site.description}
+  path="/"
+>
+  <h1>{t.site.name}</h1>
+  <p>{t.home.underConstruction}</p>
+</BaseLayout>

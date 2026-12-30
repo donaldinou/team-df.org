@@ -41,6 +41,11 @@ export default tseslint.config(
     languageOptions: {
       parserOptions: { projectService: false, project: ['./tsconfig.json'] },
     },
+    rules: {
+      // Template expressions (`items.map((x) => <li />)`) have no resolvable
+      // JSX element type in .astro files, so every callback return is flagged.
+      '@typescript-eslint/no-unsafe-return': 'off',
+    },
   },
   {
     // Classic scripts served as is from public/ run in the browser.

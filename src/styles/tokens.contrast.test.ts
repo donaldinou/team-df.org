@@ -5,6 +5,7 @@ import {
   contrastRatio,
   parseTokens,
   resolveColor,
+  tokenHex,
   type ContrastPair,
 } from '../lib/contrast.ts';
 
@@ -118,6 +119,14 @@ describe('contrast helper', () => {
     ['a calc() expression', 'calc(1 + 1)'],
   ])('throws on %s', (_label, value) => {
     expect(() => resolveColor(value, 'light', sample)).toThrow();
+  });
+
+  it('formats a token as hex for one mode', () => {
+    expect(tokenHex(sample, '--color-pick', 'light')).toBe('#000000');
+    expect(tokenHex(sample, '--color-pick', 'dark')).toBe('#ffffff');
+    expect(() => tokenHex(sample, '--color-nope', 'dark')).toThrow(
+      /Unknown token/,
+    );
   });
 
   it('throws on a circular reference', () => {

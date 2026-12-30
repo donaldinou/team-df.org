@@ -1,0 +1,38 @@
+---
+import type { Locale } from '../../config/site.ts';
+import { getDictionary } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale).theme;
+const options = [
+  { value: 'auto', label: t.auto },
+  { value: 'light', label: t.light },
+  { value: 'dark', label: t.dark },
+] as const;
+---
+
+<div
+  role="group"
+  aria-labelledby="theme-toggle-label"
+  data-theme-toggle
+  hidden
+  class="flex items-center gap-1"
+>
+  <span id="theme-toggle-label" class="sr-only">
+    {t.label}
+  </span>
+  {options.map(({ value, label }) => (
+    <button
+      type="button"
+      data-theme-value={value}
+      aria-pressed={value === 'auto' ? 'true' : 'false'}
+      class="border-control-border bg-surface-raised text-fg aria-pressed:bg-accent aria-pressed:text-accent-fg rounded-md border px-3 text-sm font-medium"
+    >
+      {label}
+    </button>
+  ))}
+</div>

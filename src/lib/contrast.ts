@@ -1,4 +1,4 @@
-import { parse, wcagContrast, type Color } from 'culori';
+import { formatHex, parse, wcagContrast, type Color } from 'culori';
 import postcss from 'postcss';
 
 export type ColorMode = 'light' | 'dark';
@@ -134,4 +134,14 @@ export function checkContrast(
       return { ...pair, mode, ratio, pass: ratio >= pair.min };
     }),
   );
+}
+
+/** `#rrggbb` of a token in one mode, e.g. for `<meta name="theme-color">`. */
+export function tokenHex(
+  tokens: TokenMap,
+  name: string,
+  mode: ColorMode,
+): string {
+  if (!tokens.has(name)) throw new Error(`Unknown token ${name}`);
+  return formatHex(resolveColor(`var(${name})`, mode, tokens));
 }

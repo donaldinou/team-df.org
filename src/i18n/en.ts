@@ -5,6 +5,7 @@ export const en: Dictionary = {
   site: {
     name: 'Team [*DF*]',
     description: 'Website of Team [*DF*], under construction.',
+    ogImageAlt: 'Provisional banner of Team [*DF*]',
   },
   nav: {
     label: 'Main navigation',

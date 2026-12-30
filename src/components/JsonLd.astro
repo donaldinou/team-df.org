@@ -1,0 +1,21 @@
+---
+import { serializeJsonLd } from '../lib/jsonld.ts';
+
+interface Props {
+  /** One schema.org object, or several (one script element each). */
+  data: object | readonly object[];
+}
+
+const { data } = Astro.props;
+const items: readonly object[] = Array.isArray(data)
+  ? (data as readonly object[])
+  : [data];
+---
+
+{items.map((item) => (
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={serializeJsonLd(item)}
+  />
+))}

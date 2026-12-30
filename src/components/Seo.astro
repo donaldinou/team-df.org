@@ -1,0 +1,54 @@
+---
+import {
+  LOCALE_TAGS,
+  LOCALES,
+  SITE_NAMES,
+  SITE_URL,
+  type Locale,
+} from '../../config/site.ts';
+import { getDictionary } from '../i18n/index.ts';
+import { canonicalUrl, hreflangAlternates } from '../lib/urls.ts';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Locale-free path of the page. */
+  path: string;
+  /** Keeps the page out of search results and omits canonical and hreflang. */
+  noindex?: boolean;
+}
+
+const { locale, title, description, path, noindex = false } = Astro.props;
+const t = getDictionary(locale);
+const ogLocale = (tag: string) => tag.replace('-', '_');
+const image = `${SITE_URL}/og-default.png`;
+const url = canonicalUrl(path, locale);
+---
+
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+{!noindex && (
+  <>
+    <link rel="canonical" href={url} />
+    {hreflangAlternates(path).map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={href} />
+    ))}
+    <meta property="og:url" content={url} />
+  </>
+)}
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={t.site.ogImageAlt} />
+<meta property="og:site_name" content={SITE_NAMES[locale]} />
+<meta property="og:locale" content={ogLocale(LOCALE_TAGS[locale])} />
+{LOCALES.filter((other) => other !== locale).map((other) => (
+  <meta property="og:locale:alternate" content={ogLocale(LOCALE_TAGS[other])} />
+))}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={t.site.ogImageAlt} />
