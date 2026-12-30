@@ -14,7 +14,7 @@
 - TypeScript strict. Pure logic in `src/lib`, `config`, `scripts` (no Astro imports); `.astro` files and endpoints are thin. Node runs `scripts/*.ts` by type stripping (`erasableSyntaxOnly`): no enums or parameter properties.
 - Zero inline script and style (CSP `'self'` only). `yarn test:dist` enforces it. No `style=` or `on*=` attributes. JSON-LD blocks are allowed.
 - FR and EN parity: add every string to `src/i18n/fr.ts` and `en.ts`. Keep contrast and "stop animations" support.
-- Mark undecided values with `PROVISIONAL`. Flag sample data `fixture: true`.
+- Mark undecided values with `PROVISIONAL`. Flag sample data `fixture: true`; `yarn test:dist` fails if a fixture text reaches `dist/`.
 - Headers, robots and URLs come from their single source. Never duplicate them.
 - Each commit keeps `yarn lint` and `yarn typecheck` green. Knip fails on unused files and exports.
 

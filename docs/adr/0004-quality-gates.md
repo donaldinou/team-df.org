@@ -13,7 +13,7 @@ A dormant project is edited rarely, often by someone who has forgotten the conve
 
 - ESLint 10.17.0 with typed rules, `--max-warnings=0`, plus `eslint-plugin-astro`, `eslint-plugin-jsx-a11y-x` and `eslint-plugin-playwright`.
 - Prettier 3.10.3 (`prettier-plugin-astro`, `prettier-plugin-tailwindcss`), Stylelint 18.3.0, knip 6.59.0 (unused files, exports, dependencies), and `scripts/check-consistency.ts`.
-- `yarn test:dist` (`scripts/check-dist.ts`, parsed with parse5): no inline script or style, SEO head, required files.
+- `yarn test:dist` (`scripts/check-dist.ts`, parsed with parse5): no inline script or style, SEO head, required files, no text of a `fixture: true` entry anywhere in `dist/`.
 - html-validate 11.30.0 (recommended and a11y presets, no rule disabled) and the Nu validator (`--skip-non-html --Werror`; CSS is not checked because it predates `@property` and `animation-timeline`).
 - `yarn licenses:check` (license-checker-rseidelsohn 5.0.1 with `config/licenses.json`, an allowlist and per-package exceptions with a written reason) and `yarn audit:all`.
 - gitleaks v8.30.1 on staged changes (hook) and on `f5e146e..HEAD` (CI).

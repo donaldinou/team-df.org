@@ -13,8 +13,10 @@ import {
   REQUIRED_FILES,
   checkDist,
   findCspViolations,
+  findFixtureLeaks,
   findMissingFiles,
   findSeoProblems,
+  fixtureTexts,
   main,
 } from './check-dist.ts';
 
@@ -188,11 +190,16 @@ describe('findSeoProblems', () => {
 
 describe('build output on disk', () => {
   let root: string;
+  let content: string;
 
-  function write(file: string, content: string): void {
-    const target = join(root, file);
+  function write(file: string, text: string, base = root): void {
+    const target = join(base, file);
     mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, content);
+    writeFileSync(target, text);
+  }
+
+  function writeEntry(file: string, data: unknown): void {
+    write(file, JSON.stringify(data), content);
   }
 
   /** A minimal valid dist: required files, a home and a 404. */
@@ -204,10 +211,12 @@ describe('build output on disk', () => {
 
   beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'check-dist-'));
+    content = mkdtempSync(join(tmpdir(), 'check-dist-content-'));
   });
 
   afterEach(() => {
     rmSync(root, { recursive: true, force: true });
+    rmSync(content, { recursive: true, force: true });
     vi.restoreAllMocks();
   });
 
@@ -240,6 +249,73 @@ describe('build output on disk', () => {
       expect.stringContaining('en/index.html: missing hreflang fr'),
       expect.stringContaining('en/index.html: missing hreflang en'),
       expect.stringContaining('en/index.html: missing hreflang x-default'),
+    ]);
+  });
+
+  it('lists the texts of fixture entries only, without dates or short strings', () => {
+    writeEntry('members/a.json', {
+      fixture: true,
+      pseudo: 'fixture-member',
+      aliases: ['fixture-alias', 'abc'],
+      rank: { fr: 'Fixture rang', en: 'Fixture rank' },
+      since: '2000-01-01',
+      year: '2000',
+      matches: 10,
+      active: true,
+      nothing: null,
+    });
+    writeEntry('quotes/b.json', { fixture: true, author: 'fixture-member' });
+    writeEntry('members/real.json', { fixture: false, pseudo: 'real-member' });
+    writeEntry('members/unflagged.json', { pseudo: 'unflagged-member' });
+    writeEntry('members/list.json', ['fixture-in-a-list']);
+    writeEntry('members/null.json', null);
+    writeEntry('members/text.json', 'fixture-text');
+    write('members/notes.txt', 'ignored-text', content);
+    expect(fixtureTexts(content)).toEqual([
+      'Fixture rang',
+      'Fixture rank',
+      'fixture-alias',
+      'fixture-member',
+    ]);
+  });
+
+  it('lists no fixture text when the content directory is missing', () => {
+    expect(fixtureTexts(join(content, 'nope'))).toEqual([]);
+  });
+
+  it('reports every file that contains a fixture text, whatever its type', () => {
+    writeEntry('quotes/q.json', {
+      fixture: true,
+      text: { fr: 'Fixture citation', en: 'Fixture quote' },
+    });
+    write('index.html', page({ body: '<h1>Fixture quote</h1>' }));
+    write('llms.txt', 'Fixture citation and Fixture quote');
+    write('en/index.html', page());
+    expect(findFixtureLeaks(root, content)).toEqual([
+      'index.html: contains the fixture text "Fixture quote"',
+      'llms.txt: contains the fixture text "Fixture citation"',
+      'llms.txt: contains the fixture text "Fixture quote"',
+    ]);
+  });
+
+  it('finds no leak when there is no fixture or the dist is clean', () => {
+    write('index.html', page({ body: '<h1>Fixture quote</h1>' }));
+    expect(findFixtureLeaks(root, content)).toEqual([]);
+    writeEntry('quotes/q.json', {
+      fixture: true,
+      text: { fr: 'Fixture citation', en: 'Fixture quote' },
+    });
+    write('index.html', page());
+    expect(findFixtureLeaks(root, content)).toEqual([]);
+  });
+
+  it('fails the dist check when a fixture text reaches a page', () => {
+    writeValidDist();
+    writeEntry('members/m.json', { fixture: true, pseudo: 'fixture-member' });
+    expect(checkDist(root, content)).toEqual([]);
+    write('en/index.html', page({ body: '<h1>fixture-member</h1>' }));
+    expect(checkDist(root, content)).toEqual([
+      'en/index.html: contains the fixture text "fixture-member"',
     ]);
   });
 

@@ -12,7 +12,7 @@ The real content (members, quotes, match statistics, timeline) comes from the ow
 - Four Astro content collections in `src/content.config.ts`, each a `glob` loader over `src/content/<name>/**/*.json`: `members`, `quotes`, `stats`, `timeline`. The file only wires loaders. The schemas are in `src/content/schemas.ts`, which does not import `astro:content`, so Vitest and Node can load it.
 - Schemas use Zod through `astro/zod` (the documented path for Astro 6 and later). User-visible text is `localized(...)`, an object with required `fr` and `en`. Slugs match `^[a-z0-9]+(-[a-z0-9]+)*$`. Dates are ISO.
 - Invariants checked by the schemas: statistics satisfy `wins + losses + draws = matches` (`isConsistentStats`, also property-tested), timeline dates are a valid `YYYY` or `YYYY-MM-DD`, texts are non-empty after trimming.
-- Fixtures (`src/content/*/fixture-*.json`) carry `fixture: true`. Pages must not render them as real content. Dates are formatted with `Intl.DateTimeFormat` in UTC, so a build on any machine gives the same text.
+- Fixtures (`src/content/*/fixture-*.json`) carry `fixture: true`. Pages must not render them as real content: `yarn test:dist` (`scripts/check-dist.ts`) fails when a text of a fixture entry appears in any file of `dist/`. Dates are formatted with `Intl.DateTimeFormat` in UTC, so a build on any machine gives the same text.
 - `illustration` is a plain path for now. The content phase may switch to Astro's `image()` helper for optimisation and typing.
 - Slugs are produced by `slugify` (strict, lower case) wrapped in `src/lib/urls.ts`, with property tests for idempotence and charset.
 

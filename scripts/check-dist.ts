@@ -1,7 +1,9 @@
 // Guards the build output: the zero-inline CSP strategy (decision D4), the SEO
-// head of every page and the files other tools expect. Run: node scripts/check-dist.ts dist
+// head of every page, the files other tools expect, and that no fixture text of the
+// content collections reaches the site. Run: node scripts/check-dist.ts dist
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import { SITE_URL } from '../config/site.ts';
 
@@ -20,6 +22,13 @@ export const REQUIRED_FILES = [
 
 const REQUIRED_HREFLANGS = ['fr', 'en', 'x-default'] as const;
 const NOT_FOUND_FILE = '404.html';
+
+/** Content collections, whose entries flagged `fixture: true` must never be published. */
+const CONTENT_PATH = fileURLToPath(new URL('../src/content', import.meta.url));
+
+/** Years and days (`2000`, `2000-01-01`) would match unrelated text, so they are not searched. */
+const DATE_LIKE = /^\d{4}(-\d{2}-\d{2})?$/;
+const MIN_FIXTURE_TEXT_LENGTH = 4;
 
 function* elementsOf(parent: ParentNode): Generator<Element> {
   for (const child of parent.childNodes) {
@@ -152,22 +161,90 @@ export function findMissingFiles(distPath: string): string[] {
   return REQUIRED_FILES.filter((file) => !existsSync(join(distPath, file)));
 }
 
-function htmlFiles(distPath: string): string[] {
+function distFiles(distPath: string): string[] {
   return readdirSync(distPath, { recursive: true, encoding: 'utf8' })
-    .filter(
-      (entry) =>
-        entry.endsWith('.html') && statSync(join(distPath, entry)).isFile(),
-    )
+    .filter((entry) => statSync(join(distPath, entry)).isFile())
     .sort();
 }
 
+function htmlFiles(distPath: string): string[] {
+  return distFiles(distPath).filter((entry) => entry.endsWith('.html'));
+}
+
+function stringsOf(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(stringsOf);
+  if (typeof value === 'object' && value !== null) {
+    return Object.values(value).flatMap(stringsOf);
+  }
+  return [];
+}
+
+/**
+ * Every text of the entries flagged `fixture: true` in `contentPath` (JSON files),
+ * sorted and without duplicates. Years and days are left out (see DATE_LIKE).
+ */
+export function fixtureTexts(contentPath: string = CONTENT_PATH): string[] {
+  if (!existsSync(contentPath)) return [];
+  const texts = new Set<string>();
+  for (const entry of readdirSync(contentPath, {
+    recursive: true,
+    encoding: 'utf8',
+  })) {
+    if (!entry.endsWith('.json')) continue;
+    const data: unknown = JSON.parse(
+      readFileSync(join(contentPath, entry), 'utf8'),
+    );
+    if (
+      typeof data !== 'object' ||
+      data === null ||
+      (data as Record<string, unknown>).fixture !== true
+    ) {
+      continue;
+    }
+    for (const text of stringsOf(data)) {
+      if (text.length >= MIN_FIXTURE_TEXT_LENGTH && !DATE_LIKE.test(text)) {
+        texts.add(text);
+      }
+    }
+  }
+  return [...texts].sort();
+}
+
+/**
+ * Files of `distPath` that contain a fixture text, one problem line per file and text.
+ * The raw text is searched, so a fixture string with `&`, `<` or `"` (written escaped
+ * in HTML) would not be found: keep fixture texts plain.
+ */
+export function findFixtureLeaks(
+  distPath: string,
+  contentPath: string = CONTENT_PATH,
+): string[] {
+  const texts = fixtureTexts(contentPath);
+  if (texts.length === 0) return [];
+  const problems: string[] = [];
+  for (const file of distFiles(distPath)) {
+    const content = readFileSync(join(distPath, file));
+    for (const text of texts) {
+      if (content.includes(text)) {
+        problems.push(`${file}: contains the fixture text "${text}"`);
+      }
+    }
+  }
+  return problems;
+}
+
 /** Every problem of a build output directory, one line each. */
-export function checkDist(distPath: string): string[] {
+export function checkDist(
+  distPath: string,
+  contentPath: string = CONTENT_PATH,
+): string[] {
   if (!existsSync(distPath))
     return [`${distPath} does not exist, run yarn build first`];
-  const problems = findMissingFiles(distPath).map(
-    (file) => `missing file: ${file}`,
-  );
+  const problems = [
+    ...findMissingFiles(distPath).map((file) => `missing file: ${file}`),
+    ...findFixtureLeaks(distPath, contentPath),
+  ];
   const files = htmlFiles(distPath);
   if (files.length === 0) problems.push('no HTML file found');
   for (const file of files) {
