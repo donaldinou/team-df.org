@@ -1,0 +1,58 @@
+/* Base layer: reset on top of Tailwind's preflight, focus, skip link, layout. */
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    line-height: 1.6;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  /* Programmatic focus target of the skip link: no outline needed. */
+  main:focus {
+    outline: none;
+  }
+
+  a {
+    color: var(--color-link);
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Touch targets: at least 44px (WCAG 2.2 SC 2.5.8 asks for 24px). */
+  button,
+  .touch-target {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+  }
+
+  .skip-link {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    z-index: 50;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-accent);
+    color: var(--color-accent-fg);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+}

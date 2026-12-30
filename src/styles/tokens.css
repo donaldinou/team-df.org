@@ -1,0 +1,68 @@
+/*
+ * Design tokens.
+ * PROVISIONAL: values not decided. The direction (sand tones, duck-yellow
+ * accent) is validated, the exact values are not. Only the token names and the
+ * contrast rules are meant to stay (see tokens.contrast.test.ts).
+ *
+ * Components use the SEMANTIC tokens (--color-surface, --color-fg, ...), which
+ * switch with the colour scheme through light-dark(). Yellow is a fill with
+ * dark text (--color-accent + --color-accent-fg), never text on sand.
+ *
+ * src/lib/contrast.ts reads this file: every --color-* declaration must sit in
+ * :root or @theme and be a colour, var(--x) or light-dark(a, b) of those.
+ */
+@theme static {
+  /* Primitive scales */
+  --color-sand-50: #faf6ee;
+  --color-sand-100: #f3ecdc;
+  --color-sand-200: #e7dcc3;
+  --color-sand-300: #d6c5a0;
+  --color-sand-400: #bfa874;
+  --color-sand-500: #a08a58;
+  --color-sand-600: #7d6a41;
+  --color-sand-700: #5f5033;
+  --color-sand-800: #433825;
+  --color-sand-900: #2b2318;
+  --color-sand-950: #1b160f;
+  --color-duck-300: #ffe066;
+  --color-duck-400: #ffd43b;
+  --color-duck-500: #fcc419;
+  --color-duck-700: #8a6100;
+  --color-ink: #1d1a14;
+  --color-paper: #fffdf8;
+  --color-focus-light: #1a4fd6;
+  --color-focus-dark: #8ab4ff;
+
+  /* Semantic tokens: light, dark */
+  --color-surface: light-dark(var(--color-sand-50), var(--color-sand-950));
+  --color-surface-raised: light-dark(var(--color-paper), var(--color-sand-900));
+  --color-fg: light-dark(var(--color-ink), var(--color-sand-100));
+  --color-fg-muted: light-dark(var(--color-sand-700), var(--color-sand-300));
+  --color-border: light-dark(var(--color-sand-300), var(--color-sand-700));
+  --color-control-border: light-dark(
+    var(--color-sand-600),
+    var(--color-sand-400)
+  );
+  --color-link: light-dark(var(--color-duck-700), var(--color-duck-300));
+  --color-accent: light-dark(var(--color-duck-400), var(--color-duck-400));
+  --color-accent-fg: light-dark(var(--color-ink), var(--color-ink));
+  --color-focus: light-dark(var(--color-focus-light), var(--color-focus-dark));
+
+  /* Typography (PROVISIONAL, see fonts.css) */
+  --font-sans:
+    'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI',
+    'Roboto', sans-serif;
+}
+
+/* "auto" follows the system; an explicit choice (set by /theme-init.js) wins. */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
