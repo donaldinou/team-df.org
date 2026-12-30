@@ -5,7 +5,11 @@ import {
   HEADER_RULES,
   type HeaderRule,
 } from '../../config/security-headers.ts';
-import { renderCloudflareHeaders } from './headers.ts';
+import {
+  quoteNginx,
+  renderCloudflareHeaders,
+  renderNginxSnippets,
+} from './headers.ts';
 
 const base = HEADER_RULES.find(({ pattern }) => pattern === '/*');
 const baseHeaders = base?.headers ?? {};
@@ -195,5 +199,67 @@ describe('renderCloudflareHeaders', () => {
         X-Robots-Tag: noindex
       "
     `);
+  });
+});
+describe('quoteNginx', () => {
+  it('wraps the value in double quotes', () => {
+    expect(quoteNginx("default-src 'none'; img-src 'self' data:")).toBe(
+      `"default-src 'none'; img-src 'self' data:"`,
+    );
+  });
+  it('escapes backslashes and double quotes', () => {
+    expect(quoteNginx('a "b" \\c')).toBe('"a \\"b\\" \\\\c"');
+  });
+  it('refuses "$", which nginx would expand', () => {
+    expect(() => quoteNginx('price $5')).toThrow(/expand/);
+  });
+  it.each(['a\nb', 'a\rb', 'a\0b'])('refuses a control character', (value) => {
+    expect(() => quoteNginx(value)).toThrow(/line break/);
+  });
+});
+describe('renderNginxSnippets', () => {
+  const snippets = renderNginxSnippets(HEADER_RULES);
+  it('writes every base header of the source as an add_header ... always line', () => {
+    for (const [name, value] of Object.entries(baseHeaders)) {
+      expect(snippets.securityHeaders, name).toContain(
+        `add_header ${name} ${quoteNginx(value)} always;\n`,
+      );
+    }
+    const lines = snippets.securityHeaders
+      .split('\n')
+      .filter((line) => line.startsWith('add_header'));
+    expect(lines).toHaveLength(Object.keys(baseHeaders).length);
+  });
+  it('keeps the CSP and Permissions-Policy values intact inside the quotes', () => {
+    expect(snippets.securityHeaders).toContain(`"${csp}"`);
+    expect(snippets.securityHeaders).toContain(
+      '"accelerometer=(), autoplay=(), camera=()',
+    );
+  });
+  it('puts the cache rule in its own snippet, without security headers', () => {
+    expect(snippets.cacheImmutable).toContain(
+      'add_header Cache-Control "public, max-age=31536000, immutable" always;',
+    );
+    expect(snippets.cacheImmutable).not.toContain('Content-Security-Policy');
+    expect(snippets.securityHeaders).not.toContain('Cache-Control');
+  });
+  it('skips the host-scoped Cloudflare rules', () => {
+    const all = snippets.securityHeaders + snippets.cacheImmutable;
+    expect(all).not.toContain('X-Robots-Tag');
+    expect(all).not.toContain('workers.dev');
+    expect(all).not.toContain('staging.team-df.org');
+  });
+  it('escapes quotes of an added value', () => {
+    const out = renderNginxSnippets([
+      { pattern: '/*', headers: { 'X-Test': 'say "hi"' } },
+      { pattern: '/_astro/*', headers: {} },
+    ]);
+    expect(out.securityHeaders).toContain(
+      'add_header X-Test "say \\"hi\\"" always;',
+    );
+  });
+  it.each(['/*', '/_astro/*'])('refuses rules without %s', (missing) => {
+    const rules = HEADER_RULES.filter(({ pattern }) => pattern !== missing);
+    expect(() => renderNginxSnippets(rules)).toThrow(missing);
   });
 });
