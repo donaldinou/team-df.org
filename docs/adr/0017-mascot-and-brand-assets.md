@@ -23,6 +23,7 @@ The owner validated a logo (a `d` and an `F` joined by their bar, on a yellow ba
 - The inline SVGs add markup to every page that shows a duck. The Team page, with 17, is the heaviest page (101,626 bytes transferred in the Lighthouse run).
 - The generated CSS is committed, so a build needs no extra step. `yarn assets:build` runs only when a brand source changes.
 - The PNG bytes depend on resvg 2.6.2 with system fonts disabled. Another renderer version changes them and fails the freshness test.
+- `design/brand/fonts/OFL.txt` and the TrueType file carry the font designer's name and contact address, as published. That is third-party text, not the owner's. The OFL requires the notice to stay unchanged when the font is bundled, the file is never served and is not in `dist/`, so it is kept (`DRAFT(A-01)`). It is the one name and e-mail address in the repository that is not the public contact of the site. If the owner wants none, the alternative is to drop the TTF and draw the Open Graph text from the woff2 files with another renderer, which changes `scripts/build-brand-assets.ts` and the committed PNGs. The owner has not decided yet.
 
 ## Alternatives considered
 
