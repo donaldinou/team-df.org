@@ -89,7 +89,7 @@ const total = quotes.length;
             data-quotes-dot
             aria-label={interpolate(t.goTo, { n: index + 1 })}
             aria-current={index === 0 ? 'true' : undefined}
-            class="border-control-border text-fg aria-[current=true]:bg-accent aria-[current=true]:text-accent-fg rounded-md border px-3"
+            class="border-control-border text-fg aria-[current=true]:bg-accent aria-[current=true]:text-accent-fg aria-[current=true]:border-btn-border aria-[current=true]:inset-ring-btn-border aria-[current=true]:inset-ring-1 rounded-md border px-3"
           >
             {index + 1}
           </button>

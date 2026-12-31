@@ -68,6 +68,10 @@ const PAIRS: readonly ContrastPair[] = [
     NON_TEXT,
     ['light'],
   ),
+  // Light only: the selected dot or toggle has a 2px dark edge (border and inset
+  // ring of --color-btn-border) that sets it apart from the thin edge of the others
+  // (WCAG 1.4.11: the state must not rest on the yellow fill alone).
+  ...on('--color-btn-border', ['--color-control-border'], NON_TEXT, ['light']),
   // Dark only: the yellow fill itself stands out on the dark surfaces.
   ...on(
     '--color-accent',
