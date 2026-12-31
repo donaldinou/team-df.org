@@ -3,7 +3,7 @@
 > **Status: PROPOSAL. Nothing in this document is applied.**
 >
 > - No rule, Worker or `_redirects` file exists for these URLs. The repository does not build or ship any redirect for them.
-> - The owner decides. Every mapping below is a draft (ledger id `C-10`, see the DRAFT review document).
+> - The owner decides. Every mapping below is a draft, marked `DRAFT(C-10)`, and is listed in the review document the owner receives.
 > - Scope: only the zone `team-df.org`, and only after the DNS cutover of [dns-cutover.md](dns-cutover.md). Mail records are never touched.
 > - **Indexed URLs were not guessed.** No search engine, archive or log was queried. The rules below follow the way the old software built its URLs, read from the source code of the archived 1.x site, and nothing else. If real indexed URLs matter, take them from Google Search Console or from old access logs and check them against the test plan in section 7.
 
