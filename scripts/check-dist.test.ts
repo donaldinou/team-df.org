@@ -8,11 +8,12 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SITE_URL } from '../config/site.ts';
+import { CONTACT_PARTS, SITE_URL } from '../config/site.ts';
 import {
   REQUIRED_FILES,
   checkDist,
   findCspViolations,
+  findAddressLeaks,
   findFixtureLeaks,
   findMissingFiles,
   findMissingImages,
@@ -389,6 +390,64 @@ describe('build output on disk', () => {
     expect(checkDist(root, content)).toEqual([
       'en/index.html: contains the fixture text "fixture-member"',
     ]);
+  });
+
+  describe('findAddressLeaks', () => {
+    const parts = { local: 'some_one', domain: 'example.org' };
+
+    it('finds the joined address in any file, whatever the type', () => {
+      write(
+        'index.html',
+        page({ body: '<p>write to some_one@example.org</p>' }),
+      );
+      write('llms.txt', 'Contact: some_one@example.org');
+      write(
+        'en/index.html',
+        page({ body: '<p>some_one [at] example [dot] org</p>' }),
+      );
+      write('_astro/app.js', 'const a="some_one@example.org"');
+      expect(findAddressLeaks(root, parts)).toEqual([
+        '_astro/app.js: contains the contact address',
+        'index.html: contains the contact address',
+        'llms.txt: contains the contact address',
+      ]);
+    });
+
+    it.each([
+      ['upper case', 'SOME_ONE@EXAMPLE.ORG'],
+      ['a mailto link', 'mailto:some_one@example.org'],
+      ['a percent-encoded at sign', 'some_one%40example.org'],
+      ['a decimal entity', 'some_one&#64;example.org'],
+      ['a hexadecimal entity', 'some_one&#x40;example.org'],
+      ['a named entity', 'some_one&commat;example.org'],
+      ['a JSON escape', '{"email":"some_one\\u0040example.org"}'],
+    ])('finds the address written with %s', (_label, text) => {
+      write('index.html', text);
+      expect(findAddressLeaks(root, parts)).toEqual([
+        'index.html: contains the contact address',
+      ]);
+    });
+
+    it('accepts the two halves apart, as the copy button carries them', () => {
+      write(
+        'legal/index.html',
+        page({
+          body: '<button data-local="some_one" data-domain="example.org">x</button><p>some_one [at] example [dot] org</p>',
+        }),
+      );
+      expect(findAddressLeaks(root, parts)).toEqual([]);
+    });
+
+    it('checks the address of the site by default', () => {
+      const address = `${CONTACT_PARTS.local}@${CONTACT_PARTS.domain}`;
+      write('index.html', page({ body: `<p>${address}</p>` }));
+      expect(findAddressLeaks(root)).toEqual([
+        'index.html: contains the contact address',
+      ]);
+      expect(checkDist(root, content)).toContain(
+        'index.html: contains the contact address',
+      );
+    });
   });
 
   it('reports a missing dist directory and an empty one', () => {

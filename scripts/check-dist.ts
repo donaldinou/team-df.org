@@ -1,11 +1,13 @@
 // Guards the build output: the zero-inline CSP strategy (decision D4), the SEO
-// head of every page, the files other tools expect, and that no fixture text of the
-// content collections reaches the site. Run: node scripts/check-dist.ts dist
+// head of every page, the files other tools expect, that no fixture text of the
+// content collections reaches the site and that the contact address is nowhere in
+// clear. Run: node scripts/check-dist.ts dist
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
-import { SITE_URL } from '../config/site.ts';
+import { CONTACT_PARTS, SITE_URL } from '../config/site.ts';
+import { joinAddress, type ContactParts } from '../src/lib/contact.ts';
 
 type Element = DefaultTreeAdapterMap['element'];
 type ParentNode = DefaultTreeAdapterMap['parentNode'];
@@ -258,6 +260,38 @@ export function findFixtureLeaks(
   return problems;
 }
 
+/** Ways to write the at sign in a file: plain, percent-encoded, HTML entities, JSON escape. */
+const AT_SIGNS = [
+  '@',
+  '%40',
+  '&#64;',
+  '&#x40;',
+  '&commat;',
+  '\\u0040',
+] as const;
+/**
+ * Files of `distPath` that contain the contact address, joined, whatever the
+ * case and however the at sign is written. The address is protected against
+ * harvesters: it must appear in no page, JSON-LD block, script, llms file or
+ * security.txt. One problem line per file.
+ */
+export function findAddressLeaks(
+  distPath: string,
+  parts: ContactParts = CONTACT_PARTS,
+): string[] {
+  const address = joinAddress(parts).toLowerCase();
+  const needles = AT_SIGNS.map((at) => address.replace('@', at));
+  const problems: string[] = [];
+  for (const file of distFiles(distPath)) {
+    const content = readFileSync(join(distPath, file))
+      .toString('latin1')
+      .toLowerCase();
+    if (needles.some((needle) => content.includes(needle))) {
+      problems.push(`${file}: contains the contact address`);
+    }
+  }
+  return problems;
+}
 /** Every problem of a build output directory, one line each. */
 export function checkDist(
   distPath: string,
@@ -268,6 +302,7 @@ export function checkDist(
   const problems = [
     ...findMissingFiles(distPath).map((file) => `missing file: ${file}`),
     ...findFixtureLeaks(distPath, contentPath),
+    ...findAddressLeaks(distPath),
   ];
   const files = htmlFiles(distPath);
   if (files.length === 0) problems.push('no HTML file found');

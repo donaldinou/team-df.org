@@ -1,6 +1,7 @@
 ---
 import { TEAM_NAME, type Locale } from '../../config/site.ts';
 import { getDictionary, interpolate } from '../i18n/index.ts';
+import { pagePath } from '../lib/routes.ts';
 
 interface Props {
   locale: Locale;
@@ -16,7 +17,13 @@ const line = interpolate(t.footer.line, {
 ---
 
 <footer class="border-border bg-surface-raised text-fg-muted border-t">
-  <div class="mx-auto max-w-5xl px-4 py-6 text-sm">
-    <p>{line}</p>
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 text-sm">
+    <p data-footer-year>{line}</p>
+    <a
+      href={pagePath('legal', locale)}
+      class="touch-target inline-flex items-center"
+    >
+      {t.legal.title}
+    </a>
   </div>
 </footer>

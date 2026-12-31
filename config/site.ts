@@ -59,10 +59,14 @@ export const CONTACT_PARTS = {
 } as const;
 /**
  * DRAFT(C-11): hosting provider named in the legal notice. Source of the
- * address: section 20 of https://www.cloudflare.com/terms/.
+ * address: section 20 of https://www.cloudflare.com/terms/ (read on
+ * 2026-12-31). Neither that page nor https://www.cloudflare.com/privacypolicy/
+ * publishes a telephone number for Cloudflare, Inc., so none is given: the
+ * owner has to decide whether the legal notice needs one.
  */
 export const HOSTING = {
   name: 'Cloudflare, Inc.',
   address: '101 Townsend St., San Francisco, California 94107, USA',
   url: 'https://www.cloudflare.com/',
+  privacyUrl: 'https://www.cloudflare.com/privacypolicy/',
 } as const;

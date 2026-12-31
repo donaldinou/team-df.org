@@ -1,0 +1,33 @@
+---
+import { CONTACT_PARTS, type Locale } from '../../config/site.ts';
+import { getDictionary } from '../i18n/index.ts';
+import { obfuscateAddress } from '../lib/contact.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale).legal;
+// The joined address is never written in the page: the text is the obfuscated
+// fallback, and the copy button carries the two halves (a script joins them).
+---
+
+<div class="mt-4 flex flex-wrap items-center gap-3">
+  <p class="border-border bg-surface-raised rounded-md border px-3 py-2 font-mono">
+    {obfuscateAddress(locale)}
+  </p>
+  <button
+    type="button"
+    data-reveal
+    data-copy-address
+    data-local={CONTACT_PARTS.local}
+    data-domain={CONTACT_PARTS.domain}
+    data-copied={t.copied}
+    data-failed={t.copyFailed}
+    class="bg-accent text-accent-fg border-btn-border font-display rounded-md border-2 px-4"
+  >
+    {t.copy}
+  </button>
+  <div role="status" data-copy-status class="w-full text-sm"></div>
+</div>

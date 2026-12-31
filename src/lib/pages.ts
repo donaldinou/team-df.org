@@ -37,4 +37,11 @@ export const PAGES: readonly PageEntry[] = [
     body: (dictionary) => dictionary.history.origin.join('\n\n'),
     navLabel: (dictionary) => dictionary.nav.history,
   },
+  {
+    // Not in the navigation: the footer links to it.
+    id: 'legal',
+    title: (dictionary) => dictionary.legal.title,
+    description: (dictionary) => dictionary.legal.description,
+    body: (dictionary) => dictionary.legal.editor.join('\n\n'),
+  },
 ];

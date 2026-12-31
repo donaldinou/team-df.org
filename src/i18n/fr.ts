@@ -72,6 +72,47 @@ export const fr = {
     timelineTitle: 'Frise chronologique',
     participants: 'Participants',
   },
+  // DRAFT(T-09), DRAFT(T-10), DRAFT(T-11), DRAFT(C-13): the legal notice is a
+  // draft, not legal advice. The owner has to have it reviewed before relying on it.
+  legal: {
+    title: 'Mentions légales',
+    description:
+      'Mentions légales du site de la team [*DF*] : éditeur, hébergeur, contact, cookies et données personnelles, droits.',
+    editorTitle: 'Éditeur',
+    editor: [
+      'Ce site est un site personnel, sans but commercial, édité à titre non professionnel par la team [*DF*], un groupe d’amis.',
+      'L’éditeur est une personne physique qui a choisi de rester anonyme.',
+    ],
+    hostTitle: 'Hébergeur',
+    host: 'Le site est hébergé par {name}, {address}.',
+    hostPrivacy: 'Politique de confidentialité de l’hébergeur',
+    contactTitle: 'Contact',
+    contact:
+      'Pour toute question, écrivez à l’adresse ci-dessous. Elle est écrite de façon à limiter le spam : remplacez « [{at}] » par @ et « [{dot}] » par un point.',
+    at: 'arobase',
+    dot: 'point',
+    copy: 'Copier l’adresse',
+    copied: 'Adresse copiée.',
+    copyFailed: 'La copie a échoué : recopiez l’adresse écrite ci-dessus.',
+    dataTitle: 'Cookies et données personnelles',
+    data: [
+      'Ce site n’utilise ni cookie, ni outil de mesure d’audience, ni script ou police venant d’un tiers, et il n’a aucun formulaire.',
+      'Si vous choisissez un thème (clair ou sombre) ou l’arrêt des animations, ce choix est gardé dans le stockage local de votre navigateur. Il reste sur votre appareil et n’est jamais envoyé.',
+      'Comme tout hébergeur, Cloudflare traite des données techniques de connexion (par exemple l’adresse IP) pour délivrer le site et le protéger. Les messages envoyés à l’adresse de contact ne servent qu’à répondre.',
+      'Le lien vers le serveur Discord mène à un service tiers, qui a ses propres conditions.',
+    ],
+    trademarksTitle: 'Marques et indépendance',
+    trademarks: [
+      'Ce site est un projet d’amis. Il n’a aucun lien avec Valve Corporation ni avec The Walt Disney Company, et il n’est ni approuvé ni soutenu par elles.',
+      'Counter-Strike est une marque de Valve Corporation. Les pseudos des membres reprennent des noms de personnages de l’univers de Donald Duck, qui appartiennent à leurs ayants droit. Les canards illustrés sur ce site sont des créations originales qui évoquent ces personnages sans les reproduire.',
+    ],
+    rightsTitle: 'Droits',
+    rights: [
+      'Le code source du site est publié sous licence MIT.',
+      'Les textes, les illustrations, le logo et la marque Team [*DF*] ne sont pas couverts par cette licence : tous droits réservés.',
+    ],
+    rightsSource: 'Code source sur GitHub',
+  },
   notFound: {
     title: 'Page introuvable',
     text: 'Cette page n’existe pas ou a été déplacée.',

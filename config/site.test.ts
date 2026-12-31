@@ -83,5 +83,6 @@ describe('contact and links', () => {
     expect(HOSTING.name).not.toBe('');
     expect(HOSTING.address).not.toBe('');
     expect(HOSTING.url).toMatch(/^https:\/\//);
+    expect(HOSTING.privacyUrl).toMatch(/^https:\/\//);
   });
 });

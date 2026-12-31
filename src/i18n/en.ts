@@ -72,6 +72,47 @@ export const en: Dictionary = {
     timelineTitle: 'Timeline',
     participants: 'Participants',
   },
+  // DRAFT(T-09), DRAFT(T-10), DRAFT(T-11), DRAFT(C-13): the legal notice is a
+  // draft, not legal advice. The owner has to have it reviewed before relying on it.
+  legal: {
+    title: 'Legal notice',
+    description:
+      'Legal notice of the Team [*DF*] website: publisher, host, contact, cookies and personal data, rights.',
+    editorTitle: 'Publisher',
+    editor: [
+      'This is a personal, non-commercial website, published on a non-professional basis by Team [*DF*], a group of friends.',
+      'The publisher is a private individual who has chosen to remain anonymous.',
+    ],
+    hostTitle: 'Host',
+    host: 'The site is hosted by {name}, {address}.',
+    hostPrivacy: 'Privacy policy of the host',
+    contactTitle: 'Contact',
+    contact:
+      'For any question, write to the address below. It is written in a way that limits spam: replace "[{at}]" with @ and "[{dot}]" with a dot.',
+    at: 'at',
+    dot: 'dot',
+    copy: 'Copy the address',
+    copied: 'Address copied.',
+    copyFailed: 'Copying failed: retype the address written above.',
+    dataTitle: 'Cookies and personal data',
+    data: [
+      'This site uses no cookie, no audience measurement tool and no script or font from a third party, and it has no form.',
+      'If you choose a theme (light or dark) or to stop the animations, that choice is kept in the local storage of your browser. It stays on your device and is never sent.',
+      'Like any host, Cloudflare processes technical connection data (for example the IP address) to deliver and protect the site. Messages sent to the contact address are only used to reply.',
+      'The link to the Discord server leads to a third-party service, which has its own terms.',
+    ],
+    trademarksTitle: 'Trademarks and independence',
+    trademarks: [
+      'This site is a project of friends. It has no link with Valve Corporation or The Walt Disney Company, and it is neither approved nor supported by them.',
+      'Counter-Strike is a trademark of Valve Corporation. The nicknames of the members borrow names of characters from the Donald Duck universe, which belong to their rights holders. The ducks illustrated on this site are original creations that evoke those characters without reproducing them.',
+    ],
+    rightsTitle: 'Rights',
+    rights: [
+      'The source code of the site is released under the MIT license.',
+      'The texts, the illustrations, the logo and the Team [*DF*] brand are not covered by that license: all rights reserved.',
+    ],
+    rightsSource: 'Source code on GitHub',
+  },
   notFound: {
     title: 'Page not found',
     text: 'This page does not exist or has been moved.',

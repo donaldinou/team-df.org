@@ -49,6 +49,15 @@
     outline-offset: 2px;
   }
 
+  /*
+   * Controls that need a script (copy button, slider controls) carry
+   * data-reveal: without JavaScript they would be dead buttons, so they are
+   * not shown. The script that reveals them is added with the behaviours.
+   */
+  html:not([data-js]) [data-reveal] {
+    display: none;
+  }
+
   /* Touch targets: at least 44px (WCAG 2.2 SC 2.5.8 asks for 24px). */
   button,
   .touch-target {

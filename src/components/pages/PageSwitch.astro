@@ -1,6 +1,7 @@
 ---
 import type { Locale, PageId } from '../../../config/site.ts';
 import HistoryPage from './HistoryPage.astro';
+import LegalPage from './LegalPage.astro';
 import TeamPage from './TeamPage.astro';
 
 interface Props {
@@ -16,3 +17,4 @@ const { id, locale } = Astro.props;
     an empty document and fails `yarn test:dist` (no h1). */}
 {id === 'team' && <TeamPage locale={locale} />}
 {id === 'history' && <HistoryPage locale={locale} />}
+{id === 'legal' && <LegalPage locale={locale} />}
