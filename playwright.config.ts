@@ -3,7 +3,8 @@
 // Visual baselines exist for Linux only: the snapshot path has no platform suffix.
 import { defineConfig, devices } from '@playwright/test';
 import { BASE_URL } from './e2e/helpers/baseUrl.ts';
-const FUNCTIONAL_SPECS = /(smoke|a11y|preferences)\.spec\.ts$/;
+const FUNCTIONAL_SPECS =
+  /(smoke|a11y|preferences|slider|stats|contact|effects)\.spec\.ts$/;
 const VISUAL_SPECS = /visual\.spec\.ts$/;
 export default defineConfig({
   testDir: 'e2e',

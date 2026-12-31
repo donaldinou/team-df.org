@@ -26,7 +26,12 @@ const total = quotes.length;
   <h2 id="quotes-title" class="text-3xl">
     {t.title}
   </h2>
-  <div class="quotes-track mt-6" data-quotes-track>
+  <div
+    class="quotes-track mt-6"
+    data-quotes-track
+    role="group"
+    aria-labelledby="quotes-title"
+  >
     {quotes.map((quote, index) => (
       <div
         role="group"
@@ -50,7 +55,7 @@ const total = quotes.length;
       </div>
     ))}
   </div>
-  {/* Slider controls: hidden until the script that drives them has run. */}
+  {/* Slider controls: they take their room at once (CLS) but stay invisible until carousel.ts has run. */}
   <div
     class="mt-4 flex flex-wrap items-center gap-3"
     data-reveal
@@ -117,10 +122,10 @@ const total = quotes.length;
       data-pause-label={t.pause}
       data-play-label={t.play}
       aria-label={t.pause}
-      aria-pressed="false"
       class="border-control-border bg-surface-raised text-fg rounded-md border px-3"
     >
       <svg
+        class="icon-pause"
         aria-hidden="true"
         width="16"
         height="16"
@@ -129,6 +134,19 @@ const total = quotes.length;
       >
         <path d="M4 3h3v10H4zM9 3h3v10H9z" />
       </svg>
+      <svg
+        class="icon-play"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="currentColor"
+      >
+        <path d="M5 3l8 5-8 5z" />
+      </svg>
     </button>
   </div>
 </section>
+<script>
+  import '../scripts/carousel.ts';
+</script>
