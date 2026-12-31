@@ -36,9 +36,14 @@
       "reason": "Playwright wrapper of axe-core, test-only. Unmodified, not shipped in dist/."
     },
     {
-      "package": "@fontsource-variable/inter",
+      "package": "@fontsource/lilita-one",
       "licenses": "OFL-1.1",
-      "reason": "Self-hosted Inter font files that ARE shipped in dist/. The SIL Open Font License allows bundling and redistribution of the unmodified font with software, provided the font is not sold on its own and keeps its license text and name."
+      "reason": "Self-hosted Lilita One font files that ARE shipped in dist/. The SIL Open Font License allows bundling and redistribution of the unmodified font with software, provided the font is not sold on its own and keeps its license text and name."
+    },
+    {
+      "package": "@fontsource/atkinson-hyperlegible",
+      "licenses": "OFL-1.1",
+      "reason": "Self-hosted Atkinson Hyperlegible font files that ARE shipped in dist/. The SIL Open Font License allows bundling and redistribution of the unmodified font with software, provided the font is not sold on its own and keeps its license text and name."
     },
     {
       "package": "spdx-exceptions",

@@ -1,5 +1,6 @@
 ---
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import atkinsonLatin from '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2?url';
+import lilitaLatin from '@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2?url';
 import type { Locale } from '../../config/site.ts';
 import JsonLd from '../components/JsonLd.astro';
 import Seo from '../components/Seo.astro';
@@ -64,7 +65,14 @@ const tokens = parseTokens(tokensCss);
     <script is:inline src="/theme-init.js"></script>
     <link
       rel="preload"
-      href={interLatin}
+      href={lilitaLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={atkinsonLatin}
       as="font"
       type="font/woff2"
       crossorigin

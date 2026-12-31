@@ -1384,10 +1384,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/inter@npm:6.0.1":
-  version: 6.0.1
-  resolution: "@fontsource-variable/inter@npm:6.0.1"
-  checksum: 10c0/665781305f25155885b01501fea3dd1f2efb64ad21da1f96dcc65984234204562447c1c063c59c2c70fd91ba3c935074d4762650e9db1d950069032f3a7a3820
+"@fontsource/atkinson-hyperlegible@npm:6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource/atkinson-hyperlegible@npm:6.0.0"
+  checksum: 10c0/82be06f651356b5263cca7fd628e64749c44ea387d98811c6653725b27a20a4885896f823751131cefa51418dba04ba21540c3347a4b30bf57411f17ebdf6683
+  languageName: node
+  linkType: hard
+
+"@fontsource/lilita-one@npm:6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource/lilita-one@npm:6.0.0"
+  checksum: 10c0/1b4693473c050697a8043b146ffea2d5ad88959bedbc26790a90e0914a677c69664bd6d97fb9c2a46e86a16d1a44ce5dadf107deac68c190fcdcfdfe594bb82a
   languageName: node
   linkType: hard
 
@@ -9930,7 +9937,8 @@ __metadata:
     "@commitlint/load": "npm:21.3.0"
     "@eslint/js": "npm:10.0.1"
     "@fast-check/vitest": "npm:0.6.2"
-    "@fontsource-variable/inter": "npm:6.0.1"
+    "@fontsource/atkinson-hyperlegible": "npm:6.0.0"
+    "@fontsource/lilita-one": "npm:6.0.0"
     "@lhci/cli": "npm:0.18.0"
     "@playwright/test": "npm:1.66.1"
     "@tailwindcss/vite": "npm:4.3.5"

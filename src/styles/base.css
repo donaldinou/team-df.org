@@ -7,6 +7,15 @@
     scroll-behavior: smooth;
   }
 
+  /* Lilita One has one weight: no synthetic bold on top of it. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-synthesis-weight: none;
+    font-weight: 400;
+  }
+
   body {
     display: flex;
     min-height: 100dvh;

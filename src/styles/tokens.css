@@ -67,8 +67,11 @@
 
   /* Typography (see fonts.css) */
   --font-sans:
-    'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI',
-    'Roboto', sans-serif;
+    'Atkinson Hyperlegible', 'Atkinson Hyperlegible Fallback', system-ui,
+    -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+  --font-display:
+    'Lilita One', 'Lilita One Fallback', 'Arial Rounded MT Bold', system-ui,
+    -apple-system, 'Segoe UI', 'Roboto', sans-serif;
 }
 
 /* "auto" follows the system; an explicit choice (set by /theme-init.js) wins. */
