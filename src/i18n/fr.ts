@@ -16,8 +16,6 @@ export const fr = {
   nav: {
     label: 'Navigation principale',
     home: 'Accueil',
-    placeholderOne: 'Page à venir',
-    placeholderTwo: 'Autre page à venir',
   },
   skipLink: 'Aller au contenu',
   language: {

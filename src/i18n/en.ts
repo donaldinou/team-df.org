@@ -15,8 +15,6 @@ export const en: Dictionary = {
   nav: {
     label: 'Main navigation',
     home: 'Home',
-    placeholderOne: 'Page coming soon',
-    placeholderTwo: 'Another page coming soon',
   },
   skipLink: 'Skip to content',
   language: {

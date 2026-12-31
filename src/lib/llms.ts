@@ -1,7 +1,7 @@
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../config/site.ts';
 import { getDictionary } from '../i18n/index.ts';
 import { PAGES } from './pages.ts';
-import { canonicalUrl } from './urls.ts';
+import { pageUrl } from './routes.ts';
 
 /** Header shared by both files: H1 and the blockquote summary (default locale first). */
 function header(): string[] {
@@ -26,7 +26,7 @@ export function buildLlmsTxt(): string {
     lines.push(`## ${sectionTitle(locale)}`, '');
     for (const page of PAGES) {
       lines.push(
-        `- [${page.title(dictionary)}](${canonicalUrl(page.path, locale)}): ${page.description(dictionary)}`,
+        `- [${page.title(dictionary)}](${pageUrl(page.id, locale)}): ${page.description(dictionary)}`,
       );
     }
     lines.push('');
@@ -44,7 +44,7 @@ export function buildLlmsFullTxt(): string {
       lines.push(
         `### ${page.title(dictionary)}`,
         '',
-        canonicalUrl(page.path, locale),
+        pageUrl(page.id, locale),
         '',
         page.description(dictionary),
         '',

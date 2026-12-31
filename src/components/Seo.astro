@@ -5,26 +5,37 @@ import {
   SITE_NAMES,
   SITE_URL,
   type Locale,
+  type PageId,
 } from '../../config/site.ts';
 import { getDictionary } from '../i18n/index.ts';
 import { OG_HEIGHT, OG_WIDTH, ogImagePath } from '../lib/ogImage.ts';
-import { canonicalUrl, hreflangAlternates } from '../lib/urls.ts';
+import { pageAlternates, pageUrl } from '../lib/routes.ts';
+import { canonicalUrl } from '../lib/urls.ts';
 
 interface Props {
   locale: Locale;
   title: string;
   description: string;
-  /** Locale-free path of the page. */
-  path: string;
+  /** Page of the registry. */
+  page?: PageId | undefined;
+  /** Locale-free path of a page outside the registry (the 404 page). */
+  path?: string | undefined;
   /** Keeps the page out of search results and omits canonical and hreflang. */
   noindex?: boolean;
 }
 
-const { locale, title, description, path, noindex = false } = Astro.props;
+const { locale, title, description, page, path, noindex = false } = Astro.props;
 const t = getDictionary(locale);
 const ogLocale = (tag: string) => tag.replace('-', '_');
 const image = `${SITE_URL}${ogImagePath(locale)}`;
-const url = canonicalUrl(path, locale);
+if (page === undefined && path === undefined) {
+  throw new Error('Seo needs a page id or a path');
+}
+const url =
+  page !== undefined
+    ? pageUrl(page, locale)
+    : canonicalUrl(path ?? '/', locale);
+const alternates = page !== undefined ? pageAlternates(page) : [];
 ---
 
 <meta name="description" content={description} />
@@ -32,7 +43,7 @@ const url = canonicalUrl(path, locale);
 {!noindex && (
   <>
     <link rel="canonical" href={url} />
-    {hreflangAlternates(path).map(({ hreflang, href }) => (
+    {alternates.map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />
     ))}
     <meta property="og:url" content={url} />

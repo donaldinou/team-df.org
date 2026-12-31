@@ -8,6 +8,7 @@ import {
   LOCALE_TAGS,
   SITE_URL,
 } from './config/site.ts';
+import { pageIdFromPath, pageUrl } from './src/lib/routes.ts';
 
 export default defineConfig({
   site: SITE_URL,
@@ -22,7 +23,20 @@ export default defineConfig({
     sitemap({
       // The 404 page must not be listed.
       filter: (page) => !page.endsWith('/404/'),
-      i18n: { defaultLocale: DEFAULT_LOCALE, locales: { ...LOCALE_TAGS } },
+      // The integration pairs the languages of a page by identical paths, which
+      // does not hold when the slugs differ (/histoire/ and /en/history/): the
+      // alternates come from the page registry instead.
+      serialize: (item) => {
+        const id = pageIdFromPath(new URL(item.url).pathname);
+        if (id === undefined) return item;
+        return {
+          ...item,
+          links: LOCALES.map((locale) => ({
+            lang: LOCALE_TAGS[locale],
+            url: pageUrl(id, locale),
+          })),
+        };
+      },
     }),
   ],
   i18n: {

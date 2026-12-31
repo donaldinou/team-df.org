@@ -8,7 +8,7 @@ import {
   webPageJsonLd,
   webSiteJsonLd,
 } from '../lib/jsonld.ts';
-import { canonicalUrl } from '../lib/urls.ts';
+import { pagePath, pageUrl } from '../lib/routes.ts';
 import Mascot from './Mascot.astro';
 
 interface Props {
@@ -25,12 +25,12 @@ const jsonLd = [
   organizationJsonLd(),
   webSiteJsonLd(locale),
   webPageJsonLd({
-    path: '/',
+    path: pagePath('home', locale),
     locale,
     name: title,
     description: t.site.description,
   }),
-  breadcrumbListJsonLd([{ name: t.nav.home, url: canonicalUrl('/', locale) }]),
+  breadcrumbListJsonLd([{ name: t.nav.home, url: pageUrl('home', locale) }]),
 ];
 ---
 
@@ -38,7 +38,7 @@ const jsonLd = [
   locale={locale}
   title={title}
   description={t.site.description}
-  path="/"
+  page="home"
   jsonLd={jsonLd}
 >
   <h1 class="text-4xl font-bold">{TEAM_NAME}</h1>

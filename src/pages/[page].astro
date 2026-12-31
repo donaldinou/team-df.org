@@ -1,0 +1,13 @@
+---
+import { PAGE_SLUGS } from '../../config/site.ts';
+import { PAGES } from '../lib/pages.ts';
+
+// Every page of the registry but the home page (src/pages/index.astro), in
+// French. The slug comes from config/site.ts.
+export function getStaticPaths() {
+  return PAGES.filter(({ id }) => id !== 'home').map(({ id }) => ({
+    params: { page: PAGE_SLUGS[id].fr },
+    props: { id },
+  }));
+}
+---

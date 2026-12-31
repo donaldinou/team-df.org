@@ -1,23 +1,28 @@
 ---
-import type { Locale } from '../../config/site.ts';
+import type { Locale, PageId } from '../../config/site.ts';
 import logoUrl from '../assets/brand/logo-color.svg?url';
 import { getDictionary } from '../i18n/index.ts';
-import { localizePath } from '../lib/urls.ts';
+import { PAGES } from '../lib/pages.ts';
+import { pagePath } from '../lib/routes.ts';
 import LanguageSwitch from './LanguageSwitch.astro';
 import MotionToggle from './MotionToggle.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   locale: Locale;
-  /** Locale-free path of the current page. */
-  path: string;
+  /** The current page; none on a page outside the registry (404). */
+  page?: PageId | undefined;
   languageSwitch?: boolean;
 }
 
-const { locale, path, languageSwitch = true } = Astro.props;
+const { locale, page, languageSwitch = true } = Astro.props;
 const t = getDictionary(locale);
-const home = localizePath('/', locale);
-const isHome = path === '/';
+const home = pagePath('home', locale);
+const items = PAGES.flatMap(({ id, navLabel }) =>
+  navLabel === undefined
+    ? []
+    : [{ id, label: navLabel(t), href: pagePath(id, locale) }],
+);
 ---
 
 <header class="border-border bg-surface-raised border-b">
@@ -31,31 +36,23 @@ const isHome = path === '/';
     </a>
     <nav aria-label={t.nav.label}>
       <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <li>
-          <a
-            href={home}
-            aria-current={isHome ? 'page' : undefined}
-            class="touch-target inline-flex items-center"
-          >
-            {t.nav.home}
-          </a>
-        </li>
-        {/* PROVISIONAL: placeholders, not links, until the pages exist.
-           aria-disabled is not used: the Nu validator rejects it on a span (generic role). */}
-        <li>
-          <span class="text-fg-muted inline-flex items-center">
-            {t.nav.placeholderOne}
-          </span>
-        </li>
-        <li>
-          <span class="text-fg-muted inline-flex items-center">
-            {t.nav.placeholderTwo}
-          </span>
-        </li>
+        {items.map(({ id, label, href }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={id === page ? 'page' : undefined}
+              class="touch-target inline-flex items-center"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
     <div class="flex flex-wrap items-center gap-2">
-      {languageSwitch && <LanguageSwitch locale={locale} path={path} />}
+      {languageSwitch && page !== undefined && (
+        <LanguageSwitch locale={locale} page={page} />
+      )}
       <ThemeToggle locale={locale} />
       <MotionToggle locale={locale} />
     </div>
