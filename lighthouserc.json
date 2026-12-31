@@ -1,26 +1,35 @@
 {
-  "//": "Lighthouse CI against the compose preview (yarn lhci). Lighthouse defaults: mobile emulation, simulated slow 4G, 4x CPU slowdown. Every budget below is PROVISIONAL until the real content exists.",
+  "//": "DRAFT(C-09) URL set and budget values. Lighthouse CI against the compose preview (yarn lhci): the 8 sitemap pages (4 pages x 2 languages), 3 runs each. Lighthouse defaults: mobile emulation, simulated slow 4G, 4x CPU slowdown. Budgets are the worst value measured on the real site (24 runs) plus about 25 percent headroom, except CLS, which is the 0.05 target.",
   "ci": {
     "collect": {
-      "url": ["http://localhost:8080/", "http://localhost:8080/en/"],
+      "url": [
+        "http://localhost:8080/",
+        "http://localhost:8080/en/",
+        "http://localhost:8080/team/",
+        "http://localhost:8080/en/team/",
+        "http://localhost:8080/histoire/",
+        "http://localhost:8080/en/history/",
+        "http://localhost:8080/mentions-legales/",
+        "http://localhost:8080/en/legal-notice/"
+      ],
       "numberOfRuns": 3,
       "settings": {
         "chromeFlags": "--no-sandbox --headless=new --disable-dev-shm-usage"
       }
     },
     "assert": {
-      "//": "Measured on the placeholder pages: LCP about 0.9 s, TBT 0 ms, 63 KB transferred (script 3.2 KB, font 50 KB), CLS up to 0.066 (the header grows when the JS-revealed toggles appear, so the CLS budget is the 0.1 Core Web Vitals threshold, not 0.05). TBT is the lab proxy for INP. canonical and modern-http-insight (formerly uses-http2) are off: the preview host differs from the production canonical by design and nginx serves HTTP/1.1; canonical correctness is covered by check-dist and the e2e suite.",
+      "//": "Worst of 24 runs: LCP 1051 ms (Team page), CLS 0, TBT 0 ms (the lab proxy for INP), 101626 B transferred (Team page, with its 17 inline illustrations), script 9259 B (home page), font 47137 B, 0 third-party requests; every category score is 1.00, so the 0.95 minimum keeps 5 percent headroom. The CLS budget is 0.05: the toggles and the slider controls reserve their space before the script runs (data-reveal), so no layout shift is measured. canonical and modern-http-insight (formerly uses-http2) are off: the preview host differs from the production canonical by design and nginx serves HTTP/1.1; canonical correctness is covered by check-dist and the e2e suite.",
       "assertions": {
         "categories:performance": ["error", { "minScore": 0.95 }],
         "categories:accessibility": ["error", { "minScore": 0.95 }],
         "categories:best-practices": ["error", { "minScore": 0.95 }],
         "categories:seo": ["error", { "minScore": 0.95 }],
-        "largest-contentful-paint": ["error", { "maxNumericValue": 2000 }],
-        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
-        "total-blocking-time": ["error", { "maxNumericValue": 150 }],
-        "total-byte-weight": ["error", { "maxNumericValue": 200000 }],
-        "resource-summary:script:size": ["error", { "maxNumericValue": 15360 }],
-        "resource-summary:font:size": ["error", { "maxNumericValue": 81920 }],
+        "largest-contentful-paint": ["error", { "maxNumericValue": 1350 }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05 }],
+        "total-blocking-time": ["error", { "maxNumericValue": 50 }],
+        "total-byte-weight": ["error", { "maxNumericValue": 127000 }],
+        "resource-summary:script:size": ["error", { "maxNumericValue": 11600 }],
+        "resource-summary:font:size": ["error", { "maxNumericValue": 59000 }],
         "resource-summary:third-party:count": [
           "error",
           { "maxNumericValue": 0 }
