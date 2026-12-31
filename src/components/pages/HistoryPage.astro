@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '../../../config/site.ts';
+import { getDictionary } from '../../i18n/index.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  breadcrumbListJsonLd,
+  organizationJsonLd,
+  webPageJsonLd,
+  webSiteJsonLd,
+} from '../../lib/jsonld.ts';
+import { memberAnchor, resolveParticipants } from '../../lib/members.ts';
+import { pagePath, pageUrl } from '../../lib/routes.ts';
+import { sortTimeline, timelineLabel } from '../../lib/timeline.ts';
+import Timeline from '../Timeline.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const title = `${t.history.title} | ${t.site.name}`;
+const members = (await getCollection('members')).map(({ id, data }) => ({
+  id,
+  ...data,
+}));
+const teamPath = pagePath('team', locale);
+const events = sortTimeline(
+  (await getCollection('timeline')).map(({ id, data }) => ({ id, ...data })),
+);
+const items = events.map((event) => ({
+  id: event.id,
+  date: event.date,
+  label: timelineLabel(event.date, locale),
+  text: event.text[locale],
+  participants: resolveParticipants(members, event.participants).map(
+    (member) => ({
+      id: member.id,
+      pseudo: member.pseudo,
+      href: `${teamPath}${memberAnchor(member.id)}`,
+    }),
+  ),
+}));
+const jsonLd = [
+  organizationJsonLd(),
+  webSiteJsonLd(locale),
+  webPageJsonLd({
+    path: pagePath('history', locale),
+    locale,
+    name: title,
+    description: t.history.description,
+  }),
+  breadcrumbListJsonLd([
+    { name: t.nav.home, url: pageUrl('home', locale) },
+    { name: t.history.title, url: pageUrl('history', locale) },
+  ]),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={t.history.description}
+  page="history"
+  jsonLd={jsonLd}
+>
+  <h1 class="text-4xl">{t.history.title}</h1>
+  <section aria-labelledby="origin-title" class="mt-8">
+    <h2 id="origin-title" class="text-3xl">
+      {t.history.originTitle}
+    </h2>
+    {t.history.origin.map((paragraph) => (
+      <p class="mt-4 max-w-prose text-lg">{paragraph}</p>
+    ))}
+  </section>
+  <section aria-labelledby="timeline-title" class="mt-12">
+    <h2 id="timeline-title" class="text-3xl">
+      {t.history.timelineTitle}
+    </h2>
+    <Timeline items={items} participantsLabel={t.history.participants} />
+  </section>
+</BaseLayout>

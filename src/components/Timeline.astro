@@ -1,0 +1,45 @@
+---
+interface Props {
+  items: readonly {
+    id: string;
+    /** `YYYY` or `YYYY-MM-DD`, written as is in the `datetime` attribute. */
+    date: string;
+    /** The date as the reader sees it. */
+    label: string;
+    text: string;
+    participants: readonly { id: string; pseudo: string; href: string }[];
+  }[];
+  /** Accessible name of the list of participants of an event. */
+  participantsLabel: string;
+}
+
+const { items, participantsLabel } = Astro.props;
+---
+
+<ol class="timeline">
+  {items.map((item) => (
+    <li class="timeline-item" id={`event-${item.id}`}>
+      <time datetime={item.date} class="font-display text-accent-ink text-2xl">
+        {item.label}
+      </time>
+      <p class="mt-1 max-w-prose">{item.text}</p>
+      {item.participants.length > 0 && (
+        <ul
+          aria-label={participantsLabel}
+          class="mt-3 flex list-none flex-wrap gap-2"
+        >
+          {item.participants.map((participant) => (
+            <li>
+              <a
+                href={participant.href}
+                class="border-control-border bg-surface-raised touch-target inline-flex items-center rounded-full border px-3 text-sm"
+              >
+                {participant.pseudo}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  ))}
+</ol>

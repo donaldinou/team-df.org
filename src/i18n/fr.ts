@@ -17,6 +17,7 @@ export const fr = {
     label: 'Navigation principale',
     home: 'Accueil',
     team: 'Team',
+    history: 'Histoire',
   },
   skipLink: 'Aller au contenu',
   language: {
@@ -56,6 +57,20 @@ export const fr = {
       fugitifs: 'Les Fugitifs',
       fans: 'Les Fans',
     },
+  },
+  // DRAFT(T-07), DRAFT(T-11): origin of the name, title and description.
+  history: {
+    title: 'Histoire',
+    description:
+      'L’histoire de la team [*DF*] : l’origine du nom, les LAN et les rencontres, de 2002 à la pause de 2009.',
+    originTitle: 'D’où vient le nom ?',
+    origin: [
+      'La team [*DF*], c’est d’abord une bande de geeks accros à Counter-Strike 1.6 qui ont décidé de monter une team. Le nom vient du pseudo de Flagada_Jones, lors d’une LAN : deux amis, Donald_Duck et Gontran_Bonheur, se sont calqués sur cet univers.',
+      'D’autres fraggeurs les ont bientôt rejoints, avec une seule condition : trouver un blaze de canard.',
+      'À l’origine, DF voulait dire « Disney Family ». Pour des raisons évidentes de copyright, la team a été rebaptisée « Duck Family » vers la fin de sa vie.',
+    ],
+    timelineTitle: 'Frise chronologique',
+    participants: 'Participants',
   },
   notFound: {
     title: 'Page introuvable',

@@ -16,6 +16,7 @@ export const en: Dictionary = {
     label: 'Main navigation',
     home: 'Home',
     team: 'Team',
+    history: 'History',
   },
   skipLink: 'Skip to content',
   language: {
@@ -56,6 +57,20 @@ export const en: Dictionary = {
       fugitifs: 'The Fugitives',
       fans: 'The Fans',
     },
+  },
+  // DRAFT(T-07), DRAFT(T-11): origin of the name, title and description.
+  history: {
+    title: 'History',
+    description:
+      'The history of Team [*DF*]: where the name comes from, the LANs and the meetings, from 2002 to the pause of 2009.',
+    originTitle: 'Where does the name come from?',
+    origin: [
+      'Team [*DF*] began as a bunch of geeks hooked on Counter-Strike 1.6 who decided to start a team. The name comes from the nickname of Flagada_Jones at a LAN: two friends, Donald_Duck and Gontran_Bonheur, modelled themselves on that universe.',
+      'Other fraggers soon joined them, with a single condition: find a duck nickname.',
+      'DF originally stood for "Disney Family". For obvious copyright reasons, the team was renamed "Duck Family" near the end of its life.',
+    ],
+    timelineTitle: 'Timeline',
+    participants: 'Participants',
   },
   notFound: {
     title: 'Page not found',

@@ -4,4 +4,5 @@
 @import './base.css';
 @import './mascot.css' layer(components);
 @import './mascot.generated.css' layer(components);
+@import './timeline.css' layer(components);
 @import './motion.css';

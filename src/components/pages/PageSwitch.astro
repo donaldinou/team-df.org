@@ -1,5 +1,6 @@
 ---
 import type { Locale, PageId } from '../../../config/site.ts';
+import HistoryPage from './HistoryPage.astro';
 import TeamPage from './TeamPage.astro';
 
 interface Props {
@@ -14,3 +15,4 @@ const { id, locale } = Astro.props;
     home page has its own routes. A registry page without a line here renders
     an empty document and fails `yarn test:dist` (no h1). */}
 {id === 'team' && <TeamPage locale={locale} />}
+{id === 'history' && <HistoryPage locale={locale} />}
