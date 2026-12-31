@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Four-leaf clover pinned on the trilby band (Gontran_Bonheur, PROPOSAL: "Bonheur" = luck). Same transform as the trilby, so it follows the hat band. Colours: clover, clover-shade. -->
+<g data-layer="head-front">
+  <g class="df-clover" transform="translate(-50 12) rotate(12 330 62) translate(356 62)">
+    <path class="f-clover ol-s" d="M0 0C-4 -8 -14 -12 -14 -3C-14 4 -6 6 0 0ZM0 0C8 -4 12 -14 3 -14C-4 -14 -6 -6 0 0ZM0 0C4 8 14 12 14 3C14 -4 6 -6 0 0ZM0 0C-8 4 -12 14 -3 14C4 14 6 6 0 0Z"/>
+    <path class="s-clover-shade" fill="none" stroke-width="3" stroke-linecap="round" d="M-1 -1L-9 -8M1 -1L9 -8M-1 1L-9 8M1 1L9 8"/>
+  </g>
+</g>
+</svg>

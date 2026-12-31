@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Spats (Balthazar_Picsou, DECIDED; reusable by other suited members): white gaiters over each ankle with buttons. Draw BEFORE the coat so the hem covers their top. Colours: spats, spats-shade. -->
+<g data-layer="outfit">
+  <g class="df-spat df-spat-left">
+    <path class="f-spats ol" d="M160 548H218V576C218 584 212 590 204 592H174C166 590 160 584 160 576Z"/>
+    <path class="f-spats-shade" d="M206 552H216V578C216 584 212 590 204 592H196C204 584 206 570 206 552Z"/>
+    <path class="ol-s" fill="none" d="M161 568H217"/>
+    <circle class="f-spats-shade ol-s" cx="189" cy="558" r="3"/>
+    <circle class="f-spats-shade ol-s" cx="189" cy="580" r="3"/>
+  </g>
+  <g class="df-spat df-spat-right" transform="matrix(-1 0 0 1 512 0)">
+    <path class="f-spats ol" d="M160 548H218V576C218 584 212 590 204 592H174C166 590 160 584 160 576Z"/>
+    <path class="f-spats-shade" d="M206 552H216V578C216 584 212 590 204 592H196C204 584 206 570 206 552Z"/>
+    <path class="ol-s" fill="none" d="M161 568H217"/>
+    <circle class="f-spats-shade ol-s" cx="189" cy="558" r="3"/>
+    <circle class="f-spats-shade ol-s" cx="189" cy="580" r="3"/>
+  </g>
+</g>
+</svg>

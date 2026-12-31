@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Quiff (Gontran_Bonheur, DECIDED hairstyle): a big glossy blond pompadour with a curl falling on the forehead. Tall enough to hide the tuft. Draw BEFORE the hat. Colours: blond, blond-shade. -->
+<g data-layer="head-front">
+  <path class="f-blond-shade ol-out" d="M110 190C92 120 128 38 206 32C258 28 312 40 346 70C390 94 412 140 402 190C394 150 372 114 336 108C312 104 290 112 270 114C244 116 220 106 196 108C160 112 132 150 122 190C118 200 112 198 110 190Z"/>
+  <path class="df-quiff-hair f-blond" transform="translate(140 60) scale(.94) translate(-140 -60)" d="M110 190C92 120 128 38 206 32C258 28 312 40 346 70C390 94 412 140 402 190C394 150 372 114 336 108C312 104 290 112 270 114C244 116 220 106 196 108C160 112 132 150 122 190C118 200 112 198 110 190Z"/>
+  <path class="df-quiff-strands ol-s" fill="none" d="M146 140C160 92 200 62 250 56M196 106C214 84 250 70 282 72M306 62C346 74 376 104 384 144"/>
+  <path class="df-quiff-gloss f-hi" fill-opacity=".7" d="M136 118C146 84 178 58 216 50C190 70 172 98 166 128Z"/>
+  <g class="df-quiff-curl" fill="none" stroke-linecap="round">
+    <path class="s-outline" stroke-width="27" d="M262 112C258 146 268 172 288 170C304 168 304 148 290 146C280 146 278 158 286 160"/>
+    <path class="s-blond" stroke-width="17" d="M262 112C258 146 268 172 288 170C304 168 304 148 290 146C280 146 278 158 286 160"/>
+    <path class="s-blond-shade" stroke-width="5" d="M270 130C268 150 274 164 286 164"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Kiwi fruit slice on the belly (Kiwi, DECIDED: the kiwi bird mixed with the kiwi fruit): brown fuzzy skin ring, green flesh with light rays, cream core and a ring of black seeds. Drawn in outfit over the belly patch. Colours: kskin, kflesh, kflesh-light, kcore, kseed, hi. -->
+<g data-layer="outfit">
+  <g class="df-kiwi-slice">
+    <circle class="df-kiwi-skin f-kskin ol" cx="256" cy="464" r="76"/>
+    <circle class="df-kiwi-flesh f-kflesh" cx="256" cy="464" r="66"/>
+    <path class="df-kiwi-rays s-kflesh-light" fill="none" stroke-width="5" stroke-linecap="round" d="M285.9 467L315.7 470M283.5 476.1L310.9 488.1M278.4 484L300.8 503.9M271.1 489.9L286.2 515.8M262.4 493.3L268.8 522.6M253 493.9L250 523.7M243.9 491.5L231.9 518.9M236 486.4L216.1 508.8M230.1 479.1L204.2 494.2M226.7 470.4L197.4 476.8M226.1 461L196.3 458M228.5 451.9L201.1 439.9M233.6 444L211.2 424.1M240.9 438.1L225.8 412.2M249.6 434.7L243.2 405.4M259 434.1L262 404.3M268.1 436.5L280.1 409.1M276 441.6L295.9 419.2M281.9 448.9L307.8 433.8M285.3 457.6L314.6 451.2"/>
+    <ellipse class="df-kiwi-core f-kcore" cx="256" cy="464" rx="27" ry="27"/>
+    <path class="df-kiwi-seeds s-kseed" fill="none" stroke-width="7" stroke-linecap="round" d="M289 464L296 464M286.5 476.6L293 479.3M279.3 487.3L284.3 492.3M268.6 494.5L271.3 501M256 497L256 504M243.4 494.5L240.7 501M232.7 487.3L227.7 492.3M225.5 476.6L219 479.3M223 464L216 464M225.5 451.4L219 448.7M232.7 440.7L227.7 435.7M243.4 433.5L240.7 427M256 431L256 424M268.6 433.5L271.3 427M279.3 440.7L284.3 435.7M286.5 451.4L293 448.7"/>
+    <path class="s-hi" fill="none" stroke-width="6" stroke-linecap="round" stroke-opacity=".55" d="M204 434C212 418 226 408 242 404"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Cape (DarkWing_Duck, DECIDED): wide purple cape behind the body with a scalloped hem and a light lining strip; a shoulder band with a gold clasp in front of the torso. Colours: cape, cape-shade, cape-lining, gold, gold-shade. -->
+<g data-layer="back">
+  <g class="df-cape">
+    <path class="f-cape-shade ol-out" d="M204 334C150 354 92 440 56 592L120 568L186 594L256 570L326 594L392 568L456 592C420 440 362 354 308 334Z"/>
+    <path class="df-cape-body f-cape" transform="translate(110 350) scale(.95) translate(-110 -350)" d="M204 334C150 354 92 440 56 592L120 568L186 594L256 570L326 594L392 568L456 592C420 440 362 354 308 334Z"/>
+    <path class="df-cape-lining f-cape-lining ol-s" d="M56 592L120 568L186 594L256 570L326 594L392 568L456 592L450 568L392 546L326 572L256 548L186 572L120 546L62 568Z"/>
+    <path class="ol-s" fill="none" opacity=".45" d="M140 420C116 470 96 520 84 566M372 420C396 470 416 520 428 566"/>
+  </g>
+</g>
+<g data-layer="outfit">
+  <g class="df-cape-yoke">
+    <path class="f-cape-shade ol" d="M162 360C174 412 338 412 350 360C338 340 296 344 256 344C216 344 174 340 162 360Z"/>
+    <path class="df-cape-collar f-cape" d="M170 358C186 396 326 396 342 358C330 344 296 348 256 348C216 348 182 344 170 358Z"/>
+    <circle class="df-cape-clasp f-gold ol-m" cx="256" cy="394" r="12"/>
+    <circle class="f-gold-shade" cx="259" cy="397" r="5"/>
+  </g>
+</g>
+</svg>

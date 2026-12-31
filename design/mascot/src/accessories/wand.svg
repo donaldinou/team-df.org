@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Magic wand (Miss_Tick, DECIDED): a short dark wand with a golden star tip and glints, held in the right hand. Use with grip-right. Colours: cane, gold, hi. -->
+<g data-layer="wing-right">
+  <g class="df-wand">
+    <path class="s-outline" fill="none" stroke-width="16" stroke-linecap="round" d="M368 526L434 414"/>
+    <path class="s-cane" fill="none" stroke-width="7" stroke-linecap="round" d="M368 526L434 414"/>
+    <path class="df-wand-star f-gold ol-m" transform="translate(442 398) rotate(18)" d="M0 -26L6 -9L25 -8L10 4L15 22L0 12L-15 22L-10 4L-25 -8L-6 -9Z"/>
+    <path class="f-hi ol-s" d="M474 440L477 447L484 448L479 453L480 460L474 456L468 460L469 453L464 448L471 447Z"/>
+    <path class="f-gold ol-s" d="M416 366L418 372L424 374L419 377L420 383L416 380L412 383L413 377L408 374L414 372Z"/>
+  </g>
+</g>
+</svg>

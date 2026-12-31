@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Scarf (shared: Flagada_Jones white, Joseph_Duck blue): neck band, knot and two hanging ends. Drawn in outfit so the chin overlaps the top of the band. Colours: scarf, scarf-shade. -->
+<g data-layer="outfit">
+  <path class="df-scarf-band f-scarf ol" d="M160 346C150 404 362 404 352 346C336 336 176 336 160 346Z"/>
+  <path class="df-scarf-stripe s-scarf-shade" fill="none" stroke-width="7" stroke-linecap="round" d="M170 360C196 386 316 386 342 360"/>
+  <path class="df-scarf-end-short f-scarf ol" d="M226 394C238 418 252 436 258 464L286 452C278 426 264 406 252 392Z"/>
+  <path class="df-scarf-end-long f-scarf ol" d="M198 394C192 422 200 454 192 488L236 496C238 460 232 426 238 394Z"/>
+  <path class="s-scarf-shade" fill="none" stroke-width="6" stroke-linecap="round" d="M196 462L236 470M194 476L236 484"/>
+  <path class="ol-s" fill="none" d="M200 489v14M212 492v14M224 494v14"/>
+  <path class="df-scarf-knot f-scarf ol" d="M196 384C196 374 240 374 240 384C242 398 234 410 218 410C202 410 194 398 196 384Z"/>
+  <path class="s-scarf-shade" fill="none" stroke-width="5" stroke-linecap="round" d="M204 386L232 398"/>
+</g>
+</svg>

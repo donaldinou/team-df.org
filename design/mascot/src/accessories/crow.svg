@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Small crow on the left shoulder (Miss_Tick, DECIDED). In the front slot so it follows the body. Colours: crow, crow-shade, crow-beak, eye, pupil, hi. -->
+<g data-layer="front">
+  <g class="df-crow">
+    <path class="df-crow-tail f-crow-shade ol-m" d="M186 360L220 366L206 374L224 384L190 380Z"/>
+    <path class="s-crow-beak" fill="none" stroke-width="5" stroke-linecap="round" d="M156 378V390M174 380V392"/>
+    <ellipse class="df-crow-body f-crow ol" cx="166" cy="352" rx="34" ry="26" transform="rotate(-8 166 352)"/>
+    <path class="df-crow-wing f-crow-shade ol-s" d="M148 344C170 332 198 346 202 366C180 370 158 362 148 344Z"/>
+    <path class="f-hi" fill-opacity=".25" d="M146 340C150 334 158 330 166 330C158 336 154 342 152 348Z"/>
+    <circle class="df-crow-head f-crow ol" cx="132" cy="328" r="19"/>
+    <path class="df-crow-beak f-crow-beak ol-s" d="M116 322L92 332L116 338Z"/>
+    <circle class="f-eye ol-s" cx="130" cy="324" r="7"/>
+    <circle class="f-pupil" cx="128" cy="325" r="3"/>
+  </g>
+</g>
+</svg>

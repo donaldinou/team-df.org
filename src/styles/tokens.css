@@ -65,6 +65,40 @@
   --color-logo-ink: light-dark(#1c1710, #1c1710);
   --color-logo-mono: light-dark(#2a2014, #f3e8cb);
 
+  /* Duck illustrations: the --df-* roles read by the SVGs (see mascot.css) */
+  --color-mascot-outline: light-dark(#1c1710, #0b0803);
+  --color-mascot-shadow: light-dark(#1c1710, #000);
+  --color-mascot-body: light-dark(#f7c51e, #f7c51e);
+  --color-mascot-body-shade: light-dark(#e0951a, #d98a12);
+  --color-mascot-belly: light-dark(#fff0b3, #f4dc92);
+  --color-mascot-beak: light-dark(#ff8a24, #ff8a24);
+  --color-mascot-beak-shade: light-dark(#e2681a, #d4600f);
+  --color-mascot-accent: light-dark(#ff6f61, #ff7a6b);
+  --color-mascot-eye: light-dark(#fff, #fffaf0);
+  --color-mascot-pupil: light-dark(#1c1710, #1c1710);
+  --color-mascot-mouth: light-dark(#7a1d17, #5a120d);
+  --color-mascot-hi: light-dark(#fff, #fff);
+
+  /* Accessories adapted to the dark theme (the light value is the SVG default) */
+  --color-mascot-tophat: light-dark(#2c2733, #4a4458);
+  --color-mascot-tophat-shade: light-dark(#15121b, #322d3f);
+  --color-mascot-witch: light-dark(#3d2c5e, #64499a);
+  --color-mascot-witch-shade: light-dark(#261a3f, #46336e);
+  --color-mascot-crow: light-dark(#2b2e3d, #4a4f68);
+  --color-mascot-crow-shade: light-dark(#171925, #2f3348);
+  --color-mascot-hair: light-dark(#5b3523, #7a4a30);
+  --color-mascot-hair-shade: light-dark(#38200f, #53301a);
+
+  /* Members with their own body or hat colours (members.json gives the light hat of Archibald) */
+  --color-mascot-kyoukou-body: light-dark(#4f93e0, #5aa0ec);
+  --color-mascot-kyoukou-body-shade: light-dark(#2f68b8, #3470c4);
+  --color-mascot-kyoukou-belly: light-dark(#b2d8f5, #bfe0f8);
+  --color-mascot-kiwi-body: light-dark(#9a6b3d, #b07a46);
+  --color-mascot-kiwi-body-shade: light-dark(#6b4524, #7d5230);
+  --color-mascot-kiwi-belly: light-dark(#dcb87e, #e2c18a);
+  --color-mascot-archibald-gripsou-tophat: light-dark(#939aa8, #939aa8);
+  --color-mascot-archibald-gripsou-tophat-shade: light-dark(#666d7c, #666d7c);
+
   /* Typography (see fonts.css) */
   --font-sans:
     'Atkinson Hyperlegible', 'Atkinson Hyperlegible Fallback', system-ui,

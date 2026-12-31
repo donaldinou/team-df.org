@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Long tie (Cresus_Flairsou business suit; a tie is my detail, PROPOSAL): small knot under the chin and a blade down the shirt V, diagonal stripes. Draw AFTER the coat. Colours: tie, tie-shade. -->
+<g data-layer="outfit">
+  <g class="df-tie">
+    <path class="df-tie-blade f-tie ol-m" d="M247 380L265 380L282 438L256 480L230 438Z"/>
+    <path class="f-tie-shade" d="M262 384L276 436L264 462L262 440Z"/>
+    <path class="df-tie-stripes s-tie-shade" fill="none" stroke-width="5" stroke-linecap="round" d="M240 414L272 404M236 432L278 420"/>
+    <path class="df-tie-knot f-tie ol-m" d="M241 352H271L267 384H245Z"/>
+    <path class="f-tie-shade" d="M262 354H270L266 382H260Z"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Rank prop for Flagada_Jones, Canard Grognon (PROPOSAL): a personal storm cloud with a bolt and rain above the right of the head. Colours: cloud, cloud-shade, rain, gold. -->
+<g data-layer="head-front">
+  <g class="df-grumble-cloud">
+    <path class="f-cloud-shade ol" d="M392 86C370 86 364 56 388 50C388 28 424 20 438 40C452 24 488 34 484 60C504 62 502 88 482 88Z"/>
+    <path class="f-cloud" transform="translate(380 40) scale(.92) translate(-380 -40)" d="M392 86C370 86 364 56 388 50C388 28 424 20 438 40C452 24 488 34 484 60C504 62 502 88 482 88Z"/>
+    <path class="f-hi" fill-opacity=".45" d="M398 52C402 42 414 36 424 36C414 42 408 48 406 56Z"/>
+  </g>
+  <path class="df-grumble-bolt f-gold ol-s" d="M444 94L426 126L442 126L430 156L464 116L446 116L458 94Z"/>
+  <path class="df-grumble-drop f-rain ol-s" d="M398 104C390 116 388 124 396 128C404 126 406 116 398 104Z"/>
+  <path class="df-grumble-drop f-rain ol-s" d="M482 108C474 120 472 128 480 132C488 130 490 120 482 108Z"/>
+</g>
+</svg>

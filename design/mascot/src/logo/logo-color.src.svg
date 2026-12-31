@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Team DF" class="df-logo df-logo-color">
+  <style>@supports (--a:0){.df-logo-color .df-logo-badge{fill:var(--df-logo-badge,#f7c51e)}.df-logo-color .df-logo-mark{fill:var(--df-logo-ink,#1c1710)}}</style>
+  <rect class="df-logo-badge" width="128" height="128" rx="26" fill="#f7c51e"/>
+  <g class="df-logo-mark" fill="#1c1710">
+    <path class="df-logo-bowl" d="M65.07 38.75H38.97A21.92 21.92 0 0 0 38.97 82.59H55.63L58.61 68.77H38.68A7.97 7.97 0 0 1 38.68 52.82H62.04Z"/>
+    <path class="df-logo-arm-top" d="M65.07 38.75L109.96 38.75L106.93 52.82L62.04 52.82Z"/>
+    <path class="df-logo-arm-mid" d="M58.61 68.77L90.4 68.77L87.42 82.59L55.63 82.59Z"/>
+    <path class="df-logo-stem" d="M62.18 19.23L76.37 19.23L57.1 108.77L42.9 108.77Z"/>
+  </g>
+</svg>

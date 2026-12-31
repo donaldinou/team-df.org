@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Beanie (Popop_Duck, DECIDED): red knitted beanie with a ribbed folded cuff. Tall enough to hide the tuft. Draw AFTER the hair. Colours: beanie, beanie-shade. -->
+<g data-layer="head-front">
+  <path class="f-beanie-shade ol-out" d="M112 166C96 112 150 38 256 32C362 38 416 112 400 166Q256 66 112 166Z"/>
+  <path class="df-beanie-dome f-beanie" transform="translate(140 80) scale(.94) translate(-140 -80)" d="M112 166C96 112 150 38 256 32C362 38 416 112 400 166Q256 66 112 166Z"/>
+  <path class="f-hi" fill-opacity=".3" d="M138 118C148 82 184 56 226 48C196 70 174 98 164 132Z"/>
+  <path class="df-beanie-knit ol-s" fill="none" d="M256 36C238 60 232 84 234 98M256 36C274 60 280 84 278 98"/>
+  <path class="df-beanie-cuff f-beanie ol" d="M112 166Q256 66 400 166L402 140Q256 40 110 140Z"/>
+  <path class="df-beanie-ribs ol-s" fill="none" d="M139 125L141 145M168 111L170 131M198 101L198 121M227 95L227 115M256 93L256 113M285 95L285 115M314 101L314 121M344 111L342 131M373 125L371 145"/>
+</g>
+</svg>

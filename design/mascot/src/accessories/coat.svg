@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Coat (Balthazar_Picsou, DECIDED red coat; reusable as a suit with other colours): coat body with cream shirt V, lapels and gold buttons in outfit, sleeves with white cuffs on both wings. Draw AFTER the spats. Colours: coat, coat-shade, shirt, shirt-shade, gold. -->
+<g data-layer="outfit">
+  <path class="f-coat-shade ol-out" d="M256 342C326 342 378 382 384 448C388 510 350 552 256 552C162 552 124 510 128 448C134 382 186 342 256 342Z"/>
+  <path class="df-coat-body f-coat" transform="translate(150 380) scale(.94) translate(-150 -380)" d="M256 342C326 342 378 382 384 448C388 510 350 552 256 552C162 552 124 510 128 448C134 382 186 342 256 342Z"/>
+  <path class="df-coat-shirt f-shirt ol-m" d="M224 346H288L256 472Z"/>
+  <path class="df-coat-lapel f-coat-shade ol-m" d="M196 372L226 346L258 474L234 462ZM316 372L286 346L254 474L278 462Z"/>
+  <path class="ol-s" fill="none" d="M256 474V550"/>
+  <circle class="df-coat-button f-gold ol-s" cx="240" cy="496" r="6"/>
+  <circle class="df-coat-button f-gold ol-s" cx="272" cy="496" r="6"/>
+  <circle class="df-coat-button f-gold ol-s" cx="240" cy="522" r="6"/>
+  <circle class="df-coat-button f-gold ol-s" cx="272" cy="522" r="6"/>
+</g>
+<g data-layer="wing-left">
+  <g class="df-coat-sleeve" transform="rotate(20 190 376)">
+    <path class="f-coat ol" d="M186 362C160 362 150 388 150 414C150 436 152 452 154 468L214 470C214 452 216 436 218 412C220 386 212 362 186 362Z"/>
+    <path class="f-coat-shade" d="M204 370C214 392 216 430 214 466L196 466C204 438 206 400 194 364Z"/>
+    <path class="ol-s" fill="none" d="M168 384C164 412 164 438 168 456"/>
+    <path class="df-coat-cuff f-shirt ol-m" d="M152 462L216 464L214 482L156 480Z"/>
+  </g>
+</g>
+<g data-layer="wing-right">
+  <g class="df-coat-sleeve" transform="matrix(-1 0 0 1 512 0) rotate(20 190 376)">
+    <path class="f-coat ol" d="M186 362C160 362 150 388 150 414C150 436 152 452 154 468L214 470C214 452 216 436 218 412C220 386 212 362 186 362Z"/>
+    <path class="f-coat-shade" d="M204 370C214 392 216 430 214 466L196 466C204 438 206 400 194 364Z"/>
+    <path class="ol-s" fill="none" d="M168 384C164 412 164 438 168 456"/>
+    <path class="df-coat-cuff f-shirt ol-m" d="M152 462L216 464L214 482L156 480Z"/>
+  </g>
+</g>
+</svg>

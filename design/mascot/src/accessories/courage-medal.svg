@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Rank prop for Joseph_Duck, Canard Couillu (PROPOSAL): a courage medal on a red ribbon, pinned on the right of the chest. Colours: ribbon, gold, gold-shade. -->
+<g data-layer="outfit">
+  <g class="df-medal" transform="translate(-10 -10)">
+    <path class="f-ribbon ol-m" d="M284 414H302L318 460H300ZM326 414H308L292 460H310Z"/>
+    <circle class="f-gold-shade ol" cx="304" cy="476" r="24"/>
+    <circle class="f-gold" transform="translate(290 460) scale(.9) translate(-290 -460)" cx="304" cy="476" r="24"/>
+    <path class="f-gold-shade ol-s" transform="translate(304 477) scale(1.05)" d="M0 -14L4 -5L13 -4L6 2L8 11L0 6L-8 11L-6 2L-13 -4L-4 -5Z"/>
+  </g>
+</g>
+</svg>

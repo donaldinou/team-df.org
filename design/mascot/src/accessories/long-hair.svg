@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Long hair (Popop_Duck, DECIDED hairstyle): long dark shaggy locks falling from under the beanie along both sides of the face and past the chin. Draw BEFORE the beanie. Colours: hair, hair-shade. -->
+<g data-layer="head-front">
+  <g class="df-hair-lock df-hair-lock-left">
+    <path class="f-hair ol" d="M108 160C82 214 74 280 86 332L74 366L98 358L102 396L122 366L136 392C128 364 132 338 142 312C154 270 158 214 154 156Z"/>
+    <path class="s-hair-shade" fill="none" stroke-width="5" stroke-linecap="round" d="M104 214C98 262 98 306 106 346M128 196C122 250 124 300 130 348"/>
+    <path class="f-hi" fill-opacity=".2" d="M96 200C88 250 88 296 94 330L102 326C98 292 98 250 106 204Z"/>
+  </g>
+  <g class="df-hair-lock df-hair-lock-right" transform="matrix(-1 0 0 1 512 0)">
+    <path class="f-hair ol" d="M108 160C82 214 74 280 86 332L74 366L98 358L102 396L122 366L136 392C128 364 132 338 142 312C154 270 158 214 154 156Z"/>
+    <path class="s-hair-shade" fill="none" stroke-width="5" stroke-linecap="round" d="M104 214C98 262 98 306 106 346M128 196C122 250 124 300 130 348"/>
+    <path class="f-hi" fill-opacity=".2" d="M96 200C88 250 88 296 94 330L102 326C98 292 98 250 106 204Z"/>
+  </g>
+</g>
+</svg>

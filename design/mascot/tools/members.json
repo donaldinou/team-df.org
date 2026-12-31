@@ -1,0 +1,1022 @@
+{
+  "$comment": "Spec read by tools/compose.mjs. variants: scale = whole duck about the ground point, head = extra head scale about the neck anchor. members[]: id, out (path under svg/), label (aria-label), variant (default if omitted), expression (name | {base, eyes, beak, cheeks} | null), accessories (names, in z-order inside each slot), colors (per-member fallback overrides by palette role), ids (false = drop id attributes, keep classes). See src/CONVENTIONS.md.",
+  "variants": {
+    "default": {},
+    "young": {
+      "scale": 0.8,
+      "head": 1.12
+    }
+  },
+  "members": [
+    {
+      "id": "bare",
+      "out": "base/duck-bare.svg",
+      "label": "Team DF duck, bare base",
+      "expression": null,
+      "accessories": []
+    },
+    {
+      "id": "neutral",
+      "out": "base/duck-neutral.svg",
+      "label": "Team DF duck, neutral",
+      "expression": "neutral",
+      "accessories": []
+    },
+    {
+      "id": "grumpy",
+      "out": "base/duck-grumpy.svg",
+      "label": "Team DF duck, grumpy",
+      "expression": "grumpy",
+      "accessories": []
+    },
+    {
+      "id": "shout",
+      "out": "base/duck-shout.svg",
+      "label": "Team DF duck, shout",
+      "expression": "shout",
+      "accessories": []
+    },
+    {
+      "id": "happy",
+      "out": "base/duck-happy.svg",
+      "label": "Team DF duck, happy",
+      "expression": "happy",
+      "accessories": []
+    },
+    {
+      "id": "smug",
+      "out": "base/duck-smug.svg",
+      "label": "Team DF duck, smug",
+      "expression": "smug",
+      "accessories": []
+    },
+    {
+      "id": "surprised",
+      "out": "base/duck-surprised.svg",
+      "label": "Team DF duck, surprised",
+      "expression": "surprised",
+      "accessories": []
+    },
+    {
+      "id": "young",
+      "out": "base/duck-young.svg",
+      "label": "Team DF duck, young and small variant",
+      "variant": "young",
+      "expression": "neutral",
+      "accessories": []
+    },
+    {
+      "id": "donald-duck",
+      "out": "members/donald-duck.svg",
+      "pseudo": "Donald_Duck",
+      "rank": "Canard Râleur",
+      "category": "Les vieilles branches",
+      "title": "Donald_Duck, Canard Râleur",
+      "desc": "Canard jaune ronchon coiffé d'un béret bleu penché, le bec grand ouvert en pleine râlerie. Deux marques de colère rouges flottent de chaque côté de sa tête.",
+      "lang": "fr",
+      "expression": {
+        "base": "grumpy",
+        "beak": "shout"
+      },
+      "accessories": [
+        "beret",
+        "rant-marks"
+      ],
+      "items": [
+        {
+          "item": "Béret",
+          "accessories": [
+            "beret"
+          ],
+          "status": "DECIDED",
+          "reason": "Given by the user (Donald_Duck: beret)."
+        },
+        {
+          "item": "Two red anger marks (rank prop for Canard Râleur)",
+          "accessories": [
+            "rant-marks"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Rank prop for Râleur is OPEN in the content brief; a râleur rants, so the cartoon anger marks sit on both sides of the head."
+        },
+        {
+          "item": "Expression: grumpy eyes with the open shouting beak",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression mapping is a suggestion in CONVENTIONS.md; the open beak makes the rant visible and tells him apart from Flagada_Jones (closed grumpy beak)."
+        }
+      ]
+    },
+    {
+      "id": "flagada-jones",
+      "out": "members/flagada-jones.svg",
+      "pseudo": "Flagada_Jones",
+      "rank": "Canard Grognon",
+      "category": "Les vieilles branches",
+      "title": "Flagada_Jones, Canard Grognon",
+      "desc": "Canard jaune grognon coiffé d'un casque d'aviateur en cuir brun avec lunettes de pilote relevées sur le front, un long foulard blanc qui flotte derrière l'épaule. Un petit nuage d'orage avec éclair et pluie plane au-dessus de sa tête.",
+      "lang": "fr",
+      "expression": "grumpy",
+      "colors": {
+        "scarf": "#f4f1e8",
+        "scarf-shade": "#cfc8b4"
+      },
+      "accessories": [
+        "scarf-flutter",
+        "scarf",
+        "aviator-cap",
+        "grumble-cloud"
+      ],
+      "items": [
+        {
+          "item": "Aviator cap with goggles",
+          "accessories": [
+            "aviator-cap"
+          ],
+          "status": "DECIDED",
+          "reason": "Given by the user (Flagada_Jones: aviator hat and scarf)."
+        },
+        {
+          "item": "Scarf (white, knotted, two ends)",
+          "accessories": [
+            "scarf"
+          ],
+          "status": "DECIDED",
+          "reason": "Given by the user (aviator hat and scarf). The white colour is my choice (classic pilot silk scarf)."
+        },
+        {
+          "item": "Scarf end flying behind the shoulder",
+          "accessories": [
+            "scarf-flutter"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Extra detail that makes the scarf read at 64 px and sets him apart from Joseph_Duck, who wears the same shared scarf in blue."
+        },
+        {
+          "item": "Personal storm cloud with bolt and rain (rank prop for Canard Grognon)",
+          "accessories": [
+            "grumble-cloud"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Rank prop for Grognon is OPEN in the content brief; a grumbler walks around with his own bad weather."
+        }
+      ]
+    },
+    {
+      "id": "gontran-bonheur",
+      "out": "members/gontran-bonheur.svg",
+      "pseudo": "Gontran_Bonheur",
+      "rank": "Canard Laqué",
+      "category": "Les vieilles branches",
+      "title": "Gontran_Bonheur, Canard Laqué",
+      "desc": "Canard jaune tout sourire, à la houppe blonde laquée et brillante avec une boucle sur le front, coiffé d'un petit chapeau vert penché orné d'un trèfle à quatre feuilles porte-bonheur. Il tient une bombe de laque d'où jaillissent des étincelles.",
+      "lang": "fr",
+      "expression": "happy",
+      "accessories": [
+        "quiff",
+        "trilby",
+        "clover-pin",
+        "hairspray",
+        "grip-right"
+      ],
+      "items": [
+        {
+          "item": "Blond glossy quiff with a forehead curl",
+          "accessories": [
+            "quiff"
+          ],
+          "status": "DECIDED",
+          "reason": "Given by the user (Gontran_Bonheur: hat and hairstyle). Quiff shape and blond colour are my interpretation of the Gladstone-like hairstyle."
+        },
+        {
+          "item": "Small tilted trilby",
+          "accessories": [
+            "trilby"
+          ],
+          "status": "DECIDED",
+          "reason": "Given by the user (hat and hairstyle). Teal colour and shape are my choice."
+        },
+        {
+          "item": "Four-leaf clover pinned on the hat band",
+          "accessories": [
+            "clover-pin"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Extra detail that evokes the lucky character (Bonheur = luck) through a recognizable accessory; not in the content brief."
+        },
+        {
+          "item": "Hair-lacquer can with glints (rank prop for Canard Laqué)",
+          "accessories": [
+            "hairspray",
+            "grip-right"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Rank prop for Laqué is OPEN in the content brief; laqué = both the lacquered duck and hair lacquer, which fits his hairstyle."
+        },
+        {
+          "item": "Expression: happy",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression mapping is a suggestion in CONVENTIONS.md (Gontran_Bonheur = happy)."
+        }
+      ]
+    },
+    {
+      "id": "popop-duck",
+      "out": "members/popop-duck.svg",
+      "pseudo": "Popop_Duck",
+      "rank": "Canard Brancardier",
+      "category": "Les vieilles branches",
+      "title": "Popop_Duck, Canard Brancardier",
+      "desc": "Canard jaune au bonnet rouge, de longues mèches brunes tombant de chaque côté du visage. Il porte un brancard dressé contre lui, la toile ornée d'une croix verte de secours.",
+      "lang": "fr",
+      "expression": "neutral",
+      "accessories": [
+        "long-hair",
+        "beanie",
+        "stretcher",
+        "grip-left"
+      ],
+      "items": [
+        {
+          "item": "Red beanie",
+          "accessories": [
+            "beanie"
+          ],
+          "status": "DECIDED",
+          "reason": "Given by the user (Popop_Duck: red beanie and hairstyle)."
+        },
+        {
+          "item": "Long brown hair falling on both sides of the face",
+          "accessories": [
+            "long-hair"
+          ],
+          "status": "DECIDED",
+          "reason": "The user gave 'hairstyle' without detail; the long-haired cut is my interpretation and can be changed."
+        },
+        {
+          "item": "Stretcher with a green first-aid cross (rank prop for Canard Brancardier)",
+          "accessories": [
+            "stretcher",
+            "grip-left"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Rank prop for Brancardier (stretcher bearer) is OPEN in the content brief. The cross is green on purpose: the red cross is a protected emblem."
+        },
+        {
+          "item": "Expression: neutral",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression mapping is a suggestion in CONVENTIONS.md (neutral is the default)."
+        }
+      ]
+    },
+    {
+      "id": "balthazar-picsou",
+      "out": "members/balthazar-picsou.svg",
+      "pseudo": "Balthazar_Picsou",
+      "rank": "Canard Radin",
+      "category": "Les vieilles branches",
+      "title": "Balthazar_Picsou, Canard Radin",
+      "desc": "Canard jaune au sourire en coin, en haut-de-forme noir, pince-nez et manteau rouge, guêtres blanches aux pieds, une canne à pommeau doré dans une aile. Dans l'autre, il serre fort une grosse pièce d'or.",
+      "lang": "fr",
+      "expression": "smug",
+      "accessories": [
+        "spats",
+        "coat",
+        "gold-coin",
+        "grip-left",
+        "cane",
+        "grip-right",
+        "tophat",
+        "pince-nez"
+      ],
+      "items": [
+        {
+          "item": "Top hat",
+          "accessories": [
+            "tophat"
+          ],
+          "status": "DECIDED",
+          "reason": "Costume accepted by the user on 2026-12-29 (top hat, pince-nez, red coat, spats, cane, gold coin)."
+        },
+        {
+          "item": "Pince-nez",
+          "accessories": [
+            "pince-nez"
+          ],
+          "status": "DECIDED",
+          "reason": "Same accepted costume."
+        },
+        {
+          "item": "Red coat with shirt front and gold buttons",
+          "accessories": [
+            "coat"
+          ],
+          "status": "DECIDED",
+          "reason": "Same accepted costume. Shirt front, lapels and buttons are my details."
+        },
+        {
+          "item": "White spats",
+          "accessories": [
+            "spats"
+          ],
+          "status": "DECIDED",
+          "reason": "Same accepted costume."
+        },
+        {
+          "item": "Cane with golden crook",
+          "accessories": [
+            "cane",
+            "grip-right"
+          ],
+          "status": "DECIDED",
+          "reason": "Same accepted costume."
+        },
+        {
+          "item": "Gold coin held tight in the left hand (rank prop for Canard Radin)",
+          "accessories": [
+            "gold-coin",
+            "grip-left"
+          ],
+          "status": "DECIDED",
+          "reason": "The accepted costume includes 'a gold coin held tight (Radin)'. The glints are my addition."
+        },
+        {
+          "item": "Expression: smug",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression mapping is a suggestion in CONVENTIONS.md (Balthazar_Picsou = smug)."
+        }
+      ]
+    },
+    {
+      "id": "joseph-duck",
+      "out": "members/joseph-duck.svg",
+      "pseudo": "Joseph_Duck",
+      "rank": "Canard Couillu",
+      "category": "Les vieilles branches",
+      "title": "Joseph_Duck, Canard Couillu",
+      "desc": "Canard jaune au regard tranquille et au bec souriant, coiffé d'un grand chapeau de paille de paysan, un foulard bleu noué autour du cou. Une médaille du courage sur ruban rouge est épinglée sur sa poitrine.",
+      "lang": "fr",
+      "expression": {
+        "base": "neutral",
+        "beak": "happy"
+      },
+      "accessories": [
+        "scarf",
+        "courage-medal",
+        "straw-hat"
+      ],
+      "items": [
+        {
+          "item": "Peasant straw hat",
+          "accessories": [
+            "straw-hat"
+          ],
+          "status": "DECIDED",
+          "reason": "Costume accepted by the user on 2026-12-29 (peasant hat and blue scarf). Straw is my reading of 'peasant hat'."
+        },
+        {
+          "item": "Blue scarf",
+          "accessories": [
+            "scarf"
+          ],
+          "status": "DECIDED",
+          "reason": "Same accepted costume. Shared scarf drawing (also used white by Flagada_Jones)."
+        },
+        {
+          "item": "Courage medal on a red ribbon (rank prop for Canard Couillu)",
+          "accessories": [
+            "courage-medal"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Rank prop for Couillu is OPEN in the content brief. 'Couillu' means gutsy; a courage medal keeps the pun clean and readable."
+        },
+        {
+          "item": "Expression: calm neutral eyes with the open smile",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression mapping is a suggestion in CONVENTIONS.md; this mix tells him apart from Popop_Duck (neutral) and Gontran_Bonheur (happy)."
+        }
+      ]
+    },
+    {
+      "id": "miss-tick",
+      "out": "members/miss-tick.svg",
+      "pseudo": "Miss_Tick",
+      "rank": "Apprenti Canette",
+      "category": "Les vieilles branches",
+      "title": "Miss_Tick, Apprenti Canette",
+      "desc": "Petite canette plus jeune et plus petite que les autres, aux cils longs, coiffée d'un chapeau de sorcière noir à boucle étoilée. Elle tient une baguette magique, un petit corbeau est perché sur son épaule et une minuscule fiole de potion pend à son cou.",
+      "lang": "fr",
+      "variant": "young",
+      "expression": {
+        "base": "surprised",
+        "cheeks": "happy"
+      },
+      "accessories": [
+        "potion-pendant",
+        "crow",
+        "wand",
+        "grip-right",
+        "witch-hat",
+        "lashes"
+      ],
+      "items": [
+        {
+          "item": "Black witch hat",
+          "accessories": [
+            "witch-hat"
+          ],
+          "status": "DECIDED",
+          "reason": "Costume accepted by the user on 2026-12-29 (black witch hat or hood, wand, small crow on the shoulder, smaller and younger). I chose the hat over the hood."
+        },
+        {
+          "item": "Wand",
+          "accessories": [
+            "wand",
+            "grip-right"
+          ],
+          "status": "DECIDED",
+          "reason": "Same accepted costume."
+        },
+        {
+          "item": "Small crow on the shoulder",
+          "accessories": [
+            "crow"
+          ],
+          "status": "DECIDED",
+          "reason": "Same accepted costume."
+        },
+        {
+          "item": "Smaller and younger body (young variant: scale 0.8, larger head)",
+          "accessories": [],
+          "status": "DECIDED",
+          "reason": "Same accepted costume; also carries the 'Apprenti' (apprentice) rank."
+        },
+        {
+          "item": "Eyelashes and blush",
+          "accessories": [
+            "lashes"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Marks 'canette' (young female duck); not in the content brief."
+        },
+        {
+          "item": "Tiny potion flask on a cord (rank prop for Apprenti Canette)",
+          "accessories": [
+            "potion-pendant"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Optional rank prop: canette is also a small bottle or can; the flask is the apprentice's first potion."
+        },
+        {
+          "item": "Expression: surprised eyes with the happy blush",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression mapping is a suggestion in CONVENTIONS.md (Miss_Tick = surprised); the blush from 'happy' is added."
+        }
+      ]
+    },
+    {
+      "id": "cresus-flairsou",
+      "out": "members/cresus-flairsou.svg",
+      "pseudo": "Cresus_Flairsou",
+      "rank": "Canard Avare",
+      "category": "Les Fugitifs",
+      "title": "Cresus_Flairsou, Canard Avare",
+      "desc": "Canard jaune au regard avide, en costume d'homme d'affaires bleu ardoise avec une cravate verte. Il serre dans la main gauche un sac de toile ouvert, plein de pièces d'or.",
+      "lang": "fr",
+      "expression": {
+        "base": "surprised",
+        "beak": "happy"
+      },
+      "colors": {
+        "coat": "#3f5f8a",
+        "coat-shade": "#2a4266",
+        "shirt": "#f6f3ea",
+        "shirt-shade": "#d9d4c4"
+      },
+      "accessories": [
+        "coat",
+        "tie",
+        "coin-bag",
+        "grip-left"
+      ],
+      "items": [
+        {
+          "item": "Business suit (slate-blue jacket, white shirt, gold buttons)",
+          "accessories": [
+            "coat"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (Cresus_Flairsou: business suit). The slate blue and the jacket cut (shared coat layer with other colours) are my choice."
+        },
+        {
+          "item": "Long green tie",
+          "accessories": [
+            "tie"
+          ],
+          "status": "PROPOSAL",
+          "reason": "A tie is not in the validated traits; it makes the business suit read at 64 px and tells it apart from Balthazar_Picsou's coat."
+        },
+        {
+          "item": "Open sack full of gold coins, held by the rim (rank prop for Canard Avare)",
+          "accessories": [
+            "coin-bag",
+            "grip-left"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (bag of gold coins, Avare). Sack colour, rim and the way it is held are my drawing."
+        },
+        {
+          "item": "Expression: wide staring eyes with a gloating open smile",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression is my choice (eyes of 'surprised', beak of 'happy'): a miser staring at gold, not the smirk of Picsou."
+        }
+      ]
+    },
+    {
+      "id": "archibald-gripsou",
+      "out": "members/archibald-gripsou.svg",
+      "pseudo": "Archibald_Gripsou",
+      "rank": "Canard Suceur",
+      "category": "Les Fugitifs",
+      "title": "Archibald_Gripsou, Canard Suceur",
+      "desc": "Canard jaune élégant, en costume vert sombre avec un haut-de-forme gris à ruban bordeaux. Il tient une grosse sucette rose en spirale et affiche un sourire suffisant.",
+      "lang": "fr",
+      "expression": {
+        "base": "smug",
+        "beak": "happy"
+      },
+      "colors": {
+        "coat": "#2f6b4f",
+        "coat-shade": "#1f4a36",
+        "tophat": "#939aa8",
+        "tophat-shade": "#666d7c",
+        "tophat-band": "#8f1d3a"
+      },
+      "accessories": [
+        "coat",
+        "lollipop",
+        "grip-right",
+        "tophat"
+      ],
+      "items": [
+        {
+          "item": "Elegant suit (dark green jacket, cream shirt, gold buttons)",
+          "accessories": [
+            "coat"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (Archibald_Gripsou: elegant suit). The dark green is my choice so that he is told apart from Picsou (red) and Cresus (blue)."
+        },
+        {
+          "item": "Top hat (grey, burgundy band)",
+          "accessories": [
+            "tophat"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (top hat). Grey and burgundy are my colours; the shape is the shared top hat of Balthazar_Picsou."
+        },
+        {
+          "item": "Big swirled lollipop held in the right hand (rank prop for Canard Suceur)",
+          "accessories": [
+            "lollipop",
+            "grip-right"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (a lollipop, Suceur). Pink swirl, tilted so the disc stays clear of the head, is my drawing."
+        },
+        {
+          "item": "Expression: smug eyes with a wide open smile",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression is my choice (eyes of 'smug', beak of 'happy'): the satisfied sucker."
+        }
+      ]
+    },
+    {
+      "id": "darkwing-duck",
+      "out": "members/darkwing-duck.svg",
+      "pseudo": "DarkWing_Duck",
+      "rank": "Canard En Sucre",
+      "category": "Les Fugitifs",
+      "title": "DarkWing_Duck, Canard En Sucre",
+      "desc": "Canard jaune justicier, avec un chapeau mou violet, un masque violet sur les yeux et une grande cape violette. Il tient entre les doigts un petit morceau de sucre blanc.",
+      "lang": "fr",
+      "expression": "smug",
+      "accessories": [
+        "cape",
+        "domino-mask",
+        "fedora",
+        "sugar-cube",
+        "grip-right"
+      ],
+      "items": [
+        {
+          "item": "Purple fedora",
+          "accessories": [
+            "fedora"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (DarkWing_Duck: purple fedora, mask and cape)."
+        },
+        {
+          "item": "Purple domino mask with eye holes",
+          "accessories": [
+            "domino-mask"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (mask). The shape is my drawing, open under the eyes so that it does not cover the bill."
+        },
+        {
+          "item": "Purple cape with a light lining and a gold clasp",
+          "accessories": [
+            "cape"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (cape). Lining colour and clasp are my details."
+        },
+        {
+          "item": "Small sugar cube held in the right hand (rank prop for Canard En Sucre)",
+          "accessories": [
+            "sugar-cube",
+            "grip-right"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (a small sugar cube, En Sucre). The sparkles are my addition."
+        },
+        {
+          "item": "Expression: smug",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Suggestion of CONVENTIONS.md (smug for DarkWing_Duck)."
+        }
+      ]
+    },
+    {
+      "id": "gus-glouton",
+      "out": "members/gus-glouton.svg",
+      "pseudo": "Gus_Glouton",
+      "rank": "Canard Brailleur",
+      "category": "Les Fugitifs",
+      "title": "Gus_Glouton, Canard Brailleur",
+      "desc": "Canard jaune goinfre en salopette de fermier, une serviette à carreaux rouges nouée autour du cou. Il brandit un pilon de poulet et braille le bec grand ouvert, les yeux plissés.",
+      "lang": "fr",
+      "expression": "shout",
+      "accessories": [
+        "overalls",
+        "napkin",
+        "drumstick",
+        "grip-right"
+      ],
+      "items": [
+        {
+          "item": "Napkin around the neck (red gingham)",
+          "accessories": [
+            "napkin"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (Gus_Glouton: napkin around the neck). The red gingham pattern is my choice."
+        },
+        {
+          "item": "Chicken drumstick held in the right hand",
+          "accessories": [
+            "drumstick",
+            "grip-right"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (chicken drumstick). Drawn tilted toward the open beak."
+        },
+        {
+          "item": "Beak wide open, squeezed eyes (rank prop for Canard Brailleur)",
+          "accessories": [],
+          "status": "DECIDED",
+          "reason": "Validated by the user (beak wide open). Uses the shared 'shout' expression."
+        },
+        {
+          "item": "Blue denim farmer dungarees",
+          "accessories": [
+            "overalls"
+          ],
+          "status": "PROPOSAL",
+          "reason": "The user validated 'gluttonous farmer' without clothes; dungarees make the farmer readable. Easy to drop (remove the layer)."
+        }
+      ]
+    },
+    {
+      "id": "riri-duck",
+      "out": "members/riri-duck.svg",
+      "pseudo": "Riri_Duck",
+      "rank": "Canard Péripatéticien",
+      "category": "Les Fugitifs",
+      "title": "Riri_Duck, Canard Péripatéticien",
+      "desc": "Canard jaune tout sourire, avec une casquette rouge et un t-shirt rouge. Rien d'autre.",
+      "lang": "fr",
+      "expression": "happy",
+      "accessories": [
+        "tshirt",
+        "cap"
+      ],
+      "items": [
+        {
+          "item": "Red baseball cap",
+          "accessories": [
+            "cap"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (red cap)."
+        },
+        {
+          "item": "Red t-shirt",
+          "accessories": [
+            "tshirt"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (red t-shirt). Short sleeves, round ribbed neckline, nothing printed."
+        },
+        {
+          "item": "No rank prop",
+          "accessories": [],
+          "status": "DECIDED",
+          "reason": "The user validated 'red cap and red t-shirt, nothing else': the pun of Péripatéticien gets no prop."
+        },
+        {
+          "item": "Expression: happy",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Suggestion of CONVENTIONS.md (happy for Riri_Duck)."
+        }
+      ]
+    },
+    {
+      "id": "geo-trouvetou",
+      "out": "members/geo-trouvetou.svg",
+      "pseudo": "Geo_Trouvetou",
+      "rank": "Canard Perdu",
+      "category": "Les Fugitifs",
+      "title": "Geo_Trouvetou, Canard Perdu",
+      "desc": "Canard jaune inventeur en blouse blanche, avec de grosses lunettes rondes. Une ampoule brille au-dessus de sa tête et il tient une carte froissée marquée d'un point d'interrogation: il est perdu.",
+      "lang": "fr",
+      "expression": "surprised",
+      "colors": {
+        "coat": "#f5f7fb",
+        "coat-shade": "#c3cad8",
+        "shirt": "#9cc7ea",
+        "shirt-shade": "#7aa8cf",
+        "gold": "#b9c2d1"
+      },
+      "accessories": [
+        "coat",
+        "glasses",
+        "light-bulb",
+        "map",
+        "grip-left"
+      ],
+      "items": [
+        {
+          "item": "White lab coat (pale blue shirt, silver buttons)",
+          "accessories": [
+            "coat"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (Geo_Trouvetou: white coat). Shared coat layer in white; the blue shirt and silver buttons are my details."
+        },
+        {
+          "item": "Round glasses with thick frames",
+          "accessories": [
+            "glasses"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (glasses). Thick dark round frames with arms to the sides, different from Picsou's thin pince-nez."
+        },
+        {
+          "item": "Small light bulb floating beside the head",
+          "accessories": [
+            "light-bulb"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (small light bulb). The little rays are my detail."
+        },
+        {
+          "item": "Crumpled map with a question mark, held in the left hand (rank prop for Canard Perdu)",
+          "accessories": [
+            "map",
+            "grip-left"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user ('crumpled map or question mark'): I drew both, the question mark on the map. The dotted route is my detail."
+        },
+        {
+          "item": "Expression: surprised (wide eyes, small pupils)",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Suggestion of CONVENTIONS.md (surprised for Geo_Trouvetou)."
+        }
+      ]
+    },
+    {
+      "id": "kyoukou",
+      "out": "members/kyoukou.svg",
+      "pseudo": "Kyoukou",
+      "rank": "Canard Chic",
+      "category": "Les Fans",
+      "title": "Kyoukou, Canard Chic",
+      "desc": "Canard bleu inspiré d'un petit extraterrestre farceur: grandes oreilles pointues, deux antennes, grands yeux noirs brillants et large sourire. Il porte un nœud papillon rouge, très chic.",
+      "lang": "fr",
+      "expression": {
+        "base": "stitch",
+        "beak": "happy"
+      },
+      "colors": {
+        "body": "#4f93e0",
+        "body-shade": "#2f68b8",
+        "belly": "#b2d8f5"
+      },
+      "accessories": [
+        "alien-ears",
+        "antennae",
+        "bow-tie"
+      ],
+      "items": [
+        {
+          "item": "Duck mixed with Stitch: blue body, big pointed ears, two antennae, big black eyes, wide grin",
+          "accessories": [
+            "alien-ears",
+            "antennae"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (Kyoukou: a duck mixed with Stitch, 'inspire toi'). Evoked only by generic traits, no official artwork; the duck bill, tuft and orange feet are kept so that he stays a duck."
+        },
+        {
+          "item": "Bow tie (rank prop for Canard Chic)",
+          "accessories": [
+            "bow-tie"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Rank prop for Chic is OPEN in the content brief; a bow tie is the plain way to say chic."
+        },
+        {
+          "item": "Expression: big black glossy eyes with the open smile",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "New 'stitch' eyes (black ovals with glints) and the 'happy' open smile."
+        }
+      ]
+    },
+    {
+      "id": "w33zer",
+      "out": "members/w33zer.svg",
+      "pseudo": "w33zer",
+      "rank": "Canard Cissique",
+      "category": "Les Fans",
+      "title": "w33zer, Canard Cissique",
+      "desc": "Canard jaune aux grands yeux innocents, une tétine bleue et rose dans le bec, comme un bébé. Il se regarde avec satisfaction dans un petit miroir à main doré.",
+      "lang": "fr",
+      "expression": "neutral",
+      "accessories": [
+        "pacifier",
+        "hand-mirror",
+        "grip-left"
+      ],
+      "items": [
+        {
+          "item": "Baby pacifier on the bill (blue shield, pink ring)",
+          "accessories": [
+            "pacifier"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (w33zer: the mascot with a baby pacifier). Colours are my choice."
+        },
+        {
+          "item": "Hand mirror in the left hand (rank prop for Canard Cissique)",
+          "accessories": [
+            "hand-mirror",
+            "grip-left"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Rank prop for Cissique is OPEN in the content brief. My reading, not confirmed: 'Canard Cissique' sounds like 'Canarcissique', so a vain duck with a mirror."
+        },
+        {
+          "item": "Expression: neutral, wide innocent eyes",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression is my choice: a baby look that works with the pacifier."
+        }
+      ]
+    },
+    {
+      "id": "kiwi",
+      "out": "members/kiwi.svg",
+      "pseudo": "Kiwi",
+      "rank": "Canard val",
+      "category": "Les Fans",
+      "title": "Kiwi, Canard val",
+      "desc": "Canard brun et duveteux, mélange d'oiseau kiwi et de fruit kiwi: long bec fin et clair, ventre en tranche de kiwi vert avec ses pépins noirs. Il tient un mirliton de fête et des confettis volent autour de lui.",
+      "lang": "fr",
+      "expression": {
+        "base": "neutral",
+        "beak": "kiwi"
+      },
+      "colors": {
+        "body": "#9a6b3d",
+        "body-shade": "#6b4524",
+        "belly": "#dcb87e"
+      },
+      "accessories": [
+        "kiwi-slice",
+        "party-horn",
+        "grip-left"
+      ],
+      "items": [
+        {
+          "item": "Brown fuzzy body and long thin pale bill (the kiwi bird)",
+          "accessories": [],
+          "status": "DECIDED",
+          "reason": "Validated by the user (Kiwi: the kiwi bird mixed with the kiwi fruit). The brown fuzzy colour is shared by the bird's feathers and the fruit skin; the long thin bill is a new 'kiwi' beak."
+        },
+        {
+          "item": "Belly drawn as a slice of kiwi fruit (green flesh, cream core, black seeds)",
+          "accessories": [
+            "kiwi-slice"
+          ],
+          "status": "DECIDED",
+          "reason": "Validated by the user (the kiwi fruit part of the mix)."
+        },
+        {
+          "item": "Party horn and confetti (rank prop for Canard val)",
+          "accessories": [
+            "party-horn",
+            "grip-left"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Rank prop for 'val' is OPEN in the content brief. My reading, not confirmed: 'Canard val' sounds like 'carnaval', so a party blower and confetti."
+        },
+        {
+          "item": "Expression: neutral eyes with the kiwi bill",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression is my choice."
+        }
+      ]
+    },
+    {
+      "id": "popol-be",
+      "out": "members/popol-be.svg",
+      "pseudo": "PoPoL.Be",
+      "rank": "Canard balète",
+      "category": "Les Fans",
+      "title": "PoPoL.Be, Canard balète",
+      "desc": "Canard jaune hilare qui brandit un petit drapeau belge noir, jaune et rouge d'une main et un cornet de frites avec une grosse noix de mayonnaise de l'autre.",
+      "lang": "fr",
+      "expression": "happy",
+      "accessories": [
+        "fries",
+        "grip-left",
+        "belgian-flag",
+        "grip-right"
+      ],
+      "items": [
+        {
+          "item": "The mascot with Belgian clichés (the principle)",
+          "accessories": [],
+          "status": "DECIDED",
+          "reason": "Validated by the user (PoPoL.Be: the mascot with Belgian clichés). Which clichés to draw is left to me, so the two below are PROPOSAL."
+        },
+        {
+          "item": "Paper cone of fries with a dollop of mayonnaise, left hand",
+          "accessories": [
+            "fries",
+            "grip-left"
+          ],
+          "status": "PROPOSAL",
+          "reason": "The user validated 'the mascot with Belgian clichés' without naming them: frites with mayonnaise is the first cliché I picked."
+        },
+        {
+          "item": "Small Belgian hand flag (black, yellow, red), right hand",
+          "accessories": [
+            "belgian-flag",
+            "grip-right"
+          ],
+          "status": "PROPOSAL",
+          "reason": "Second cliché I picked: the national colours, readable at 64 px."
+        },
+        {
+          "item": "No rank prop for Canard balète",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Rank prop for 'balète' is OPEN. My reading, not confirmed: 'balète' as in 'arbalète' (crossbow). Not drawn: two hands already carry the clichés. Can be added on request."
+        },
+        {
+          "item": "Expression: happy",
+          "accessories": [],
+          "status": "PROPOSAL",
+          "reason": "Expression is my choice: a cheerful supporter."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Two antennae (Kyoukou, DECIDED Stitch mix): thin curved stalks with a round tip, emerging from behind the top of the head on each side of the tuft. Colours: alien, alien-shade, hi. -->
+<g data-layer="head-back">
+  <g class="df-antenna df-antenna-left">
+    <path class="s-outline" fill="none" stroke-width="19" stroke-linecap="round" d="M162 142C150 104 140 80 128 60"/>
+    <path class="s-alien" fill="none" stroke-width="9" stroke-linecap="round" d="M162 142C150 104 140 80 128 60"/>
+    <circle class="df-antenna-tip f-alien ol-m" cx="126" cy="54" r="13"/>
+    <circle class="f-hi" fill-opacity=".7" cx="121" cy="49" r="4"/>
+  </g>
+  <g class="df-antenna df-antenna-right">
+    <path class="s-outline" fill="none" stroke-width="19" stroke-linecap="round" d="M350 142C362 104 372 80 384 60"/>
+    <path class="s-alien" fill="none" stroke-width="9" stroke-linecap="round" d="M350 142C362 104 372 80 384 60"/>
+    <circle class="df-antenna-tip f-alien ol-m" cx="386" cy="54" r="13"/>
+    <circle class="f-hi" fill-opacity=".7" cx="381" cy="49" r="4"/>
+  </g>
+</g>
+</svg>

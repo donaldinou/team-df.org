@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Straw hat (Joseph_Duck, DECIDED peasant hat): wide round brim, round crown, brown band, a few weave marks. Slightly tilted. Colours: straw, straw-shade, straw-band. -->
+<g data-layer="head-front">
+  <g class="df-straw" transform="rotate(-5 256 100)">
+    <ellipse class="df-straw-brim f-straw-shade ol" cx="256" cy="94" rx="152" ry="22"/>
+    <ellipse class="f-straw" cx="250" cy="88" rx="140" ry="17"/>
+    <path class="ol-s" fill="none" opacity=".55" d="M128 96C146 106 170 112 196 114M384 96C366 106 342 112 316 114M170 82C190 74 214 72 236 72M342 82C322 74 298 72 276 72"/>
+    <path class="f-straw-shade ol-out" d="M186 100C178 56 204 24 256 24C308 24 334 56 326 100C300 110 212 110 186 100Z"/>
+    <path class="df-straw-crown f-straw" transform="translate(196 36) scale(.93) translate(-196 -36)" d="M186 100C178 56 204 24 256 24C308 24 334 56 326 100C300 110 212 110 186 100Z"/>
+    <path class="df-straw-weave s-straw-shade" fill="none" stroke-width="4" stroke-linecap="round" d="M206 46C230 38 282 38 306 46M196 62C226 52 286 52 316 62"/>
+    <path class="df-straw-band f-straw-band ol-m" d="M184 76C214 88 298 88 328 76L328 100C300 112 212 112 184 100Z"/>
+    <path class="f-hi" fill-opacity=".35" d="M204 40C214 32 230 28 244 28C228 34 216 42 210 54Z"/>
+  </g>
+</g>
+</svg>

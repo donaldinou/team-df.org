@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Farmer dungarees (Gus_Glouton, PROPOSAL): blue denim bib front with two shoulder straps, brass buttons, a patch pocket and a stitched hem. Draw BEFORE the napkin. Colours: denim, denim-shade, gold. -->
+<g data-layer="outfit">
+  <g class="df-overalls">
+    <path class="df-overalls-strap f-denim ol-m" d="M176 350L206 350L214 452L184 452Z"/>
+    <path class="df-overalls-strap f-denim ol-m" d="M306 350L336 350L328 452L298 452Z"/>
+    <path class="f-denim-shade ol-out" d="M170 438H342C368 478 380 520 372 546C328 560 184 560 140 546C132 520 144 478 170 438Z"/>
+    <path class="df-overalls-bib f-denim" transform="translate(150 450) scale(.95) translate(-150 -450)" d="M170 438H342C368 478 380 520 372 546C328 560 184 560 140 546C132 520 144 478 170 438Z"/>
+    <path class="ol-s" fill="none" stroke-dasharray="7 6" d="M160 462C148 486 146 516 152 534M352 462C364 486 366 516 360 534M176 546C230 556 282 556 336 546"/>
+    <path class="df-overalls-pocket f-denim ol-m" d="M222 496H290V532C290 538 224 538 222 532Z"/>
+    <circle class="df-overalls-button f-gold ol-s" cx="199" cy="446" r="7"/>
+    <circle class="df-overalls-button f-gold ol-s" cx="313" cy="446" r="7"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Small sugar cube (DarkWing_Duck, Canard En Sucre, DECIDED): a white isometric cube with a few crystal dots and a sparkle, held in the right hand. Use with grip-right. Colours: sugar, sugar-shade, sugar-dark, hi. -->
+<g data-layer="wing-right">
+  <g class="df-sugar" transform="translate(376 452) scale(1.2) translate(-376 -452)">
+    <path class="df-sugar-left f-sugar ol-m" d="M352 428L376 442V472L352 458Z"/>
+    <path class="df-sugar-right f-sugar-shade ol-m" d="M376 442L400 428V458L376 472Z"/>
+    <path class="df-sugar-top f-sugar ol-m" d="M376 414L400 428L376 442L352 428Z"/>
+    <path class="f-sugar-dark" d="M358 438l5 3l-5 2zM384 452l5-3v5zM372 424l5-2l3 3l-5 2zM366 454l4 2l-4 2z"/>
+  </g>
+  <path class="df-sugar-glint f-hi ol-s" d="M420 410L424 421L435 424L425 428L422 440L416 429L405 426L415 422Z"/>
+  <path class="df-sugar-glint f-gold ol-s" d="M340 404L342 410L348 412L343 415L342 421L338 417L333 415L338 412Z"/>
+</g>
+</svg>

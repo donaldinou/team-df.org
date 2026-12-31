@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Chicken drumstick (Gus_Glouton, DECIDED): golden-brown meat lobe on a cream bone with a double knob, held by the bone in the right hand and tilted toward the open beak. Use with grip-right. Colours: meat, meat-shade, bone, bone-shade, hi. -->
+<g data-layer="wing-right">
+  <g class="df-drumstick" transform="translate(376 494) rotate(-24)">
+    <path class="df-drumstick-bone f-bone ol-m" d="M-8 -14V42C-8 50 -15 52 -17 60C-14 68 -5 68 0 63C5 68 14 68 17 60C15 52 8 50 8 42V-14Z"/>
+    <path class="f-bone-shade" d="M2 -10V42C2 50 8 52 10 58C12 52 8 50 8 42V-10Z"/>
+    <path class="df-drumstick-meat f-meat-shade ol" d="M0 -112C-38 -116 -58 -86 -52 -56C-48 -32 -26 -18 -10 -14H10C26 -18 48 -32 52 -56C58 -86 38 -116 0 -112Z"/>
+    <path class="f-meat" transform="translate(-52 -112) scale(.92) translate(52 112)" d="M0 -112C-38 -116 -58 -86 -52 -56C-48 -32 -26 -18 -10 -14H10C26 -18 48 -32 52 -56C58 -86 38 -116 0 -112Z"/>
+    <path class="ol-s" fill="none" opacity=".45" d="M-24 -60C-18 -70 -6 -74 6 -70M-8 -44C0 -52 12 -52 20 -46"/>
+    <path class="f-hi" fill-opacity=".6" d="M-38 -86C-34 -98 -24 -104 -12 -105C-22 -98 -28 -90 -30 -78Z"/>
+  </g>
+</g>
+</svg>

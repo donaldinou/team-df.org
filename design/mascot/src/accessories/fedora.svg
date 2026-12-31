@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Fedora (DarkWing_Duck, DECIDED purple fedora): pinched crown with a centre dent, dark band, wide brim, slightly tilted. Crown top y 24 hides the tuft. Draw AFTER the mask. Colours: fedora, fedora-shade, fedora-band. -->
+<g data-layer="head-front">
+  <g class="df-fedora" transform="rotate(-5 256 100)">
+    <ellipse class="df-fedora-brim f-fedora-shade ol" cx="256" cy="104" rx="152" ry="24"/>
+    <ellipse class="f-fedora" cx="250" cy="98" rx="140" ry="16"/>
+    <path class="f-fedora-shade ol-out" d="M184 108C176 66 196 30 238 24C250 22 254 40 264 40C274 40 280 22 292 24C334 30 348 66 330 108C298 120 214 120 184 108Z"/>
+    <path class="df-fedora-crown f-fedora" transform="translate(190 36) scale(.94) translate(-190 -36)" d="M184 108C176 66 196 30 238 24C250 22 254 40 264 40C274 40 280 22 292 24C334 30 348 66 330 108C298 120 214 120 184 108Z"/>
+    <path class="f-hi" fill-opacity=".3" d="M202 84C198 62 208 42 226 34C216 52 214 68 218 88Z"/>
+    <path class="df-fedora-band f-fedora-band ol-m" d="M182 88C214 102 300 102 332 88L333 110C298 122 216 122 183 110Z"/>
+  </g>
+</g>
+</svg>

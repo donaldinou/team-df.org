@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Big pointed ears (Kyoukou, DECIDED: a duck mixed with Stitch; generic alien traits, no official art): two large leaf-shaped ears pointing up and out, dark blue with a pink inside, behind the head. Colours: alien, alien-shade, alien-inner. -->
+<g data-layer="head-back">
+  <g class="df-ear df-ear-left">
+    <path class="f-alien-shade ol-out" d="M140 176C112 150 70 112 24 84C16 130 22 184 46 226C62 252 92 266 122 262Z"/>
+    <path class="df-ear-outer f-alien" transform="translate(130 262) scale(.93) translate(-130 -262)" d="M140 176C112 150 70 112 24 84C16 130 22 184 46 226C62 252 92 266 122 262Z"/>
+    <path class="df-ear-inner f-alien-inner ol-s" d="M118 190C96 170 70 146 44 128C42 160 50 194 66 222C78 238 96 246 112 244Z"/>
+    <path class="ol-s" fill="none" opacity=".45" d="M100 196C84 184 68 170 56 158M98 218C82 208 70 196 60 184"/>
+  </g>
+  <g class="df-ear df-ear-right" transform="matrix(-1 0 0 1 512 0)">
+    <path class="f-alien-shade ol-out" d="M140 176C112 150 70 112 24 84C16 130 22 184 46 226C62 252 92 266 122 262Z"/>
+    <path class="df-ear-outer f-alien" transform="translate(130 262) scale(.93) translate(-130 -262)" d="M140 176C112 150 70 112 24 84C16 130 22 184 46 226C62 252 92 266 122 262Z"/>
+    <path class="df-ear-inner f-alien-inner ol-s" d="M118 190C96 170 70 146 44 128C42 160 50 194 66 222C78 238 96 246 112 244Z"/>
+    <path class="ol-s" fill="none" opacity=".45" d="M100 196C84 184 68 170 56 158M98 218C82 208 70 196 60 184"/>
+  </g>
+</g>
+</svg>

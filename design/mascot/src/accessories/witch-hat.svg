@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Witch hat (Miss_Tick, DECIDED black witch hat): tall dark purple cone with a bent tip, wide brim, purple band and a golden star buckle. Colours: witch, witch-shade, witch-band, gold. -->
+<g data-layer="head-front">
+  <g class="df-witch">
+    <ellipse class="df-witch-brim f-witch-shade ol" cx="256" cy="98" rx="142" ry="20"/>
+    <path class="f-witch-shade ol-out" d="M186 102C192 72 222 42 262 26C292 14 324 14 348 32C324 30 308 38 298 54C288 70 306 92 330 102C300 114 216 114 186 102Z"/>
+    <path class="df-witch-cone f-witch" transform="translate(200 40) scale(.93) translate(-200 -40)" d="M186 102C192 72 222 42 262 26C292 14 324 14 348 32C324 30 308 38 298 54C288 70 306 92 330 102C300 114 216 114 186 102Z"/>
+    <path class="f-hi" fill-opacity=".28" d="M204 80C212 62 228 46 248 36C236 52 226 66 222 84Z"/>
+    <path class="df-witch-band f-witch-band ol-m" d="M189 86C216 98 298 98 327 86L330 104C300 116 216 116 186 104Z"/>
+    <path class="df-witch-star f-gold ol-s" transform="translate(257 102)" d="M0 -14L4 -5L13 -4L6 2L8 11L0 6L-8 11L-6 2L-13 -4L-4 -5Z"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Rank prop for Kiwi, Canard val (PROPOSAL, my reading 'carnaval'): a striped cone party horn held in the left hand with three curly streamers bursting out of it, and a few confetti flying around. Use with grip-left. Colours: horn-a, horn-b, bone, mouth, conf-a, conf-b, conf-c, gold. -->
+<g data-layer="wing-left">
+  <g class="df-horn" transform="translate(136 494) rotate(-18)">
+    <g class="df-horn-streamers" fill="none" stroke-linecap="round">
+      <path class="s-outline" stroke-width="15" d="M-10 -98C-28 -120 6 -132 -12 -160"/><path class="s-conf-a" stroke-width="8" d="M-10 -98C-28 -120 6 -132 -12 -160"/>
+      <path class="s-outline" stroke-width="15" d="M2 -98C8 -126 34 -126 26 -156"/><path class="s-conf-b" stroke-width="8" d="M2 -98C8 -126 34 -126 26 -156"/>
+      <path class="s-outline" stroke-width="15" d="M12 -98C34 -108 38 -128 54 -134"/><path class="s-conf-c" stroke-width="8" d="M12 -98C34 -108 38 -128 54 -134"/>
+    </g>
+    <path class="df-horn-mouth f-bone ol-m" d="M-6 26H6L5 2H-5Z"/>
+    <path class="f-horn-a ol-m" d="M-5 2H5L11 -22H-11Z"/>
+    <path class="f-horn-b ol-m" d="M-11 -22H11L17 -46H-17Z"/>
+    <path class="f-horn-a ol-m" d="M-17 -46H17L23 -70H-23Z"/>
+    <path class="f-horn-b ol-m" d="M-23 -70H23L29 -96H-29Z"/>
+    <ellipse class="df-horn-rim f-mouth ol-m" cx="0" cy="-96" rx="29" ry="7"/>
+  </g>
+</g>
+<g data-layer="front">
+  <g class="df-confetti">
+    <rect class="f-conf-a ol-s" x="40" y="318" width="15" height="9" transform="rotate(24 47 322)"/>
+    <rect class="f-conf-b ol-s" x="30" y="274" width="15" height="9" transform="rotate(-30 37 278)"/>
+    <rect class="f-conf-c ol-s" x="26" y="396" width="15" height="9" transform="rotate(50 33 400)"/>
+    <rect class="f-gold ol-s" x="60" y="446" width="15" height="9" transform="rotate(-20 67 450)"/>
+    <rect class="f-conf-b ol-s" x="452" y="318" width="15" height="9" transform="rotate(18 459 322)"/>
+    <rect class="f-conf-a ol-s" x="470" y="214" width="15" height="9" transform="rotate(-42 477 218)"/>
+    <rect class="f-conf-c ol-s" x="446" y="150" width="15" height="9" transform="rotate(30 453 154)"/>
+    <rect class="f-gold ol-s" x="470" y="396" width="15" height="9" transform="rotate(-14 477 400)"/>
+    <rect class="f-conf-a ol-s" x="40" y="130" width="15" height="9" transform="rotate(-24 47 134)"/>
+    <rect class="f-conf-c ol-s" x="64" y="62" width="15" height="9" transform="rotate(40 71 66)"/>
+    <rect class="f-conf-b ol-s" x="430" y="60" width="15" height="9" transform="rotate(-36 437 64)"/>
+    <circle class="f-conf-a ol-s" cx="468" cy="108" r="6"/>
+    <circle class="f-conf-b ol-s" cx="30" cy="212" r="6"/>
+    <circle class="f-conf-c ol-s" cx="486" cy="470" r="6"/>
+  </g>
+</g>
+</svg>

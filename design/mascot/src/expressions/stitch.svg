@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Stitch eyes (Kyoukou, eyes only; mix with another file for the beak, for example {"base":"stitch","beak":"happy"}): two big glossy black ovals with a large and a small glint, and mischievous raised brows. Eye centres stay at (206,190) and (306,190). -->
+<g data-part="eyes" id="df-eyes">
+  <g id="df-eye-left"><ellipse class="f-pupil ol-m" cx="206" cy="190" rx="39" ry="47"/><g id="df-pupil-left"><ellipse class="f-hi" cx="220" cy="172" rx="10" ry="14"/><circle class="f-hi" cx="192" cy="212" r="5"/></g></g>
+  <g id="df-eye-right"><ellipse class="f-pupil ol-m" cx="306" cy="190" rx="39" ry="47"/><g id="df-pupil-right"><ellipse class="f-hi" cx="320" cy="172" rx="10" ry="14"/><circle class="f-hi" cx="292" cy="212" r="5"/></g></g>
+  <g id="df-brows" fill="none"><path class="ol" d="M168 134Q196 114 236 128"/><path class="ol" d="M276 128Q316 114 344 134"/></g>
+</g>
+</svg>

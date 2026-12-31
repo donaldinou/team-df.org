@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Bow tie (Kyoukou, rank prop for Canard Chic, PROPOSAL): two wings and a knot at the neck. In head-front on purpose: in outfit the arms hid its wings. Colours: bowtie, bowtie-shade. -->
+<g data-layer="head-front">
+  <g class="df-bowtie">
+    <path class="df-bowtie-wing f-bowtie ol-m" d="M248 382L196 358C184 378 184 402 196 422Z"/>
+    <path class="df-bowtie-wing f-bowtie ol-m" d="M264 382L316 358C328 378 328 402 316 422Z"/>
+    <path class="s-bowtie-shade" fill="none" stroke-width="5" stroke-linecap="round" d="M216 368C208 380 208 394 216 406M296 368C304 380 304 394 296 406"/>
+    <path class="df-bowtie-knot f-bowtie-shade ol-m" d="M240 368C240 360 272 360 272 368V396C272 404 240 404 240 396Z"/>
+  </g>
+</g>
+</svg>

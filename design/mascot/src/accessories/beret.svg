@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Beret (Donald_Duck, DECIDED): flat beret tilted to the right, overhanging the head, with a small stalk. Tall enough to hide the head tuft. Colours: beret, beret-shade. -->
+<g data-layer="head-front">
+  <path class="f-beret-shade ol-out" d="M116 168C96 112 150 48 262 40C362 34 426 84 410 134C405 150 400 160 396 168Q256 64 116 168Z"/>
+  <path class="df-beret-dome f-beret" transform="translate(130 110) scale(.94) translate(-130 -110)" d="M116 168C96 112 150 48 262 40C362 34 426 84 410 134C405 150 400 160 396 168Q256 64 116 168Z"/>
+  <path class="df-beret-crease ol-s" fill="none" d="M292 52C260 58 214 80 186 118M308 52C342 62 372 90 386 124"/>
+  <path class="f-hi" fill-opacity=".35" d="M146 124C154 90 196 62 240 54C208 74 184 96 170 134Z"/>
+  <path class="df-beret-band f-beret-shade ol-m" d="M116 168Q256 64 396 168L399 150Q256 50 111 150Z"/>
+  <path class="df-beret-stalk f-beret-shade ol-m" d="M286 46C282 26 308 22 312 38C314 46 308 50 302 48Z"/>
+</g>
+</svg>

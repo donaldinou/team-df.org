@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Napkin around the neck (Gus_Glouton, DECIDED): a white bib-shaped napkin with red gingham checks, tucked under the chin. The two stripe sets cross to make the checks. Colours: napkin, napkin-check. -->
+<g data-layer="outfit">
+  <g class="df-napkin">
+    <path class="f-napkin ol" d="M176 346H336C332 400 312 456 256 502C200 456 180 400 176 346Z"/>
+    <path class="df-napkin-check f-napkin-check" fill-opacity=".5" d="M268.8 488.8L258.1 498.1L198.4 438.4L183.3 403.3ZM290 470L279.4 479.4L179.2 379.2L177 357ZM187 347L207 347L309 449L306 456L300.7 460.7ZM227 347L247 347L321.1 421.1L315 435ZM267 347L287 347L331.6 391.6L331 398L327.1 407.1ZM307 347L327 347L335.2 355.2L333.4 373.4Z"/>
+    <path class="df-napkin-check f-napkin-check" fill-opacity=".5" d="M176 347L193 347L177.5 362.5ZM213 347L233 347L181.3 398.7L181 398L179.3 380.7ZM253 347L273 347L193.3 426.7L187.3 412.7ZM293 347L313 347L205.4 454.6L199.4 440.6ZM333 347L336 347L334.2 365.8L226.2 473.8L215.6 464.4ZM332 388L331 398L322.7 417.3L247.5 492.5L236.9 483.1ZM307.5 452.5L306 456L289.3 470.7Z"/>
+    <path class="ol-s" fill="none" d="M176 346H336C332 400 312 456 256 502C200 456 180 400 176 346Z"/>
+    <path class="ol-s" fill="none" opacity=".5" d="M214 424C224 440 236 452 248 462M298 424C288 440 276 452 264 462"/>
+  </g>
+</g>
+</svg>

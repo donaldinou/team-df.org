@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Shout (Brailleur, wide-open beak): squeezed chevron eyes, upper bill raised, lower bill dropped, tongue. Eye centres stay at (206,190) and (306,190); the beak hinge (lip line) stays at (256,296). -->
+<g data-part="eyes" id="df-eyes">
+  <g id="df-eye-left"><path class="ol-l" fill="none" d="M170 158L238 188L170 226"/></g>
+  <g id="df-eye-right"><path class="ol-l" fill="none" d="M342 158L274 188L342 226"/></g>
+</g>
+<g data-part="beak" id="df-beak">
+  <path id="df-beak-lower" class="f-beak-shade ol" d="M166 272C170 350 214 392 256 392C298 392 342 350 346 272Z"/>
+  <path id="df-mouth" class="f-mouth ol-m" d="M178 276C184 332 216 370 256 370C296 370 328 332 334 276Z"/>
+  <path id="df-tongue" class="f-accent" d="M212 348C222 326 290 326 300 348C290 366 222 366 212 348Z"/>
+  <path id="df-beak-upper" class="f-beak ol" d="M156 262C156 224 204 214 256 214C308 214 356 224 356 262C356 276 322 284 256 284C190 284 156 276 156 262Z"/>
+  <path class="f-hi" fill-opacity=".5" d="M182 238C194 228 212 224 230 224C212 230 200 236 190 246Z"/>
+  <path class="f-beak-shade" d="M230 238l12-4 2 8-12 4zM282 242l2-8 12 4-2 8z"/>
+</g>
+</svg>

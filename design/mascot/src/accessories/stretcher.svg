@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Rank prop for Popop_Duck, Canard Brancardier (PROPOSAL): a stretcher carried upright and leaning outwards in the left hand: two wooden poles with dark grips, khaki canvas and a green first-aid cross. Use with grip-left. Colours: canvas, canvas-shade, cane, cane-shade, firstaid, hi. -->
+<g data-layer="wing-left">
+  <g class="df-stretcher" transform="rotate(-9 138 498)">
+    <path class="df-stretcher-canvas f-canvas ol" d="M82 372H138V552H82Z"/>
+    <path class="f-canvas-shade" d="M122 374H136V550H122Z"/>
+    <path class="ol-s" fill="none" stroke-dasharray="3 8" d="M92 380V544"/>
+    <path class="df-stretcher-bar f-cane ol-m" d="M70 366H150V378H70ZM70 546H150V558H70Z"/>
+    <circle class="f-hi ol-m" cx="110" cy="462" r="22"/>
+    <path class="df-stretcher-cross f-firstaid" d="M103 446H117V455H126V469H117V478H103V469H94V455H103Z"/>
+    <path class="df-stretcher-pole f-cane ol" d="M70 322H84V604C84 610 70 610 70 604Z"/>
+    <path class="df-stretcher-pole f-cane ol" d="M130 322H144V604C144 610 130 610 130 604Z"/>
+    <path class="f-cane-shade ol-s" d="M70 322H84V352H70ZM130 322H144V352H130ZM70 570H84V604H70ZM130 570H144V604H130Z"/>
+  </g>
+</g>
+</svg>

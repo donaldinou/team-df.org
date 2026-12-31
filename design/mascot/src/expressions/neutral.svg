@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Neutral: calm open eyes, closed beak with a small smile. Eye centres stay at (206,190) and (306,190); the beak hinge (lip line) stays at (256,296). -->
+<g data-part="eyes" id="df-eyes">
+  <g id="df-eye-left"><ellipse class="f-eye ol-m" cx="206" cy="190" rx="37" ry="44"/><g id="df-pupil-left"><ellipse class="f-pupil" cx="212" cy="198" rx="16" ry="21"/><circle class="f-hi" cx="219" cy="188" r="6"/></g></g>
+  <g id="df-eye-right"><ellipse class="f-eye ol-m" cx="306" cy="190" rx="37" ry="44"/><g id="df-pupil-right"><ellipse class="f-pupil" cx="300" cy="198" rx="16" ry="21"/><circle class="f-hi" cx="307" cy="188" r="6"/></g></g>
+  <g id="df-brows" fill="none"><path class="ol" d="M176 126Q206 112 236 124"/><path class="ol" d="M276 124Q306 112 336 126"/></g>
+</g>
+<g data-part="beak" id="df-beak">
+  <path id="df-beak-lower" class="f-beak-shade ol" d="M176 272C180 300 216 318 256 318C296 318 332 300 336 272Z"/>
+  <path id="df-beak-upper" class="f-beak ol" d="M158 268C158 242 204 234 256 234C308 234 354 242 354 268C354 284 322 296 256 296C190 296 158 284 158 268Z"/>
+  <path class="f-hi" fill-opacity=".5" d="M184 254C196 244 214 240 232 240C214 246 202 252 192 262Z"/>
+  <path class="f-beak-shade" d="M230 252l12-4 2 8-12 4zM282 256l2-8 12 4-2 8z"/>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Pince-nez (Balthazar_Picsou, DECIDED): two round lenses around the eyes joined by a small bridge. Colours: glass, hi. -->
+<g data-layer="head-front">
+  <g class="df-pincenez">
+    <ellipse class="df-pincenez-lens f-glass ol-m" fill-opacity=".28" cx="206" cy="190" rx="46" ry="52"/>
+    <ellipse class="df-pincenez-lens f-glass ol-m" fill-opacity=".28" cx="306" cy="190" rx="46" ry="52"/>
+    <path class="df-pincenez-bridge ol-m" fill="none" d="M252 172Q256 162 260 172"/>
+    <path class="s-hi" fill="none" stroke-width="5" stroke-linecap="round" d="M174 168C180 156 190 150 200 148M274 168C280 156 290 150 300 148"/>
+  </g>
+</g>
+</svg>

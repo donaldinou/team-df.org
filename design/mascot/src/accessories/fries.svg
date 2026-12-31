@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Belgian cliche for PoPoL.Be (PROPOSAL): a paper cone of golden fries topped with a dollop of mayonnaise, held at the tip in the left hand. Use with grip-left. Colours: fries, cone, cone-shade, mayo. -->
+<g data-layer="wing-left">
+  <g class="df-fries">
+    <g class="df-fries-sticks" fill="none" stroke-linecap="round">
+      <path class="s-outline" stroke-width="23" d="M106 416L92 368"/><path class="s-fries" stroke-width="13" d="M106 416L92 368"/>
+      <path class="s-outline" stroke-width="23" d="M158 416L174 376"/><path class="s-fries" stroke-width="13" d="M158 416L174 376"/>
+      <path class="s-outline" stroke-width="23" d="M118 416L114 350"/><path class="s-fries" stroke-width="13" d="M118 416L114 350"/>
+      <path class="s-outline" stroke-width="23" d="M144 416L158 358"/><path class="s-fries" stroke-width="13" d="M144 416L158 358"/>
+      <path class="s-outline" stroke-width="23" d="M130 416L136 354"/><path class="s-fries" stroke-width="13" d="M130 416L136 354"/>
+    </g>
+    <path class="df-fries-mayo f-mayo ol-s" d="M118 362C108 348 130 334 142 344C154 332 176 346 166 360C178 370 164 384 150 378C140 390 122 384 118 362Z"/>
+    <path class="f-hi" fill-opacity=".9" d="M126 352C130 346 138 344 144 346C138 350 134 354 132 360Z"/>
+    <path class="df-fries-cone f-cone ol" d="M88 408C112 424 160 426 184 412L154 498L124 500Z"/>
+    <path class="f-cone-shade" d="M150 420C164 420 176 416 184 412L154 498L142 498Z"/>
+    <path class="ol-s" fill="none" opacity=".45" d="M112 428L130 492M128 432L134 494"/>
+  </g>
+</g>
+</svg>

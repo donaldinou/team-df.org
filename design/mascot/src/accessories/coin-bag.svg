@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Bag of gold coins (Cresus_Flairsou, Canard Avare, DECIDED): an open burlap sack with a folded rim and a heap of gold coins, held by the rim in the left hand and resting by the left foot. Use with grip-left. Colours: sack, sack-shade, gold, gold-shade, hi. -->
+<g data-layer="wing-left">
+  <g class="df-bag">
+    <path class="df-bag-body f-sack-shade ol" d="M68 488C46 520 42 562 58 584C74 606 130 608 148 584C162 560 158 520 144 488Z"/>
+    <path class="f-sack" transform="translate(64 490) scale(.92) translate(-64 -490)" d="M68 488C46 520 42 562 58 584C74 606 130 608 148 584C162 560 158 520 144 488Z"/>
+    <path class="ol-s" fill="none" opacity=".45" d="M80 520C76 542 78 562 86 580M118 518C122 540 120 560 114 578"/>
+    <g class="df-bag-dollar" transform="translate(104 548) scale(1.15)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="s-sack-shade" stroke-width="7" d="M10 -11C8 -19 -12 -19 -12 -8C-12 2 12 0 12 11C12 21 -10 21 -12 13M0 -24V24"/>
+    </g>
+    <g class="df-bag-coins">
+      <g class="df-coin"><circle class="f-gold-shade ol-s" cx="94" cy="442" r="19"/><circle class="f-gold" cx="92" cy="440" r="14"/></g>
+      <g class="df-coin"><circle class="f-gold-shade ol-s" cx="124" cy="438" r="19"/><circle class="f-gold" cx="122" cy="436" r="14"/></g>
+      <g class="df-coin"><circle class="f-gold-shade ol-s" cx="80" cy="468" r="19"/><circle class="f-gold" cx="78" cy="466" r="14"/></g>
+      <g class="df-coin"><circle class="f-gold-shade ol-s" cx="108" cy="456" r="19"/><circle class="f-gold" cx="106" cy="454" r="14"/></g>
+      <g class="df-coin"><circle class="f-gold-shade ol-s" cx="136" cy="466" r="19"/><circle class="f-gold" cx="134" cy="464" r="14"/></g>
+      <path class="f-hi" fill-opacity=".7" d="M86 430C92 424 100 422 106 424C98 428 92 434 90 440Z"/>
+    </g>
+    <path class="df-bag-rim f-sack ol-m" d="M62 482C86 494 124 494 150 480L154 504C126 518 86 518 58 506Z"/>
+    <path class="f-sack-shade" d="M126 494L150 482L154 504C146 508 138 512 128 514Z"/>
+    <path class="f-hi ol-s" d="M52 420L55 428L63 429L57 434L58 442L52 438L46 442L47 434L41 429L49 428Z"/>
+  </g>
+</g>
+</svg>

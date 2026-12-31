@@ -1,0 +1,57 @@
+/*
+ * Colour roles and size of the duck illustrations (src/assets/mascot/members).
+ * The rules that read them (.df-duck .f-body { fill: var(--df-body, ...) }) are
+ * in mascot.generated.css. Every --df-<role> below points at a --color-mascot-*
+ * token of tokens.css, so the ducks follow the light and dark themes.
+ * tokens.palette.test.ts checks that no token is left unmapped.
+ */
+.df-duck {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 512 / 640;
+
+  --df-outline: var(--color-mascot-outline);
+  --df-shadow: var(--color-mascot-shadow);
+  --df-body: var(--color-mascot-body);
+  --df-body-shade: var(--color-mascot-body-shade);
+  --df-belly: var(--color-mascot-belly);
+  --df-beak: var(--color-mascot-beak);
+  --df-beak-shade: var(--color-mascot-beak-shade);
+  --df-accent: var(--color-mascot-accent);
+  --df-eye: var(--color-mascot-eye);
+  --df-pupil: var(--color-mascot-pupil);
+  --df-mouth: var(--color-mascot-mouth);
+  --df-hi: var(--color-mascot-hi);
+  --df-tophat: var(--color-mascot-tophat);
+  --df-tophat-shade: var(--color-mascot-tophat-shade);
+  --df-witch: var(--color-mascot-witch);
+  --df-witch-shade: var(--color-mascot-witch-shade);
+  --df-crow: var(--color-mascot-crow);
+  --df-crow-shade: var(--color-mascot-crow-shade);
+  --df-hair: var(--color-mascot-hair);
+  --df-hair-shade: var(--color-mascot-hair-shade);
+}
+
+/*
+ * A custom property set on .df-duck beats the fallback written in the SVG, so a
+ * member with its own colours sets the roles again (the rules of the SVG read
+ * the same --df-* names).
+ */
+
+.df-duck.df-member-kyoukou {
+  --df-body: var(--color-mascot-kyoukou-body);
+  --df-body-shade: var(--color-mascot-kyoukou-body-shade);
+  --df-belly: var(--color-mascot-kyoukou-belly);
+}
+
+.df-duck.df-member-kiwi {
+  --df-body: var(--color-mascot-kiwi-body);
+  --df-body-shade: var(--color-mascot-kiwi-body-shade);
+  --df-belly: var(--color-mascot-kiwi-belly);
+}
+
+.df-duck.df-member-archibald-gripsou {
+  --df-tophat: var(--color-mascot-archibald-gripsou-tophat);
+  --df-tophat-shade: var(--color-mascot-archibald-gripsou-tophat-shade);
+}

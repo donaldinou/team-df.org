@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Hand mirror (w33zer, rank prop for Canard Cissique, PROPOSAL): an oval mirror with a gold frame and handle, a pink gem, shiny glass and a sparkle, held in the left hand and tilted outwards. Use with grip-left. Colours: gold, gold-shade, glass, accent, hi. -->
+<g data-layer="wing-left">
+  <g class="df-mirror" transform="translate(136 494) rotate(-14)">
+    <path class="df-mirror-handle f-gold ol" d="M-10 -52H10L9 26C9 36 -9 36 -9 26Z"/>
+    <path class="f-gold-shade" d="M2 -50H10L9 26C9 32 4 34 2 34Z"/>
+    <ellipse class="f-gold-shade ol" cx="0" cy="-104" rx="47" ry="57"/>
+    <ellipse class="df-mirror-frame f-gold" cx="-3" cy="-107" rx="42" ry="52"/>
+    <ellipse class="df-mirror-glass f-glass ol-m" cx="0" cy="-104" rx="34" ry="44"/>
+    <path class="s-hi" fill="none" stroke-width="7" stroke-linecap="round" d="M-20 -118C-18 -128 -12 -136 -4 -140M-22 -100L-14 -112"/>
+    <circle class="df-mirror-gem f-accent ol-s" cx="0" cy="-54" r="7"/>
+  </g>
+  <path class="df-mirror-glint f-hi ol-s" d="M66 346L70 357L81 360L71 364L68 376L62 365L51 362L61 358Z"/>
+</g>
+</svg>

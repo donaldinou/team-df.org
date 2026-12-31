@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Baby pacifier (w33zer, DECIDED: the mascot with a baby pacifier): a blue butterfly shield with two air holes and a round button sits on the bill, a pink ring pull hangs under the chin. Colours: paci, paci-shade, paci-ring, hi. -->
+<g data-layer="head-front">
+  <g class="df-pacifier">
+    <path class="s-outline" fill="none" stroke-width="17" d="M256 328V342"/>
+    <circle class="s-outline" fill="none" stroke-width="19" cx="256" cy="366" r="22"/>
+    <circle class="df-pacifier-ring s-paci-ring" fill="none" stroke-width="9" cx="256" cy="366" r="22"/>
+    <path class="df-pacifier-shield f-paci ol" d="M196 306C196 288 224 282 256 292C288 282 316 288 316 306C316 324 288 334 256 334C224 334 196 324 196 306Z"/>
+    <path class="f-paci-shade" d="M262 294C288 284 314 292 314 308C314 324 288 332 256 332C286 326 296 312 262 294Z"/>
+    <ellipse class="df-pacifier-hole f-paci-shade ol-s" cx="224" cy="311" rx="9" ry="7"/>
+    <ellipse class="df-pacifier-hole f-paci-shade ol-s" cx="288" cy="311" rx="9" ry="7"/>
+    <circle class="df-pacifier-button f-paci-ring ol-m" cx="256" cy="312" r="13"/>
+    <path class="f-hi" fill-opacity=".7" d="M206 298C212 292 222 290 232 292C222 296 214 302 212 308Z"/>
+  </g>
+</g>
+</svg>

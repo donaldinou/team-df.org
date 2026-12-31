@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Shared grip: a yellow mitt drawn over a held prop at the left hand (hand-left 144,502), mirror of grip-right. Put it AFTER the prop in the member's accessory list. -->
+<g data-layer="wing-left">
+  <g transform="matrix(-1 0 0 1 512 0)">
+    <path class="df-grip f-body ol" d="M358 484C360 472 390 470 394 482C398 496 396 510 386 514C378 518 366 516 362 510C356 504 356 492 358 484Z"/>
+    <path class="ol-s" fill="none" d="M371 504V514M383 502V513"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Rank prop for Miss_Tick, Apprenti Canette (PROPOSAL): a tiny potion flask on a cord around the neck (canette also means can or small bottle). Colours: glass, potion, cane (cork), hi. -->
+<g data-layer="outfit">
+  <g class="df-potion">
+    <path class="ol-s" fill="none" d="M214 354L252 420M298 354L260 420"/>
+    <rect class="f-cane ol-s" x="249" y="414" width="14" height="10" rx="2"/>
+    <rect class="f-glass ol-s" x="250" y="422" width="12" height="12"/>
+    <circle class="f-glass ol-m" fill-opacity=".85" cx="256" cy="452" r="21"/>
+    <path class="df-potion-liquid f-potion" d="M235.5 448A21 21 0 0 0 276.5 448Z"/>
+    <circle class="f-hi" cx="262" cy="458" r="3"/>
+    <path class="s-hi" fill="none" stroke-width="4" stroke-linecap="round" d="M243 440C245 436 248 434 251 433"/>
+  </g>
+</g>
+</svg>

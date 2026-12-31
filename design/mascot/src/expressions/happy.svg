@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Happy: smiling arc eyes, open smile with tongue, blush. Eye centres stay at (206,190) and (306,190); the beak hinge (lip line) stays at (256,296). -->
+<g data-part="eyes" id="df-eyes">
+  <g id="df-eye-left"><path class="ol-l" fill="none" d="M172 202Q206 152 240 202"/></g>
+  <g id="df-eye-right"><path class="ol-l" fill="none" d="M272 202Q306 152 340 202"/></g>
+  <g id="df-brows" fill="none"><path class="ol" d="M176 128Q206 112 236 124"/><path class="ol" d="M276 124Q306 112 336 128"/></g>
+</g>
+<g data-part="beak" id="df-beak">
+  <path id="df-beak-lower" class="f-beak-shade ol" d="M172 274C178 332 214 346 256 346C298 346 334 332 340 274Z"/>
+  <path id="df-mouth" class="f-mouth" d="M180 280C188 316 220 330 256 330C292 330 324 316 332 280Z"/>
+  <path id="df-tongue" class="f-accent" d="M222 326C234 308 278 308 290 326C280 336 232 336 222 326Z"/>
+  <path id="df-beak-upper" class="f-beak ol" d="M156 262C156 238 204 230 256 230C308 230 356 238 356 262C356 280 322 290 256 290C190 290 156 280 156 262Z"/>
+  <path class="f-hi" fill-opacity=".5" d="M182 250C194 240 212 236 230 236C212 242 200 248 190 258Z"/>
+  <path class="f-beak-shade" d="M230 248l12-4 2 8-12 4zM282 252l2-8 12 4-2 8z"/>
+</g>
+<g data-part="cheeks" id="df-cheeks">
+  <ellipse class="f-accent" cx="140" cy="256" rx="22" ry="13" fill-opacity=".6"/>
+  <ellipse class="f-accent" cx="372" cy="256" rx="22" ry="13" fill-opacity=".6"/>
+</g>
+</svg>

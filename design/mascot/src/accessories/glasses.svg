@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Round glasses (Geo_Trouvetou, DECIDED glasses): two big round lenses with thick dark frames, a bridge and two arms reaching the sides of the head. Colours: frame, glass, hi. -->
+<g data-layer="head-front">
+  <g class="df-glasses">
+    <path class="df-glasses-arm s-frame" fill="none" stroke-width="9" stroke-linecap="round" d="M160 178L116 168M352 178L396 168"/>
+    <ellipse class="df-glasses-lens f-glass" fill-opacity=".25" cx="206" cy="190" rx="49" ry="53"/>
+    <ellipse class="df-glasses-lens f-glass" fill-opacity=".25" cx="306" cy="190" rx="49" ry="53"/>
+    <ellipse class="df-glasses-frame s-frame" fill="none" stroke-width="10" cx="206" cy="190" rx="49" ry="53"/>
+    <ellipse class="df-glasses-frame s-frame" fill="none" stroke-width="10" cx="306" cy="190" rx="49" ry="53"/>
+    <path class="df-glasses-bridge s-frame" fill="none" stroke-width="9" stroke-linecap="round" d="M252 176Q256 168 260 176"/>
+    <path class="s-hi" fill="none" stroke-width="6" stroke-linecap="round" stroke-opacity=".8" d="M170 170C176 156 188 148 200 146M270 170C276 156 288 148 300 146"/>
+  </g>
+</g>
+</svg>

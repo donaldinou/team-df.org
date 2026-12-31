@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Domino mask (DarkWing_Duck, DECIDED mask): purple band across the eyes with two eye holes and pointed outer corners. Open under the eyes so it never covers the bill. Draw BEFORE the fedora. Colours: mask, mask-shade, hi. -->
+<g data-layer="head-front">
+  <g class="df-mask">
+    <path class="df-mask-band f-mask ol-m" fill-rule="evenodd" d="M256 156C242 140 226 126 204 126C176 126 148 144 140 176C134 204 142 232 158 252C172 252 186 246 200 244C216 242 238 238 256 214C274 238 296 242 312 244C326 246 340 252 354 252C370 232 378 204 372 176C364 144 336 126 308 126C286 126 270 140 256 156ZM164 190a42 47 0 1 0 84 0a42 47 0 1 0 -84 0ZM264 190a42 47 0 1 0 84 0a42 47 0 1 0 -84 0Z"/>
+    <path class="s-hi" fill="none" stroke-width="5" stroke-linecap="round" stroke-opacity=".4" d="M152 174C162 148 184 134 204 133M360 174C350 148 328 134 308 133"/>
+  </g>
+</g>
+</svg>

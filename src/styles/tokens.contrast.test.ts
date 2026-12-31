@@ -75,6 +75,33 @@ const PAIRS: readonly ContrastPair[] = [
     NON_TEXT,
     ['dark'],
   ),
+  // The duck illustrations (palette groups mascot): features inside the duck.
+  ...on('--color-mascot-pupil', ['--color-mascot-eye'], NON_TEXT),
+  ...on('--color-mascot-eye', ['--color-mascot-mouth'], NON_TEXT),
+  ...on(
+    '--color-mascot-outline',
+    [
+      '--color-mascot-body',
+      '--color-mascot-belly',
+      '--color-mascot-beak',
+      '--color-mascot-eye',
+    ],
+    NON_TEXT,
+  ),
+  // Light only: the dark outline gives the yellow duck its shape on sand.
+  ...on(
+    '--color-mascot-outline',
+    ['--color-surface', '--color-surface-raised', '--color-surface-overlay'],
+    NON_TEXT,
+    ['light'],
+  ),
+  // Dark only: the yellow body itself stands out on the dark surfaces.
+  ...on(
+    '--color-mascot-body',
+    ['--color-surface', '--color-surface-raised', '--color-surface-overlay'],
+    NON_TEXT,
+    ['dark'],
+  ),
 ];
 describe('design tokens contrast (WCAG 2.2 AA)', () => {
   const tokens = parseTokens(tokensCss);

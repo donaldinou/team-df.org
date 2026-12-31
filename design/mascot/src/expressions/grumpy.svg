@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Grumpy (Raleur, Grognon): heavy slanted lids, frowning closed beak. Eye centres stay at (206,190) and (306,190); the beak hinge (lip line) stays at (256,296). -->
+<g data-part="eyes" id="df-eyes">
+  <g id="df-eye-left"><path class="f-eye ol-m" d="M174 167.9A37 44 0 1 0 242.2 199.2Z"/><g id="df-pupil-left"><path class="f-pupil" d="M211.8 185.2A15 19 0 1 0 225.2 191.4Z"/><circle class="f-hi" cx="219" cy="200" r="4"/></g></g>
+  <g id="df-eye-right"><path class="f-eye ol-m" d="M269.8 199.2A37 44 0 1 0 338 167.9Z"/><g id="df-pupil-right"><path class="f-pupil" d="M286.8 191.4A15 19 0 1 0 300.2 185.2Z"/><circle class="f-hi" cx="303" cy="200" r="4"/></g></g>
+  <g id="df-brows" fill="none"><path class="ol-l" d="M150 158C184 172 224 192 254 208"/><path class="ol-l" d="M362 158C328 172 288 192 258 208"/></g>
+</g>
+<g data-part="beak" id="df-beak">
+  <path id="df-beak-lower" class="f-beak-shade ol" d="M172 284C180 308 218 318 256 318C294 318 332 308 340 284Z"/>
+  <path id="df-beak-upper" class="f-beak ol" d="M158 286C150 250 204 234 256 234C308 234 362 250 354 286C326 276 296 270 256 270C216 270 186 276 158 286Z"/>
+  <path class="f-hi" fill-opacity=".5" d="M184 254C196 244 214 240 232 240C214 246 202 252 192 262Z"/>
+  <path class="f-beak-shade" d="M230 252l12-4 2 8-12 4zM282 256l2-8 12 4-2 8z"/>
+</g>
+</svg>

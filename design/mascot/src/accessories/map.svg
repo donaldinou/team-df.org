@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Crumpled map (Geo_Trouvetou, Canard Perdu, DECIDED: crumpled map or question mark, both drawn): irregular folded sheet with creases, a dotted route and a big red question mark, held by its bottom corner in the left hand. Use with grip-left. Colours: paper, paper-shade, route. -->
+<g data-layer="wing-left">
+  <g class="df-map" transform="translate(104 424) rotate(-12)">
+    <path class="df-map-sheet f-paper ol" d="M-46 -52L-14 -58L12 -48L38 -56L50 -30L44 -6L52 22L42 50L12 56L-14 48L-40 58L-52 28L-44 2L-54 -24Z"/>
+    <path class="f-paper-shade" d="M12 -48L38 -56L50 -30L44 -6L52 22L42 50L12 56L-4 20L8 -10Z"/>
+    <path class="f-paper-shade" d="M-54 -24L-46 -52L-14 -58L-18 -20Z"/>
+    <path class="df-map-creases ol-s" fill="none" opacity=".55" d="M-14 -58L-18 -20L-4 20L-14 48M-54 -24L-18 -20L8 -10L44 -6M-44 2L-4 20L52 22"/>
+    <path class="df-map-route s-route" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9" d="M-36 40C-30 26 -14 32 -8 38"/>
+    <g class="df-map-question" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="s-route" stroke-width="9" d="M-14 -22C-14 -42 18 -42 18 -22C18 -8 2 -8 2 6"/>
+      <circle class="f-route" cx="2" cy="24" r="5.5"/>
+    </g>
+  </g>
+</g>
+</svg>

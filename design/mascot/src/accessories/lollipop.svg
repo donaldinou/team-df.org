@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Rank prop for Archibald_Gripsou, Canard Suceur (DECIDED: a lollipop): a swirled pink candy disc on a cream stick, held in the right hand and tilted outwards so the disc stays clear of the head. Use with grip-right. Colours: candy, candy-shade, candy-swirl, shirt, hi. -->
+<g data-layer="wing-right">
+  <g class="df-lollipop">
+    <path class="s-outline" fill="none" stroke-width="19" stroke-linecap="round" d="M378 500L428 392"/>
+    <path class="df-lollipop-stick s-shirt" fill="none" stroke-width="10" stroke-linecap="round" d="M378 500L428 392"/>
+    <circle class="f-candy-shade ol" cx="430" cy="390" r="43"/>
+    <circle class="df-lollipop-disc f-candy" cx="426" cy="386" r="39"/>
+    <path class="df-lollipop-swirl s-candy-swirl" fill="none" stroke-width="8" stroke-linecap="round" d="M431.8 385.3C432.4 385.6 434.3 385.8 435.2 386.6C436.2 387.5 437.2 389 437.4 390.4C437.6 391.9 437.5 393.9 436.7 395.5C435.9 397 434.3 398.7 432.5 399.5C430.7 400.3 428.1 400.8 426 400.3C423.9 399.8 421.3 398.5 419.7 396.6C418.1 394.8 416.7 391.9 416.6 389.2C416.4 386.6 417.1 383.2 418.6 380.7C420.2 378.3 423 375.8 426 374.6C428.9 373.5 433 373.2 436.2 374.1C439.4 375 443.2 377.3 445.4 380.1C447.6 382.9 449.4 387.3 449.5 391.1C449.6 394.9 448.4 399.8 446 403.1C443.7 406.4 439.7 409.8 435.6 411.2C431.5 412.6 426 412.9 421.6 411.6C417.3 410.2 412.4 407 409.5 403.2C406.7 399.3 404.5 393.6 404.5 388.6C404.5 383.5 406.2 377.3 409.3 373.1C412.3 368.8 417.7 364.7 422.9 363C428.1 361.3 435.1 361 440.6 362.8C446 364.6 452.1 368.7 455.5 373.6C459 378.4 461.6 385.6 461.5 391.8C461.5 398 459.2 405.6 455.4 410.7C451.6 415.9 441.4 420.9 438.7 422.9"/>
+    <path class="f-hi" fill-opacity=".6" d="M398 378C402 362 414 352 428 350C416 360 408 370 406 382Z"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Team DF" class="df-logo df-logo-mono">
+  <style>@supports (--a:0){.df-logo-mono .df-logo-mark{fill:var(--df-logo-mono,currentColor)}}</style>
+  <g class="df-logo-mark" fill="currentColor">
+    <path class="df-logo-bowl" d="M65.97 32.43H33.33A27.41 27.41 0 0 0 33.33 87.24H54.17L57.89 69.96H32.97A9.97 9.97 0 0 1 32.97 50.03H62.18Z"/>
+    <path class="df-logo-arm-top" d="M65.97 32.43L122.07 32.43L118.28 50.03L62.18 50.03Z"/>
+    <path class="df-logo-arm-mid" d="M57.89 69.96L97.62 69.96L93.9 87.24L54.17 87.24Z"/>
+    <path class="df-logo-stem" d="M62.35 8.04L80.09 8.04L55.99 119.96L38.26 119.96Z"/>
+  </g>
+</svg>

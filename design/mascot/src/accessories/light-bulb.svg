@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Light bulb (Geo_Trouvetou, DECIDED small light bulb): a glowing bulb floating beside the head, with short rays. Follows the head. Colours: bulb, bulb-shade, metal, metal-shade, hi. -->
+<g data-layer="head-front">
+  <g class="df-bulb" transform="translate(432 84) rotate(14)">
+    <path class="df-bulb-rays s-bulb-shade" fill="none" stroke-width="6" stroke-linecap="round" d="M0 -58V-70M-40 -42L-48 -50M40 -42L48 -50M-50 -4H-62M50 -4H62"/>
+    <path class="df-bulb-glass f-bulb ol-m" d="M0 -44C-32 -44 -44 -16 -32 8C-24 22 -18 28 -18 40H18C18 28 24 22 32 8C44 -16 32 -44 0 -44Z"/>
+    <path class="f-bulb-shade" d="M20 -36C38 -20 38 -2 30 10C26 18 22 24 20 34L14 34C16 24 22 18 28 8C34 -4 34 -22 20 -36Z"/>
+    <path class="df-bulb-filament s-bulb-shade" fill="none" stroke-width="4" stroke-linecap="round" d="M-8 34V12L-3 4L3 12L8 4V34"/>
+    <path class="f-hi" fill-opacity=".8" d="M-26 -22C-22 -32 -14 -38 -6 -39C-14 -32 -18 -24 -20 -12Z"/>
+    <path class="df-bulb-base f-metal ol-m" d="M-15 40H15V50H-15ZM-12 50H12V58H-12Z"/>
+    <path class="f-metal-shade ol-s" d="M-6 58H6L2 64H-2Z"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Surprised: wide eyes with small pupils, raised brows, small round open beak. Eye centres stay at (206,190) and (306,190); the beak hinge (lip line) stays at (256,296). -->
+<g data-part="eyes" id="df-eyes">
+  <g id="df-eye-left"><ellipse class="f-eye ol-m" cx="206" cy="190" rx="41" ry="50"/><g id="df-pupil-left"><ellipse class="f-pupil" cx="206" cy="192" rx="10" ry="12"/><circle class="f-hi" cx="213" cy="182" r="4"/></g></g>
+  <g id="df-eye-right"><ellipse class="f-eye ol-m" cx="306" cy="190" rx="41" ry="50"/><g id="df-pupil-right"><ellipse class="f-pupil" cx="306" cy="192" rx="10" ry="12"/><circle class="f-hi" cx="313" cy="182" r="4"/></g></g>
+  <g id="df-brows" fill="none"><path class="ol" d="M172 126Q206 106 240 122"/><path class="ol" d="M272 122Q306 106 340 126"/></g>
+</g>
+<g data-part="beak" id="df-beak">
+  <path id="df-beak-lower" class="f-beak-shade ol" d="M178 276C180 326 214 340 256 340C298 340 332 326 334 276Z"/>
+  <path id="df-mouth" class="f-mouth" d="M196 280C200 312 226 322 256 322C286 322 312 312 316 280Z"/>
+  <path id="df-beak-upper" class="f-beak ol" d="M158 266C158 240 204 232 256 232C308 232 354 240 354 266C354 282 322 290 256 290C190 290 158 282 158 266Z"/>
+  <path class="f-hi" fill-opacity=".5" d="M184 250C196 240 214 236 232 236C214 242 202 248 192 258Z"/>
+  <path class="f-beak-shade" d="M230 248l12-4 2 8-12 4zM282 252l2-8 12 4-2 8z"/>
+</g>
+</svg>

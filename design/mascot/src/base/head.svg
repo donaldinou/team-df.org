@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Base head: tuft, cheek fluff, head shape, muzzle, shine. Eyes, beak and brows live in the expression layer. -->
+<g id="df-head">
+  <g id="df-tuft">
+    <path class="f-body ol" d="M236 120C220 106 210 84 208 62C226 70 242 90 250 116Z"/>
+    <path class="f-body ol" d="M276 118C286 98 304 82 326 78C326 98 312 118 294 128Z"/>
+    <path class="f-body ol" d="M240 118C230 84 244 50 282 36C286 52 280 66 276 76C292 62 306 64 312 68C294 78 284 98 284 122Z"/>
+  </g>
+  <g id="df-cheek-fluff">
+    <path class="f-body ol" d="M128 252C108 246 86 250 70 262C84 268 92 274 96 282C84 288 78 298 76 310C92 308 104 306 114 308C112 318 112 322 116 330C132 320 146 302 150 280Z"/>
+    <path class="f-body ol" d="M384 252C404 246 426 250 442 262C428 268 420 274 416 282C428 288 434 298 436 310C420 308 408 306 398 308C400 318 400 322 396 330C380 320 366 302 362 280Z"/>
+  </g>
+  <ellipse id="df-chin-shadow" class="f-shadow" cx="256" cy="353" rx="80" ry="13" fill-opacity=".2"/>
+  <g id="df-head-shape">
+    <path class="f-body-shade ol-out" d="M256 104C336 104 396 150 408 226C416 278 392 326 336 344C300 356 212 356 176 344C120 326 96 278 104 226C116 150 176 104 256 104Z"/>
+    <path class="f-body" transform="translate(180 150) scale(.93) translate(-180 -150)" d="M256 104C336 104 396 150 408 226C416 278 392 326 336 344C300 356 212 356 176 344C120 326 96 278 104 226C116 150 176 104 256 104Z"/>
+    <ellipse id="df-head-shine" class="f-hi" cx="158" cy="168" rx="30" ry="11" fill-opacity=".55" transform="rotate(-38 158 168)"/>
+  </g>
+  <ellipse id="df-muzzle" class="f-belly" cx="256" cy="288" rx="118" ry="52"/>
+</g>
+</svg>

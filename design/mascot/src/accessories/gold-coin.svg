@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Gold coin held tight (Balthazar_Picsou, Canard Radin, DECIDED): a big coin with a dollar sign in the left hand, with glints. Use with grip-left (the mitt closes over it). Colours: gold, gold-shade, hi. -->
+<g data-layer="wing-left">
+  <g class="df-coin" transform="translate(-6 -26)">
+    <circle class="f-gold-shade ol" cx="120" cy="492" r="34"/>
+    <circle class="f-gold" transform="translate(98 470) scale(.92) translate(-98 -470)" cx="120" cy="492" r="34"/>
+    <circle class="ol-s" fill="none" cx="120" cy="492" r="25"/>
+    <g transform="translate(120 492) scale(.8)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="s-gold-shade" stroke-width="7" d="M10 -11C8 -19 -12 -19 -12 -8C-12 2 12 0 12 11C12 21 -10 21 -12 13M0 -24V24"/>
+    </g>
+    <path class="f-hi" fill-opacity=".6" d="M98 480C102 468 112 462 122 462C112 468 106 474 104 486Z"/>
+  </g>
+  <g class="df-coin-glints" transform="translate(-4 -16)">
+    <path class="f-hi ol-s" d="M82 448L85 455L92 456L87 461L88 468L82 464L76 468L77 461L72 456L79 455Z"/>
+    <path class="f-gold ol-s" d="M60 478L62 483L67 484L63 487L64 492L60 490L56 492L57 487L53 484L58 483Z"/>
+  </g>
+</g>
+</svg>

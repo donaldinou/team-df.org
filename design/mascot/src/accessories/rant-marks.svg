@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Rank prop for Donald_Duck, Canard Raleur (PROPOSAL): a big red anger mark above the right of the head and a smaller one on the left. Colour: anger. -->
+<g data-layer="head-front">
+  <g class="df-rant-vein df-rant-vein-big" transform="translate(456 64)" fill="none" stroke-linecap="round">
+    <path class="s-outline" stroke-width="18" d="M9 -26Q9 -9 26 -9M26 9Q9 9 9 26M-9 26Q-9 9 -26 9M-26 -9Q-9 -9 -9 -26"/>
+    <path class="s-anger" stroke-width="8" d="M9 -26Q9 -9 26 -9M26 9Q9 9 9 26M-9 26Q-9 9 -26 9M-26 -9Q-9 -9 -9 -26"/>
+  </g>
+  <g class="df-rant-vein df-rant-vein-small" transform="translate(58 128) scale(.66)" fill="none" stroke-linecap="round">
+    <path class="s-outline" stroke-width="22" d="M9 -26Q9 -9 26 -9M26 9Q9 9 9 26M-9 26Q-9 9 -26 9M-26 -9Q-9 -9 -9 -26"/>
+    <path class="s-anger" stroke-width="10" d="M9 -26Q9 -9 26 -9M26 9Q9 9 9 26M-9 26Q-9 9 -26 9M-26 -9Q-9 -9 -9 -26"/>
+  </g>
+</g>
+</svg>

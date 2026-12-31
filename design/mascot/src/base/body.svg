@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Base body: ground shadow, tail, legs, feet, torso, belly. Colours come from role classes (see ../CONVENTIONS.md). -->
+<g id="df-body">
+  <ellipse id="df-shadow" class="f-shadow" cx="256" cy="604" rx="158" ry="13" fill-opacity=".16"/>
+  <g id="df-tail">
+    <path class="f-body-shade ol" d="M352 520C384 520 414 498 424 458C444 474 450 506 436 532C424 552 392 562 360 556Z"/>
+    <path class="f-body ol" d="M356 548C388 546 416 530 424 500C440 512 438 534 424 546C410 558 380 562 356 548Z"/>
+  </g>
+  <g id="df-legs">
+    <path class="f-beak ol" d="M170 536h38v40a19 19 0 0 1-38 0Z"/>
+    <path class="f-beak ol" d="M304 536h38v40a19 19 0 0 1-38 0Z"/>
+  </g>
+  <g id="df-feet">
+    <g id="df-foot-left">
+      <path class="f-beak ol" d="M170 572C146 576 118 588 110 600C106 608 114 612 124 608C132 605 138 600 142 600C142 608 150 612 160 610C170 608 176 602 178 598C182 606 192 610 204 606C216 602 222 588 214 572Z"/>
+      <path class="s-beak-shade" fill="none" stroke-width="5" stroke-linecap="round" d="M168 580L146 598M190 580L180 598"/>
+    </g>
+    <g id="df-foot-right">
+      <path class="f-beak ol" d="M342 572C366 576 394 588 402 600C406 608 398 612 388 608C380 605 374 600 370 600C370 608 362 612 352 610C342 608 336 602 334 598C330 606 320 610 308 606C296 602 290 588 298 572Z"/>
+      <path class="s-beak-shade" fill="none" stroke-width="5" stroke-linecap="round" d="M344 580L366 598M322 580L332 598"/>
+    </g>
+  </g>
+  <g id="df-torso">
+    <path class="f-body-shade ol-out" d="M256 326C330 326 380 376 388 448C394 508 352 558 256 558C160 558 118 508 124 448C132 376 182 326 256 326Z"/>
+    <path class="f-body" transform="translate(190 360) scale(.92) translate(-190 -360)" d="M256 326C330 326 380 376 388 448C394 508 352 558 256 558C160 558 118 508 124 448C132 376 182 326 256 326Z"/>
+    <ellipse id="df-belly" class="f-belly" cx="256" cy="462" rx="82" ry="78"/>
+  </g>
+</g>
+</svg>

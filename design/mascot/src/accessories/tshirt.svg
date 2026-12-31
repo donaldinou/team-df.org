@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- T-shirt (Riri_Duck, DECIDED red t-shirt): short-sleeved shirt with a ribbed round neckline, straight hem above the hips, fold lines. Torso in outfit, short sleeves on both wings. Colours: tee, tee-shade. -->
+<g data-layer="outfit">
+  <g class="df-tee">
+    <path class="f-tee-shade ol-out" d="M206 346Q256 400 306 346C350 358 388 392 392 448C394 466 392 482 388 494C340 508 172 508 124 494C120 482 118 466 120 448C124 392 162 358 206 346Z"/>
+    <path class="df-tee-body f-tee" transform="translate(150 380) scale(.94) translate(-150 -380)" d="M206 346Q256 400 306 346C350 358 388 392 392 448C394 466 392 482 388 494C340 508 172 508 124 494C120 482 118 466 120 448C124 392 162 358 206 346Z"/>
+    <path class="df-tee-neck s-tee-shade" fill="none" stroke-width="10" stroke-linecap="round" d="M206 348Q256 402 306 348"/>
+    <path class="ol-s" fill="none" opacity=".4" d="M188 452C194 464 194 476 190 486M324 452C318 464 318 476 322 486"/>
+  </g>
+</g>
+<g data-layer="wing-left">
+  <g class="df-tee-sleeve" transform="rotate(20 190 376)">
+    <path class="f-tee ol" d="M186 360C160 360 148 384 148 410C148 422 150 432 152 442L220 444C220 432 222 420 222 408C222 384 214 360 186 360Z"/>
+    <path class="f-tee-shade" d="M204 366C214 388 218 418 218 440L200 440C208 414 208 392 196 362Z"/>
+    <path class="ol-s" fill="none" d="M151 432L221 434"/>
+  </g>
+</g>
+<g data-layer="wing-right">
+  <g class="df-tee-sleeve" transform="matrix(-1 0 0 1 512 0) rotate(20 190 376)">
+    <path class="f-tee ol" d="M186 360C160 360 148 384 148 410C148 422 150 432 152 442L220 444C220 432 222 420 222 408C222 384 214 360 186 360Z"/>
+    <path class="f-tee-shade" d="M204 366C214 388 218 418 218 440L200 440C208 414 208 392 196 362Z"/>
+    <path class="ol-s" fill="none" d="M151 432L221 434"/>
+  </g>
+</g>
+</svg>

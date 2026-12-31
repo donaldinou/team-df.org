@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Flying scarf end (Flagada_Jones, PROPOSAL for the pilot feel): streams behind the right shoulder, to be used with the scarf. Colours: scarf, scarf-shade. -->
+<g data-layer="back">
+  <path class="df-scarf-flutter f-scarf ol" d="M326 372C370 354 410 366 436 348C450 338 464 332 482 330L472 352L490 366L462 372C438 392 396 404 358 408C342 410 330 402 322 394Z"/>
+  <path class="s-scarf-shade" fill="none" stroke-width="7" stroke-linecap="round" d="M350 382C392 382 428 370 462 354"/>
+</g>
+</svg>

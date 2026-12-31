@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Top hat (shared: Balthazar_Picsou black with a red band, reusable by Archibald_Gripsou with other colours): tall straight crown, narrow brim, band. Slightly tilted. Colours: tophat, tophat-shade, tophat-band. -->
+<g data-layer="head-front">
+  <g class="df-tophat" transform="rotate(-4 256 100)">
+    <ellipse class="df-tophat-brim f-tophat-shade ol" cx="256" cy="98" rx="118" ry="17"/>
+    <path class="f-tophat-shade ol-out" d="M196 102C194 72 194 44 198 20Q256 8 314 20C318 44 318 72 316 102C292 112 220 112 196 102Z"/>
+    <path class="df-tophat-crown f-tophat" transform="translate(204 24) scale(.92) translate(-204 -24)" d="M196 102C194 72 194 44 198 20Q256 8 314 20C318 44 318 72 316 102C292 112 220 112 196 102Z"/>
+    <path class="f-hi" fill-opacity=".25" d="M208 30C206 48 206 66 208 80L220 80C218 64 218 46 220 28Z"/>
+    <path class="df-tophat-band f-tophat-band ol-m" d="M196 80C222 92 290 92 316 80L316 104C292 114 220 114 196 104Z"/>
+  </g>
+</g>
+</svg>

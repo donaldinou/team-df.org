@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Base wings (arms). Pivot of each wing = shoulder anchor. Slot content (sleeves, held props) is appended inside each group. -->
+<g id="df-wing-left">
+  <g transform="rotate(20 190 376)">
+    <path class="f-body ol" d="M186 366C164 366 156 388 156 414C156 440 158 462 160 480C158 496 162 506 172 506C176 512 186 514 191 506C200 508 206 498 204 484C206 462 210 438 212 412C214 386 206 366 186 366Z"/><path class="ol-s" fill="none" d="M175 496V508M190 498V508"/>
+  </g>
+</g>
+<g id="df-wing-right">
+  <g transform="matrix(-1 0 0 1 512 0) rotate(20 190 376)">
+    <path class="f-body ol" d="M186 366C164 366 156 388 156 414C156 440 158 462 160 480C158 496 162 506 172 506C176 512 186 514 191 506C200 508 206 498 204 484C206 462 210 438 212 412C214 386 206 366 186 366Z"/><path class="ol-s" fill="none" d="M175 496V508M190 498V508"/>
+  </g>
+</g>
+</svg>

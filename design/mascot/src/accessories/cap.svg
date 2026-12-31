@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Baseball cap (Riri_Duck, DECIDED red cap): rounded crown with panel seams, turned a quarter so the peak points to the right (reads as a cap at 64 px). Crown top at y 26 hides the tuft. Colours: cap, cap-shade. -->
+<g data-layer="head-front">
+  <g class="df-cap">
+    <path class="f-cap-shade ol-out" d="M116 178Q256 56 396 178C406 98 348 26 262 26C176 26 106 98 116 178Z"/>
+    <path class="df-cap-crown f-cap" transform="translate(150 60) scale(.94) translate(-150 -60)" d="M116 178Q256 56 396 178C406 98 348 26 262 26C176 26 106 98 116 178Z"/>
+    <path class="df-cap-seams ol-s" fill="none" opacity=".5" d="M262 28C248 62 244 92 248 118M262 28C290 60 308 94 314 120M262 28C214 44 160 84 140 140"/>
+    <path class="f-hi" fill-opacity=".4" d="M146 120C152 92 176 58 214 42C192 66 176 96 172 126Z"/>
+    <path class="df-cap-peak f-cap-shade ol" d="M296 124C340 106 414 112 456 138C466 148 458 160 442 160C396 164 336 154 296 142Z"/>
+    <path class="f-cap" d="M306 124C346 114 410 118 444 138C410 134 346 134 306 134Z"/>
+    <path class="df-cap-button f-cap-shade ol-s" d="M258 28C252 24 252 18 258 16C264 14 270 18 268 24Z"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Rank prop for Gontran_Bonheur, Canard Laque (PROPOSAL): a hair-lacquer can (silver body, pink label, wide cap) held in the right hand, spraying a mist with glints. Use with grip-right. Colours: metal, metal-shade, can, can-shade, gold, hi. -->
+<g data-layer="wing-right">
+  <g class="df-hairspray">
+    <path class="f-metal ol" d="M356 458C356 446 364 440 373 440C382 440 390 446 390 458V520C390 528 356 528 356 520Z"/>
+    <path class="f-metal-shade" d="M382 444C388 448 390 452 390 458V520C390 523 388 525 385 526C386 500 386 470 382 444Z"/>
+    <path class="df-hairspray-label f-can ol-s" d="M356 472H390V506H356Z"/>
+    <path class="f-hi" fill-opacity=".55" d="M361 476H366V502H361Z"/>
+    <path class="df-hairspray-cap f-can-shade ol-m" d="M361 420H385V442H361Z"/>
+    <path class="f-metal-shade ol-s" d="M369 408H377V420H369Z"/>
+  </g>
+  <g class="df-hairspray-spray">
+    <circle class="f-hi ol-s" cx="362" cy="394" r="7"/>
+    <circle class="f-hi ol-s" cx="382" cy="384" r="10"/>
+    <circle class="f-hi ol-s" cx="368" cy="366" r="8"/>
+    <path class="f-gold ol-s" d="M414 392L418 402L428 404L420 410L422 420L414 414L406 420L408 410L400 404L410 402Z"/>
+    <path class="f-gold ol-s" d="M344 350L346 356L352 358L347 361L348 367L344 364L340 367L341 361L336 358L342 356Z"/>
+    <path class="f-hi ol-s" d="M402 360L405 367L412 368L407 373L408 380L402 376L396 380L397 373L392 368L399 367Z"/>
+  </g>
+</g>
+</svg>

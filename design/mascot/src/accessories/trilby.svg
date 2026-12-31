@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Trilby (Gontran_Bonheur, DECIDED hat): small teal hat with a dent, perched and tilted on top of the quiff. Colours: trilby, trilby-shade, trilby-band. -->
+<g data-layer="head-front">
+  <g class="df-trilby" transform="translate(-50 12) rotate(12 330 62)">
+    <ellipse class="f-trilby-shade ol" cx="330" cy="64" rx="92" ry="19"/>
+    <path class="f-trilby-shade ol-out" d="M284 62C280 30 296 6 322 4C332 14 346 14 356 4C382 8 390 32 380 62Z"/>
+    <path class="df-trilby-crown f-trilby" transform="translate(290 10) scale(.92) translate(-290 -10)" d="M284 62C280 30 296 6 322 4C332 14 346 14 356 4C382 8 390 32 380 62Z"/>
+    <path class="df-trilby-band f-trilby-band ol-m" d="M283 46C310 58 354 58 381 46L380 64C352 74 312 74 284 64Z"/>
+  </g>
+</g>
+</svg>

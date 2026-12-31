@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Walking cane (Balthazar_Picsou, DECIDED): wooden shaft with a golden crook, held in the right hand. Use with grip-right. Colours: cane, gold. -->
+<g data-layer="wing-right">
+  <g class="df-cane" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="s-outline" stroke-width="17" d="M376 446V598"/>
+    <path class="s-cane" stroke-width="8" d="M376 446V598"/>
+    <path class="s-outline" stroke-width="19" d="M376 452V422C376 398 344 396 342 420"/>
+    <path class="df-cane-crook s-gold" stroke-width="10" d="M376 452V422C376 398 344 396 342 420"/>
+    <path class="s-outline" stroke-width="12" d="M376 590V602"/>
+  </g>
+</g>
+</svg>

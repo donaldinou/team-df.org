@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Kiwi bill (Kiwi, beak only; mix with another file for the eyes, for example {"base":"neutral","beak":"kiwi"}): a long, thin, pale bill pointing down like the kiwi bird's, narrowing to a small tip with two nostrils. Hangs from y 232, tip at y 350. Colours: kbill, kbill-shade. -->
+<g data-part="beak" id="df-beak">
+  <path id="df-beak-lower" class="f-kbill-shade ol" d="M246 330C246 342 251 350 256 352C261 350 266 342 266 330Z"/>
+  <path id="df-beak-upper" class="f-kbill ol" d="M228 244C228 232 284 232 284 244C282 280 274 314 264 336C260 346 252 346 248 336C238 314 230 280 228 244Z"/>
+  <path class="f-kbill-shade" d="M270 246C284 254 280 284 274 308C272 318 268 328 264 334C274 304 280 274 270 246Z"/>
+  <path class="f-hi" fill-opacity=".6" d="M236 250C242 244 250 242 256 244C250 252 246 268 246 286C240 274 236 262 236 250Z"/>
+  <path class="ol-s" fill="none" opacity=".6" d="M240 322C252 328 262 328 272 322"/>
+  <ellipse class="f-kbill-shade" cx="253" cy="334" rx="2.6" ry="4"/>
+  <ellipse class="f-kbill-shade" cx="259" cy="334" rx="2.6" ry="4"/>
+</g>
+</svg>

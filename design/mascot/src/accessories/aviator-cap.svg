@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640">
+<!-- Aviator cap (Flagada_Jones, DECIDED): brown leather cap with ear flaps, goggles pushed up on the forehead strap. Colours: leather, leather-shade, gold, glass, belly (fur lining). -->
+<g data-layer="head-front">
+  <g class="df-aviator-flap df-aviator-flap-left">
+    <path class="f-leather ol" d="M112 164C88 190 82 252 90 304C94 326 130 330 142 306C152 272 154 214 150 158Z"/>
+    <path class="f-belly ol-s" d="M91 298C96 326 132 328 141 302C130 312 102 312 91 298Z"/>
+    <path class="ol-s" fill="none" stroke-dasharray="2 8" d="M104 196C98 230 100 266 106 292"/>
+  </g>
+  <g class="df-aviator-flap df-aviator-flap-right" transform="matrix(-1 0 0 1 512 0)">
+    <path class="f-leather ol" d="M112 164C88 190 82 252 90 304C94 326 130 330 142 306C152 272 154 214 150 158Z"/>
+    <path class="f-belly ol-s" d="M91 298C96 326 132 328 141 302C130 312 102 312 91 298Z"/>
+    <path class="ol-s" fill="none" stroke-dasharray="2 8" d="M104 196C98 230 100 266 106 292"/>
+  </g>
+  <path class="f-leather-shade ol-out" d="M112 176C98 116 152 46 256 38C360 46 414 116 400 176Q256 56 112 176Z"/>
+  <path class="df-aviator-crown f-leather" transform="translate(140 100) scale(.94) translate(-140 -100)" d="M112 176C98 116 152 46 256 38C360 46 414 116 400 176Q256 56 112 176Z"/>
+  <path class="df-aviator-seams ol-s" fill="none" d="M256 40V112M256 42C206 56 156 100 132 166M256 42C306 56 356 100 380 166"/>
+  <path class="f-hi" fill-opacity=".3" d="M138 126C148 92 184 66 224 58C194 78 170 106 160 144Z"/>
+  <path class="df-aviator-band f-leather-shade ol-m" d="M112 176Q256 56 400 176L396 152Q256 40 116 152Z"/>
+  <g class="df-aviator-goggles">
+    <rect class="f-gold ol-s" x="226" y="92" width="60" height="14" rx="6"/>
+    <circle class="f-gold ol-m" cx="206" cy="100" r="27"/>
+    <circle class="f-glass ol-s" cx="206" cy="100" r="18"/>
+    <path class="s-hi" fill="none" stroke-width="4" stroke-linecap="round" d="M196 96C198 90 202 88 206 88"/>
+    <circle class="f-gold ol-m" cx="306" cy="100" r="27"/>
+    <circle class="f-glass ol-s" cx="306" cy="100" r="18"/>
+    <path class="s-hi" fill="none" stroke-width="4" stroke-linecap="round" d="M296 96C298 90 302 88 306 88"/>
+  </g>
+</g>
+</svg>
