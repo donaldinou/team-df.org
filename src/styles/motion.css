@@ -11,6 +11,11 @@
  * `animation` and `animation-timeline` into a form Chromium rejects.
  */
 @media (prefers-reduced-motion: no-preference) {
+  /* Same-page anchors and the skip link glide; the stop switch below resets it. */
+  html {
+    scroll-behavior: smooth;
+  }
+
   @view-transition {
     navigation: auto;
   }

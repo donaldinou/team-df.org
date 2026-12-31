@@ -33,6 +33,8 @@ const headerHeight = (page: Page): Promise<number> =>
   page
     .locator('body > header')
     .evaluate((element) => element.getBoundingClientRect().height);
+const scrollBehavior = (page: Page): Promise<string> =>
+  html(page).evaluate((element) => getComputedStyle(element).scrollBehavior);
 /** Number of CSS animations running on the demo element of the home page. */
 const runningAnimations = (page: Page): Promise<number> =>
   page
@@ -154,12 +156,14 @@ test.describe('stop animations', () => {
       await runningAnimations(page),
       'the demo animates before the toggle (otherwise this test proves nothing)',
     ).toBeGreaterThan(0);
+    expect(await scrollBehavior(page)).toBe('smooth');
 
     await motionButton(page).focus();
     await page.keyboard.press('Enter');
     await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
     await expect(html(page)).toHaveAttribute('data-motion', 'off');
     expect(await runningAnimations(page)).toBe(0);
+    expect(await scrollBehavior(page)).toBe('auto');
 
     await page.reload();
     await expect(html(page)).toHaveAttribute('data-motion', 'off');
@@ -181,6 +185,7 @@ test.describe('prefers-reduced-motion: reduce', () => {
     await expect(motionButton(page)).toBeVisible();
     await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
     expect(await runningAnimations(page)).toBe(0);
+    expect(await scrollBehavior(page), 'no smooth scrolling').toBe('auto');
   });
 });
 

@@ -4,7 +4,6 @@
     background-color: var(--color-surface);
     color: var(--color-fg);
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
   }
 
   /* Lilita One has one weight: no synthetic bold on top of it. */
