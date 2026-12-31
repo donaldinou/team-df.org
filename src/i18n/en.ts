@@ -5,7 +5,12 @@ export const en: Dictionary = {
   site: {
     name: 'Team [*DF*]',
     description: 'Website of Team [*DF*], under construction.',
-    ogImageAlt: 'Provisional banner of Team [*DF*]',
+    // Decided by the owner (content brief). The Open Graph image repeats it.
+    slogan:
+      "The [*DF*] don't step on toes, they step on necks. (Tin din din !!!)",
+    // DRAFT(T-11): alternative text of the Open Graph image, which shows the slogan.
+    ogImageAlt:
+      "The three founding ducks of Team [*DF*] and its slogan: The [*DF*] don't step on toes, they step on necks. (Tin din din !!!)",
   },
   nav: {
     label: 'Main navigation',

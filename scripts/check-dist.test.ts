@@ -15,6 +15,7 @@ import {
   findCspViolations,
   findFixtureLeaks,
   findMissingFiles,
+  findMissingImages,
   findSeoProblems,
   fixtureTexts,
   main,
@@ -235,6 +236,77 @@ describe('build output on disk', () => {
   it('accepts a valid dist', () => {
     writeValidDist();
     expect(checkDist(root)).toEqual([]);
+  });
+
+  describe('findMissingImages', () => {
+    const images = (og: string, twitter = og): string =>
+      `<meta property="og:image" content="${og}">` +
+      `<meta name="twitter:image" content="${twitter}">`;
+
+    it('accepts images that are files of the dist', () => {
+      write('og/default-fr.png', 'png');
+      expect(
+        findMissingImages(
+          root,
+          page({ head: images(`${SITE_URL}/og/default-fr.png`) }),
+        ),
+      ).toEqual([]);
+    });
+
+    it('accepts a page without any image tag', () => {
+      expect(findMissingImages(root, page())).toEqual([]);
+    });
+
+    it('reports each image tag whose file is missing', () => {
+      write('og/default-fr.png', 'png');
+      expect(
+        findMissingImages(
+          root,
+          page({
+            head: images(
+              `${SITE_URL}/og/default-fr.png`,
+              `${SITE_URL}/og/missing.png`,
+            ),
+          }),
+        ),
+      ).toEqual([
+        `twitter:image points at a file missing from dist: ${SITE_URL}/og/missing.png`,
+      ]);
+    });
+
+    it('reports an image that is a directory, not a file', () => {
+      write('og/default-fr.png/index.html', 'x');
+      expect(
+        findMissingImages(
+          root,
+          page({ head: images(`${SITE_URL}/og/default-fr.png`) }),
+        ),
+      ).toHaveLength(2);
+    });
+
+    it('reports an image outside the site and a tag without content', () => {
+      const head =
+        '<meta property="og:image" content="https://example.com/a.png">' +
+        '<meta name="twitter:image">';
+      expect(findMissingImages(root, page({ head }))).toEqual([
+        'og:image is not under ' + SITE_URL + ': https://example.com/a.png',
+        'twitter:image is not under ' + SITE_URL + ': ',
+      ]);
+    });
+
+    it('is part of checkDist, with the page it comes from', () => {
+      writeValidDist();
+      write(
+        'en/index.html',
+        page({
+          head: `<link rel="canonical" href="${SITE_URL}/en/">${HREFLANGS}${images(`${SITE_URL}/og/gone.png`)}`,
+        }),
+      );
+      expect(checkDist(root)).toEqual([
+        `en/index.html: og:image points at a file missing from dist: ${SITE_URL}/og/gone.png`,
+        `en/index.html: twitter:image points at a file missing from dist: ${SITE_URL}/og/gone.png`,
+      ]);
+    });
   });
 
   it('reports problems with the file they come from', () => {

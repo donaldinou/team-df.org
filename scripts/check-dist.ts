@@ -156,6 +156,30 @@ export function findSeoProblems(html: string, file: string): string[] {
   return problems;
 }
 
+const IMAGE_METAS = ['og:image', 'twitter:image'] as const;
+/**
+ * Images that a page announces for sharing (`og:image`, `twitter:image`) and
+ * that are not a file of `distPath`: a link preview would show nothing. Both
+ * must point at the site itself (no third-party image).
+ */
+export function findMissingImages(distPath: string, html: string): string[] {
+  const problems: string[] = [];
+  for (const meta of elementsOf(parse(html))) {
+    if (meta.tagName !== 'meta') continue;
+    const key = attribute(meta, 'property') ?? attribute(meta, 'name') ?? '';
+    if (!(IMAGE_METAS as readonly string[]).includes(key)) continue;
+    const url = attribute(meta, 'content');
+    if (url === undefined || !isUnderSite(url)) {
+      problems.push(`${key} is not under ${SITE_URL}: ${url ?? ''}`);
+      continue;
+    }
+    const file = join(distPath, decodeURIComponent(new URL(url).pathname));
+    if (!existsSync(file) || !statSync(file).isFile()) {
+      problems.push(`${key} points at a file missing from dist: ${url}`);
+    }
+  }
+  return problems;
+}
 /** Required files that are absent from `distPath`. */
 export function findMissingFiles(distPath: string): string[] {
   return REQUIRED_FILES.filter((file) => !existsSync(join(distPath, file)));
@@ -252,6 +276,7 @@ export function checkDist(
     for (const problem of [
       ...findCspViolations(html),
       ...findSeoProblems(html, file),
+      ...findMissingImages(distPath, html),
     ]) {
       problems.push(`${file}: ${problem}`);
     }

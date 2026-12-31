@@ -1,8 +1,10 @@
-import { mkdtempSync, readFileSync, rmSync, mkdirSync, cpSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { LOCALES } from '../config/site.ts';
+import { OG_HEIGHT, OG_WIDTH, ogImagePath } from '../src/lib/ogImage.ts';
 import {
   buildBrandAssets,
   ICO_SIZES,
@@ -50,6 +52,19 @@ describe('committed brand assets', () => {
     });
   });
 
+  it.each(LOCALES)(
+    'the Open Graph image (%s) is a 1200 by 630 PNG under 250 KB',
+    (locale) => {
+      const png = read(`public${ogImagePath(locale)}`);
+      expect(Array.from(png.subarray(0, 4))).toEqual(PNG_SIGNATURE);
+      expect(pngDimensions(png)).toEqual({
+        width: OG_WIDTH,
+        height: OG_HEIGHT,
+      });
+      expect(png.length).toBeLessThan(250 * 1024);
+    },
+  );
+
   it('are up to date: yarn assets:build changes nothing', () => {
     for (const { path, bytes } of buildBrandAssets(REPO)) {
       expect(Buffer.from(bytes).equals(read(path)), path).toBe(true);
@@ -85,17 +100,25 @@ describe('renderPng', () => {
 });
 
 describe('main', () => {
-  it('writes the three assets below the given root', () => {
+  it('writes every asset below the given root', () => {
     const root = mkdtempSync(join(tmpdir(), 'brand-'));
     roots.push(root);
-    mkdirSync(join(root, 'src/assets'), { recursive: true });
-    cpSync(join(REPO, 'src/assets/brand'), join(root, 'src/assets/brand'), {
+    cpSync(join(REPO, 'src/assets'), join(root, 'src/assets'), {
+      recursive: true,
+    });
+    cpSync(join(REPO, 'design/brand'), join(root, 'design/brand'), {
       recursive: true,
     });
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     expect(main(root)).toBe(0);
-    expect(log).toHaveBeenCalledTimes(3);
-    for (const path of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']) {
+    expect(log).toHaveBeenCalledTimes(5);
+    for (const path of [
+      'favicon.svg',
+      'favicon.ico',
+      'apple-touch-icon.png',
+      'og/default-fr.png',
+      'og/default-en.png',
+    ]) {
       expect(
         readFileSync(join(root, 'public', path)).equals(read(`public/${path}`)),
       ).toBe(true);

@@ -6,7 +6,12 @@ export const fr = {
   site: {
     name: 'Team [*DF*]',
     description: 'Site de la team [*DF*], en construction.',
-    ogImageAlt: 'Visuel provisoire de la Team [*DF*]',
+    // Verbatim from the owner (content brief). The Open Graph image repeats it.
+    slogan:
+      "Les [*DF*] mettent les pieds où ils veulent... Et c'est souvent dans la gueule! (Tin din din !!!)",
+    // DRAFT(T-11): alternative text of the Open Graph image, which shows the slogan.
+    ogImageAlt:
+      "Les trois canards fondateurs de la Team [*DF*] et son slogan : Les [*DF*] mettent les pieds où ils veulent... Et c'est souvent dans la gueule! (Tin din din !!!)",
   },
   nav: {
     label: 'Navigation principale',
