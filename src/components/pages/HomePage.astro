@@ -101,6 +101,7 @@ const buttonClass =
     {t.home.about.map((paragraph) => (
       <p class="mt-4 max-w-prose text-lg">{paragraph}</p>
     ))}
+    {/* DRAFT(C-12): the Discord link opens in the same tab, rel="noopener noreferrer". */}
     <p class="mt-4 max-w-prose text-lg">
       {t.home.discordText}{' '}
       <a href={DISCORD_URL} rel="noopener noreferrer">

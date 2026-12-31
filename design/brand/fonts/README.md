@@ -1,5 +1,7 @@
 # Fonts for the brand images
 
+DRAFT(A-01): the font file, its license notice and its provenance (below) await the owner's validation.
+
 `LilitaOne-Regular.ttf` is the font that `scripts/build-brand-assets.ts` uses to draw the slogan of the Open Graph images (`public/og/default-fr.png` and `default-en.png`). The renderer (resvg) cannot read the woff2 files that the site serves, so it needs the TrueType file.
 
 The file is not served by the site and is not part of `dist/`. The website itself uses the woff2 files of the `@fontsource/lilita-one` package.

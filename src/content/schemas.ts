@@ -29,7 +29,7 @@ export const memberSchema = z.object({
   /** Other names the history uses for the member (`Flag`, `Gont`...). */
   aliases: z.array(text).default([]),
   category: slug,
-  /** Position on the Team page, 1 for the first member of the first category. */
+  /** DRAFT(C-15): position on the Team page, 1 for the first member of the first category. */
   order: z.number().int().positive(),
   /** The pun is untranslatable: both languages hold the same verbatim text. */
   rank: localized(text),

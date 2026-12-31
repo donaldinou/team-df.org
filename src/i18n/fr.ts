@@ -15,6 +15,7 @@ export const fr = {
     ogImageAlt:
       "Les trois canards fondateurs de la Team [*DF*] et son slogan : Les [*DF*] mettent les pieds où ils veulent... Et c'est souvent dans la gueule! (Tin din din !!!)",
   },
+  // DRAFT(T-12): navigation labels (the footer link reuses `legal.title`).
   nav: {
     label: 'Navigation principale',
     home: 'Accueil',

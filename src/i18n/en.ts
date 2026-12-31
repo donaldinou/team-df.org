@@ -14,6 +14,7 @@ export const en: Dictionary = {
     ogImageAlt:
       "The three founding ducks of Team [*DF*] and its slogan: The [*DF*] don't step on toes, they step on necks. (Tin din din !!!)",
   },
+  // DRAFT(T-12): navigation labels (the footer link reuses `legal.title`).
   nav: {
     label: 'Main navigation',
     home: 'Home',
