@@ -11,15 +11,14 @@ Sources of the Team [*DF*] duck mascot: the 17 member illustrations, the logo an
 | `src/expressions/`        | One file per facial expression.                                                                                                               |
 | `src/accessories/`        | One file per accessory (hats, scarves, held props).                                                                                           |
 | `src/palette.json`        | Colour roles and their default hex values (the fallbacks written in the SVGs).                                                                |
-| `src/logo/`               | Sources and Python scripts of the logo (redrawn from the 1.x logo, `design/legacy-logos/`).                                                   |
+| `src/logo/`               | Sources and the Python script `build.py` of the logo (redrawn from the 1.x logo, `design/legacy-logos/`).                                      |
 | `tools/members.json`      | What to compose for each member: expression, accessories, colours, title and description (French), and the reason for each costume part.      |
 | `tools/compose.mjs`       | Plain Node script that assembles one SVG per member from the layers. No dependency.                                                           |
 | `tools/svgo.config.mjs`   | SVGO 3 settings (ids, classes, `viewBox` and `role` must survive).                                                                            |
 | `tools/build-members.sh`  | Compose, optimise with SVGO 3, check the result.                                                                                              |
 | `palettes/dune.json`      | Source of truth of the site palette `dune`, in light and dark mode. `src/styles/tokens.palette.test.ts` compares `src/styles/tokens.css` to it. |
-| `palettes/contrast.json`  | The WCAG contrast report of the palettes that were compared (`dune` is the one in use). `src/styles/tokens.contrast.test.ts` holds the pairs.  |
 
-The design previews (rendered PNGs, the preview page and the working notes) are not part of the repository.
+The design previews (rendered PNGs, the preview page, the working notes and the WCAG contrast report of the palettes that were compared, `dust`, `pond` and `dune`) are not part of the repository. `src/styles/tokens.contrast.test.ts` holds the contrast pairs that `dune` has to meet.
 `CONVENTIONS.md` still mentions some of those files (`tools/build-base.sh`, `renders/`, `tools/render.sh`). Ignore those references.
 
 ## How the site uses the illustrations

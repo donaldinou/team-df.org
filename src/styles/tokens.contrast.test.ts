@@ -36,7 +36,8 @@ function on(
   return bgs.map((bg) => ({ fg, bg, min, ...(modes ? { modes } : {}) }));
 }
 /**
- * Required pairs of palette dune (design/mascot/palettes/contrast.json).
+ * Required pairs of palette dune (from the contrast report of the design
+ * previews, which is not vendored: see design/mascot/README.md).
  * Both modes unless the pair names one: some borders and fills only matter
  * where the other mode has a different surface.
  */
