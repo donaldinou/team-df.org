@@ -46,6 +46,11 @@
       "reason": "Self-hosted Atkinson Hyperlegible font files that ARE shipped in dist/. The SIL Open Font License allows bundling and redistribution of the unmodified font with software, provided the font is not sold on its own and keeps its license text and name."
     },
     {
+      "package": "@resvg/resvg-js*",
+      "licenses": "MPL-2.0",
+      "reason": "SVG renderer (native binding of resvg) that scripts/build-brand-assets.ts runs at build time to produce the favicon.ico, the touch icon and the Open Graph images, which are committed. MPL-2.0 is file-level copyleft and applies only to modified MPL files, which this project does not do. Not shipped in dist/."
+    },
+    {
       "package": "spdx-exceptions",
       "licenses": "CC-BY-3.0",
       "reason": "Data package (list of SPDX license exceptions) used by the license checker. Attribution is the only condition, build tooling only, not shipped."

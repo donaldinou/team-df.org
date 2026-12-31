@@ -1,5 +1,6 @@
 ---
 import type { Locale } from '../../config/site.ts';
+import logoUrl from '../assets/brand/logo-color.svg?url';
 import { getDictionary } from '../i18n/index.ts';
 import { localizePath } from '../lib/urls.ts';
 import LanguageSwitch from './LanguageSwitch.astro';
@@ -23,8 +24,9 @@ const isHome = path === '/';
   <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3">
     <a
       href={home}
-      class="text-fg touch-target inline-flex items-center text-lg font-bold no-underline"
+      class="text-fg touch-target inline-flex items-center gap-2 text-lg font-bold no-underline"
     >
+      <img src={logoUrl} alt="" width="32" height="32" />
       {t.site.name}
     </a>
     <nav aria-label={t.nav.label}>

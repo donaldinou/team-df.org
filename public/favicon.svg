@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- PROVISIONAL: placeholder mark, not the team logo. -->
-  <rect width="64" height="64" rx="14" fill="#1d1a14" />
-  <circle cx="32" cy="32" r="18" fill="#ffd43b" />
-  <path d="M22 36c4 6 16 6 20 0" fill="none" stroke="#1d1a14" stroke-width="4" stroke-linecap="round" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Team DF" class="df-logo df-logo-favicon" role="img" viewBox="0 0 128 128"><style>@supports (--a:0){.df-logo-favicon .df-logo-badge{fill:var(--df-logo-badge,#f7c51e)}.df-logo-favicon .df-logo-mark{fill:var(--df-logo-ink,#1c1710)}}</style><rect width="128" height="128" fill="#f7c51e" class="df-logo-badge" rx="24"/><g fill="#1c1710" class="df-logo-mark"><path d="M66.4 32H35.5a28 28 0 0 0 0 56h18.85l3.44-16H35.17a12 12 0 0 1 0-24h27.79Z" class="df-logo-bowl"/><path d="M66.4 32h52.14l-3.45 16H62.96Z" class="df-logo-arm-top"/><path d="M57.79 72h36.92l-3.44 16H54.35Z" class="df-logo-arm-mid"/><path d="M61.07 12h19.28L57.96 116H38.68Z" class="df-logo-stem"/></g></svg>
