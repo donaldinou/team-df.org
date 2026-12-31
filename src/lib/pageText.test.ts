@@ -28,7 +28,9 @@ describe('homeText', () => {
     expect(text).toContain(`${t.discordText} ${DISCORD_URL}`);
     expect(text).toContain(`- ${t.quotes.latest}: "première phrase", Sample_A`);
     expect(text).toContain('- "deuxième phrase", Sample_B');
-    expect(text).toContain('10 matches : 6 victoires, 3 défaites et 1 nuls');
+    expect(text).toContain(
+      '10 matches\u00a0: 6 victoires, 3 défaites et 1 nuls',
+    );
   });
 
   it('adds the translation under the original in English', () => {

@@ -71,7 +71,7 @@ describe('statsSummary', () => {
 
   it('says the figures, the win rate and the day in French', () => {
     expect(statsSummary(stats, 'fr')).toMatch(
-      /^649 matches : 408 victoires, 204 défaites et 37 nuls, soit 62,9\s% de victoires\. Stats arrêtées le 11 août 2009\.$/u,
+      /^649 matches\u00a0: 408 victoires, 204 défaites et 37 nuls, soit 62,9\s% de victoires\. Stats arrêtées le 11 août 2009\.$/u,
     );
   });
 

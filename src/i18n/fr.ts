@@ -7,13 +7,13 @@ export const fr = {
     name: 'Team [*DF*]',
     // DRAFT(T-11): description of the site, used by the home page and llms.txt.
     description:
-      'Site de la team [*DF*] (Duck Family), une bande de copains accros à Counter-Strike 1.6 : les membres, les phrases cultes, les stats et l’histoire de la team.',
+      'Site de la team [*DF*] (Duck Family), une bande de copains accros à Counter-Strike 1.6 : les membres, les phrases cultes, les stats et l’histoire de la team.',
     // Verbatim from the owner (content brief). The Open Graph image repeats it.
     slogan:
       "Les [*DF*] mettent les pieds où ils veulent... Et c'est souvent dans la gueule! (Tin din din !!!)",
     // DRAFT(T-11): alternative text of the Open Graph image, which shows the slogan.
     ogImageAlt:
-      "Les trois canards fondateurs de la Team [*DF*] et son slogan : Les [*DF*] mettent les pieds où ils veulent... Et c'est souvent dans la gueule! (Tin din din !!!)",
+      "Les trois canards fondateurs de la Team [*DF*] et son slogan : Les [*DF*] mettent les pieds où ils veulent... Et c'est souvent dans la gueule! (Tin din din !!!)",
   },
   // DRAFT(T-12): navigation labels (the footer link reuses `legal.title`).
   nav: {
@@ -51,9 +51,9 @@ export const fr = {
     documentTitle: 'Team [*DF*] - Duck Family',
     teamCta: 'Rencontrer la team',
     historyCta: 'Lire l’histoire',
-    aboutTitle: 'Qui sont les [*DF*] ?',
+    aboutTitle: 'Qui sont les [*DF*] ?',
     about: [
-      'La team [*DF*], c’est une bande de geeks accros à Counter-Strike 1.6 qui ont monté une team, avec une seule règle pour y entrer : trouver un blaze de canard.',
+      'La team [*DF*], c’est une bande de geeks accros à Counter-Strike 1.6 qui ont monté une team, avec une seule règle pour y entrer : trouver un blaze de canard.',
       'Après des LAN, des matches et beaucoup de frags, la team est en pause depuis 2009. Elle reste, et restera, un groupe d’amis.',
     ],
     discordText: 'Le serveur Discord sert surtout aux retrouvailles.',
@@ -77,14 +77,14 @@ export const fr = {
       draws: 'nuls',
       winRate: 'de victoires',
       summary:
-        '{matches} matches : {wins} victoires, {losses} défaites et {draws} nuls, soit {rate} de victoires. Stats arrêtées le {date}.',
+        '{matches} matches : {wins} victoires, {losses} défaites et {draws} nuls, soit {rate} de victoires. Stats arrêtées le {date}.',
     },
   },
   // DRAFT(T-05), DRAFT(T-11): intro, English category names, title and description.
   team: {
     title: 'La team',
     description:
-      'Tous les canards de la team [*DF*], rangés par catégorie avec leur rang : les vieilles branches, les fugitifs et les fans.',
+      'Tous les canards de la team [*DF*], rangés par catégorie avec leur rang : les vieilles branches, les fugitifs et les fans.',
     intro:
       'Les [*DF*], c’est avant tout une bande de copains. Voici tous les canards de la team, rangés par catégorie, chacun avec son rang.',
     rankNote: 'Les rangs sont des jeux de mots voulus.',
@@ -98,11 +98,11 @@ export const fr = {
   history: {
     title: 'Histoire',
     description:
-      'L’histoire de la team [*DF*] : l’origine du nom, les LAN et les rencontres, de 2002 à la pause de 2009.',
-    originTitle: 'D’où vient le nom ?',
+      'L’histoire de la team [*DF*] : l’origine du nom, les LAN et les rencontres, de 2002 à la pause de 2009.',
+    originTitle: 'D’où vient le nom ?',
     origin: [
-      'La team [*DF*], c’est d’abord une bande de geeks accros à Counter-Strike 1.6 qui ont décidé de monter une team. Le nom vient du pseudo de Flagada_Jones, lors d’une LAN : deux amis, Donald_Duck et Gontran_Bonheur, se sont calqués sur cet univers.',
-      'D’autres fraggeurs les ont bientôt rejoints, avec une seule condition : trouver un blaze de canard.',
+      'La team [*DF*], c’est d’abord une bande de geeks accros à Counter-Strike 1.6 qui ont décidé de monter une team. Le nom vient du pseudo de Flagada_Jones, lors d’une LAN : deux amis, Donald_Duck et Gontran_Bonheur, se sont calqués sur cet univers.',
+      'D’autres fraggeurs les ont bientôt rejoints, avec une seule condition : trouver un blaze de canard.',
       'À l’origine, DF voulait dire « Disney Family ». Pour des raisons évidentes de copyright, la team a été rebaptisée « Duck Family » vers la fin de sa vie.',
     ],
     timelineTitle: 'Frise chronologique',
@@ -113,7 +113,7 @@ export const fr = {
   legal: {
     title: 'Mentions légales',
     description:
-      'Mentions légales du site de la team [*DF*] : éditeur, hébergeur, contact, cookies et données personnelles, droits.',
+      'Mentions légales du site de la team [*DF*] : éditeur, hébergeur, contact, cookies et données personnelles, droits.',
     editorTitle: 'Éditeur',
     editor: [
       'Ce site est un site personnel, sans but commercial, édité à titre non professionnel par la team [*DF*], un groupe d’amis.',
@@ -124,12 +124,12 @@ export const fr = {
     hostPrivacy: 'Politique de confidentialité de l’hébergeur',
     contactTitle: 'Contact',
     contact:
-      'Pour toute question, écrivez à l’adresse ci-dessous. Elle est écrite de façon à limiter le spam : remplacez « [{at}] » par @ et « [{dot}] » par un point.',
+      'Pour toute question, écrivez à l’adresse ci-dessous. Elle est écrite de façon à limiter le spam : remplacez « [{at}] » par @ et « [{dot}] » par un point.',
     at: 'arobase',
     dot: 'point',
     copy: 'Copier l’adresse',
     copied: 'Adresse copiée.',
-    copyFailed: 'La copie a échoué : recopiez l’adresse écrite ci-dessus.',
+    copyFailed: 'La copie a échoué : recopiez l’adresse écrite ci-dessus.',
     dataTitle: 'Cookies et données personnelles',
     data: [
       'Ce site n’utilise ni cookie, ni outil de mesure d’audience, ni script ou police venant d’un tiers, et il n’a aucun formulaire.',
@@ -145,7 +145,7 @@ export const fr = {
     rightsTitle: 'Droits',
     rights: [
       'Le code source du site est publié sous licence MIT.',
-      'Les textes, les illustrations, le logo et la marque Team [*DF*] ne sont pas couverts par cette licence : tous droits réservés.',
+      'Les textes, les illustrations, le logo et la marque Team [*DF*] ne sont pas couverts par cette licence : tous droits réservés.',
     ],
     rightsSource: 'Code source sur GitHub',
   },
