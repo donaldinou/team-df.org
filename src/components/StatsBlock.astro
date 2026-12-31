@@ -43,17 +43,21 @@ const summary = statsSummary(stats, locale);
   <h2 id="stats-title" class="text-3xl">
     {t.title}
   </h2>
-  <div class="stats mt-6">
+  <div class="stats mt-6" data-stats>
     {/* The figures are for the eyes: the full sentence below is what assistive technology reads. */}
     <div aria-hidden="true">
       <div class="stats-figures">
         <div>
-          <span class="stats-value">{stats.matches}</span>
+          <span class="stats-value" data-count={stats.matches}>
+            {stats.matches}
+          </span>
           <span class="stats-label">{t.matches}</span>
         </div>
         {figures.map(({ key, value, label, className }) => (
           <div class={className} data-stat={key}>
-            <span class="stats-value">{value}</span>
+            <span class="stats-value" data-count={value}>
+              {value}
+            </span>
             <span class="stats-label">{label}</span>
           </div>
         ))}
@@ -90,3 +94,6 @@ const summary = statsSummary(stats, locale);
     <p class="sr-only">{summary}</p>
   </div>
 </section>
+<script>
+  import '../scripts/stats.ts';
+</script>

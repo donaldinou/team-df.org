@@ -37,6 +37,22 @@
   }
 }
 
+/*
+ * Gauge of the stats block: wiped in from the left in step with the count-up of
+ * its figures (src/scripts/stats.ts sets data-stats-state, and only when motion
+ * is allowed; without the script the gauge is always complete).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .stats[data-stats-state='armed'] .stats-gauge {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .stats[data-stats-state='run'] .stats-gauge {
+    clip-path: inset(0);
+    transition: clip-path 1.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+}
+
 /* "Stop animations": wins over everything above. */
 html[data-motion='off'] {
   scroll-behavior: auto;

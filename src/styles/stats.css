@@ -23,6 +23,9 @@
   font-size: clamp(2rem, 6vw, 3rem);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
+
+  /* Room for the widest figure: the count-up never changes the width. */
+  min-inline-size: 4ch;
 }
 
 .stats-label {
