@@ -2,8 +2,10 @@ import { expect, test, type APIRequestContext } from '@playwright/test';
 import robotsParser from 'robots-parser';
 import { CONTENT_SIGNAL, CRAWLERS } from '../config/crawlers.ts';
 import { HEADER_RULES } from '../config/security-headers.ts';
-import { SITE_URL } from '../config/site.ts';
+import { LOCALES, PAGE_IDS, SITE_URL } from '../config/site.ts';
 import { getDictionary } from '../src/i18n/index.ts';
+import { ogImagePath } from '../src/lib/ogImage.ts';
+import { pageUrl } from '../src/lib/routes.ts';
 import { toLocalUrl } from './helpers/baseUrl.ts';
 import { watchBrowserProblems } from './helpers/collector.ts';
 import { internalLinks, linkStatus } from './helpers/links.ts';
@@ -25,8 +27,10 @@ const EXPECTED_BASE_HEADERS = Object.fromEntries(
 );
 
 test.describe('sitemap pages', () => {
-  test('the sitemap lists the home pages and not the 404', () => {
+  test('the sitemap lists every page in every language and not the 404', () => {
     expect(paths).toEqual(expect.arrayContaining(['/', '/en/']));
+    expect(paths).toHaveLength(PAGE_IDS.length * LOCALES.length);
+    expect(new Set(paths).size, 'no duplicate').toBe(paths.length);
     expect(paths.some((path) => path.includes('404'))).toBe(false);
   });
 
@@ -145,6 +149,36 @@ test.describe('robots.txt', () => {
   });
 });
 
+test.describe('Open Graph images', () => {
+  for (const locale of LOCALES) {
+    test(`the ${locale} image answers 200 as a PNG`, async ({ request }) => {
+      const response = await request.get(ogImagePath(locale));
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toBe('image/png');
+      const body = await response.body();
+      expect(body.subarray(1, 4).toString('latin1')).toBe('PNG');
+    });
+  }
+  for (const path of paths) {
+    test(`${path} points og:image and twitter:image at a served PNG`, async ({
+      page,
+      request,
+    }) => {
+      await page.goto(path);
+      for (const selector of [
+        'meta[property="og:image"]',
+        'meta[name="twitter:image"]',
+      ]) {
+        const content = await page.locator(selector).getAttribute('content');
+        expect(content, selector).toMatch(new RegExp(`^${SITE_URL}/og/`));
+        const response = await request.get(toLocalUrl(content ?? ''));
+        expect(response.status(), content ?? '').toBe(200);
+        expect(response.headers()['content-type']).toBe('image/png');
+      }
+    });
+  }
+});
+
 test.describe('llms.txt and security.txt', () => {
   test('llms.txt has a title, a summary and only working links', async ({
     request,
@@ -162,6 +196,12 @@ test.describe('llms.txt and security.txt', () => {
     for (const link of links) {
       const linked = await request.get(toLocalUrl(link));
       expect(linked.status(), link).toBe(200);
+    }
+    // Every page of the registry is listed in every language.
+    for (const id of PAGE_IDS) {
+      for (const locale of LOCALES) {
+        expect(links, `${id} ${locale}`).toContain(pageUrl(id, locale));
+      }
     }
   });
 

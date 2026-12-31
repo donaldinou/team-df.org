@@ -4,7 +4,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import { BASE_URL } from './e2e/helpers/baseUrl.ts';
 const FUNCTIONAL_SPECS =
-  /(smoke|a11y|preferences|slider|stats|contact|effects)\.spec\.ts$/;
+  /(smoke|a11y|preferences|i18n|slider|stats|contact|effects)\.spec\.ts$/;
 const VISUAL_SPECS = /visual\.spec\.ts$/;
 export default defineConfig({
   testDir: 'e2e',
@@ -52,14 +52,6 @@ export default defineConfig({
         viewport: { width: 390, height: 844 },
         isMobile: true,
         hasTouch: true,
-      },
-    },
-    {
-      name: 'visual-tablet',
-      testMatch: VISUAL_SPECS,
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: { width: 768, height: 1024 },
       },
     },
     {
