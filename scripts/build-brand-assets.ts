@@ -17,6 +17,8 @@ import {
 } from '../src/lib/ogImage.ts';
 import { buildIco } from './ico.ts';
 
+// DRAFT(C-06): no web manifest (the site is not an installable app), a
+// full-bleed touch icon (iOS rounds it itself) and an ICO of 16, 32 and 48 px.
 /** Edges of the images inside favicon.ico. */
 export const ICO_SIZES = [16, 32, 48] as const;
 /** Edge of the apple-touch-icon (iOS asks for 180 px). */
