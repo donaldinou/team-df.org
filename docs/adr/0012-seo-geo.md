@@ -27,3 +27,7 @@ The site should be found by search engines and answered correctly by AI assistan
 
 - Blocking every AI crawler: also hides the site from assistants that answer questions with it.
 - Allowing everything: the owner prefers no training use of the content.
+
+## Update 2026-12-31
+
+The real content is in. `llms.txt` lists the four pages in both languages with their page descriptions, and `llms-full.txt` is built by `src/lib/pageText.ts` from the dictionaries and the content collections, so it carries the real members, quotes, statistics and timeline. Titles and descriptions come from the page registry ([ADR 0018](0018-page-registry-and-slugs.md)). The Team page adds a `CollectionPage` with an `ItemList` of pseudonyms and no `Person` markup, so the structured data exposes no more than the pseudonyms (`collectionPageJsonLd`, `DRAFT(C-08)`). Every page now has a language-specific Open Graph image ([ADR 0017](0017-mascot-and-brand-assets.md)), and `scripts/check-dist.ts` fails when one is missing. `ALTERNATE_NAMES` in `config/site.ts` is still `PROVISIONAL` and unchanged: it is the only item that keeps that marker.

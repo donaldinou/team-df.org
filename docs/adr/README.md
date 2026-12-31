@@ -1,6 +1,6 @@
 # Architecture decision records
 
-Each record states one decision, why it was taken and what it costs. Records are written from what was built and are not edited afterwards, except for the status line. To change a decision, add a new record that supersedes the old one and update the old status to `Superseded by NNNN`.
+Each record states one decision, why it was taken and what it costs. Records are written from what was built and are not edited afterwards, except for the status line and a dated `Update` paragraph at the end. To change a decision, add a new record that supersedes the old one and update the old status to `Superseded by NNNN`.
 
 ## Index
 
@@ -20,6 +20,11 @@ Each record states one decision, why it was taken and what it costs. Records are
 | [0012](0012-seo-geo.md)                        | SEO and GEO                                 |
 | [0013](0013-i18n-preferences-accessibility.md) | i18n, preferences and accessibility         |
 | [0014](0014-content-data-layer.md)             | Content data layer                          |
+| [0015](0015-fonts.md)                          | Fonts                                       |
+| [0016](0016-animation-approach.md)             | Animation approach                          |
+| [0017](0017-mascot-and-brand-assets.md)        | Mascot and brand-asset pipeline             |
+| [0018](0018-page-registry-and-slugs.md)        | Per-language slugs and the page registry    |
+| [0019](0019-old-url-redirects.md)              | Old-URL redirect approach                   |
 
 ## Template
 

@@ -113,7 +113,7 @@ yarn changelog:check # the changelog git-cliff would write is valid
 yarn licenses:check  # license policy
 yarn audit:all       # known vulnerabilities (high and above)
 yarn lint:docker && yarn lint:actions && yarn lint:secrets   # tool containers, need Docker
-yarn test:e2e        # browser tests in Docker
+yarn test:e2e        # browser tests in Docker (run `docker compose build preview test` first: the images bake the sources)
 yarn lhci            # Lighthouse budgets in Docker
 yarn links           # internal links of dist/
 ```
@@ -139,9 +139,9 @@ yarn test:e2e:update
 git diff --stat e2e/__screenshots__    # review every changed image
 ```
 
-## PROVISIONAL marker
+## PROVISIONAL and DRAFT markers
 
-Anything that is not decided (palette values, texts, budgets, the favicon, the baselines) carries the word `PROVISIONAL` in the file that defines it, with a short comment. Search with `grep -ri provisional`. Do not remove the marker until the owner has decided. Never invent team content: members, quotes, statistics and timeline entries come from the owner. Sample data is flagged `fixture: true`.
+Two markers say what the owner has not validated. `PROVISIONAL` is now used for one item only: `ALTERNATE_NAMES` in `config/site.ts`. `DRAFT(<id>)` marks everything we drafted (texts in both languages, fonts, slugs, effect parameters, the legal notice): put it in a code comment next to the value and give it a new id of its kind (`T-` text, `C-` choice, `A-` asset). JSON files cannot hold comments, so list their drafts in the pull request description. Search with `git grep -n "DRAFT("`. Do not remove a marker until the owner has decided. Never invent team content: members, quotes, statistics and timeline entries come from the owner. Sample data is flagged `fixture: true`.
 
 ## Language and accessibility
 

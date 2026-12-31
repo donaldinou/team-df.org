@@ -7,14 +7,17 @@
 ## Commands
 - `yarn dev`, `yarn build`, `yarn verify` (lint, typecheck, test, build, test:dist, validate:html).
 - `yarn lint` (eslint, prettier, stylelint, knip, consistency), `yarn typecheck`, `yarn test` (coverage thresholds), `yarn test:quick`, `yarn bench`.
+- `yarn assets:build` (icons and Open Graph cards), `yarn mascot:css` (mascot stylesheet): run them only when their sources change, outputs are committed.
 - `yarn lint:commits`, `lint:secrets`, `lint:docker`, `lint:actions`, `licenses:check`, `audit:all`, `changelog`, `changelog:check`, `release:prepare <x.y.z>`.
+- Docker images bake the sources: run `docker compose build preview test` before `yarn test:e2e` or `yarn lhci`, otherwise they test a stale tree.
 - `yarn docker:preview`, `yarn test:e2e`, `yarn test:e2e:update` (visual baselines, Docker only), `yarn lhci`, `yarn links`, `yarn cf:dryrun`.
 
 ## Conventions
 - TypeScript strict. Pure logic in `src/lib`, `config`, `scripts` (no Astro imports); `.astro` files and endpoints are thin. Node runs `scripts/*.ts` by type stripping (`erasableSyntaxOnly`): no enums or parameter properties.
 - Zero inline script and style (CSP `'self'` only). `yarn test:dist` enforces it. No `style=` or `on*=` attributes. JSON-LD blocks are allowed.
 - FR and EN parity: add every string to `src/i18n/fr.ts` and `en.ts`. Keep contrast and "stop animations" support.
-- Mark undecided values with `PROVISIONAL`. Flag sample data `fixture: true`; `yarn test:dist` fails if a fixture text reaches `dist/`.
+- Mark what the owner has not validated with `DRAFT(<id>)` in a code comment (and in the review ledger); `PROVISIONAL` stays on `ALTERNATE_NAMES` only. Flag sample data `fixture: true`; `yarn test:dist` fails if a fixture text reaches `dist/`.
+- The joined contact address never appears in the repository or in `dist/` (`CONTACT_PARTS` in `config/site.ts`); `yarn test:dist` checks `dist/`. No Disney artwork, no Valve asset.
 - Headers, robots and URLs come from their single source. Never duplicate them.
 - Each commit keeps `yarn lint` and `yarn typecheck` green. Knip fails on unused files and exports.
 

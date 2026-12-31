@@ -26,3 +26,7 @@ The real content (members, quotes, match statistics, timeline) comes from the ow
 
 - Markdown with front matter: better for long prose, which this site does not have. It can be added as another collection.
 - A headless CMS: needs a service and a token for a site that changes a few times a year.
+
+## Update 2026-12-31
+
+The fixtures are replaced by the real content: 17 members (`src/content/members/<id>.json`), 4 quotes, the final statistics (649 matches, as of 2009-08-11) and 9 timeline events. No entry carries `fixture: true` any more; the guard in `yarn test:dist` stays and finds nothing. The schemas changed: `illustration` is gone, the member schema has `alt` (localized accessible description of the illustration, equal in French to the `desc` of `design/mascot/tools/members.json`) and a required `order` (1 to 17, the order of the owner's list), and member ids are the slug of the pseudonym. Ranks are the same string in both languages because the puns are not translated. Timeline participants use the names written in the brief and `resolveParticipants` maps them to member ids through each member's `aliases`: an unknown name fails the build. Quote and timeline files carry a numeric prefix and are sorted by entry id. Text that we drafted, such as the English translations, is listed under `DRAFT(<id>)` markers and in the owner review, because JSON cannot hold comments.

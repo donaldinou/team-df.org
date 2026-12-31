@@ -26,3 +26,10 @@ The site is French first and English second, static (no content negotiation), an
 - Language detection with a redirect: not possible on static hosting without a Worker, and bad for crawlers.
 - A theme script as a module: deferred, so a flash is visible.
 - Inline script with a hash in the CSP: the hash changes with every edit and weakens the zero-inline rule.
+
+## Update 2026-12-31
+
+- **Tokens**: `src/styles/tokens.css` now holds the palette `dune` as role tokens written as `light-dark(a, b)` literals. The primitive scales (`sand-*`, `duck-*`) are gone. The foundation names (`--color-surface`, `--color-fg`, `--color-accent`...) stay, with new ones for the mascot, the statistics, the timeline and the dark panels. The values are decided by the owner and no longer `PROVISIONAL`. `src/lib/contrast.ts` accepts an optional `modes` list per pair, `tokens.contrast.test.ts` holds the required pairs of the palette (yellow is a fill and never body text), and `tokens.palette.test.ts` compares every token with the vendored palette file in both modes.
+- **Layout shift**: `public/theme-init.js` also sets `data-js` on `<html>`. Controls that need script (the toggles, the slider controls, the copy button) carry `data-reveal`: hidden without script, and with script they keep their space with `visibility: hidden` until `src/scripts/preferences.ts` sets `data-ready`. The toggles no longer use `hidden`. The header no longer grows when they appear, and the CLS budget is 0.05 (measured 0). `e2e/preferences.spec.ts` compares the header height before and after the module runs.
+- **Pages**: a page is named by an id and its path depends on the language ([ADR 0018](0018-page-registry-and-slugs.md)). The bilingual 404 is unchanged.
+- **Motion**: the effects and their three gates are in [ADR 0016](0016-animation-approach.md).
