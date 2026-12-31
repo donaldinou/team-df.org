@@ -1,0 +1,7 @@
+---
+import { TEAM_NAME, TEAM_NAME_ACCESSIBLE } from '../../config/site.ts';
+---
+
+{/* Shown as the tag, read as "Team DF" (brief, Identity). The two spans sit side by side so that the surrounding text is not split. */}
+<span aria-hidden="true">{TEAM_NAME}</span>
+<span class="sr-only">{TEAM_NAME_ACCESSIBLE}</span>

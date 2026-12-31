@@ -6,6 +6,7 @@ import { PAGES } from '../lib/pages.ts';
 import { pagePath } from '../lib/routes.ts';
 import LanguageSwitch from './LanguageSwitch.astro';
 import MotionToggle from './MotionToggle.astro';
+import TeamName from './TeamName.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
@@ -32,7 +33,7 @@ const items = PAGES.flatMap(({ id, navLabel }) =>
       class="text-fg touch-target inline-flex items-center gap-2 text-lg font-bold no-underline"
     >
       <img src={logoUrl} alt="" width="32" height="32" />
-      {t.site.name}
+      <TeamName />
     </a>
     <nav aria-label={t.nav.label}>
       <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">

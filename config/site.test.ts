@@ -9,6 +9,7 @@ import {
   PAGE_SLUGS,
   SITE_URL,
   TEAM_NAME,
+  TEAM_NAME_ACCESSIBLE,
 } from './site.ts';
 
 describe('site configuration', () => {
@@ -22,6 +23,9 @@ describe('site configuration', () => {
 
   it('keeps the star-decorated team tag', () => {
     expect(TEAM_NAME).toBe('Team [*DF*]');
+  });
+  it('reads the tag as "Team DF", without brackets or stars', () => {
+    expect(TEAM_NAME_ACCESSIBLE).toBe('Team DF');
   });
 });
 

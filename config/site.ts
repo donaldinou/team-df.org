@@ -3,6 +3,16 @@ export const LOCALES = ['fr', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'fr';
 export const TEAM_NAME = 'Team [*DF*]';
+/**
+ * How a screen reader says the brand (content brief, Identity): the tag is
+ * shown as `[*DF*]` and read "Team DF", in both languages. Only the brand of
+ * the header and of the footer carries it (`TeamName.astro`).
+ * DRAFT(C-17): the tag inside running text and headings (the h1 slogan, the
+ * descriptions) is read as written, brackets and stars included, so that the
+ * owner's verbatim texts stay untouched. The alternative is to render every
+ * tag through `TeamName.astro`, which splits the dictionary strings.
+ */
+export const TEAM_NAME_ACCESSIBLE = 'Team DF';
 
 /** BCP 47 tags for Intl formatting and Open Graph (`fr_FR` style derives from these). */
 export const LOCALE_TAGS: Readonly<Record<Locale, string>> = {

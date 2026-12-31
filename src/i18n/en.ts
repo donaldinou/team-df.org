@@ -39,7 +39,7 @@ export const en: Dictionary = {
     stop: 'Stop animations',
   },
   footer: {
-    line: '© {year} {name}',
+    line: '© {year}',
   },
   // DRAFT(T-01), DRAFT(T-02), DRAFT(T-03), DRAFT(T-04), DRAFT(T-11), DRAFT(T-13):
   // presentation, labels, quote block, stats block, accessible names.

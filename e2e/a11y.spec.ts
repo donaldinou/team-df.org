@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { TEAM_NAME_ACCESSIBLE } from '../config/site.ts';
 import { readCheckedPaths } from './helpers/pages.ts';
 
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -48,3 +49,23 @@ for (const mode of MODES) {
     }
   });
 }
+
+// The tag is shown as [*DF*] and read "Team DF" (content brief, Identity).
+test.describe('accessible name of the brand', () => {
+  for (const path of paths) {
+    test(`${path} names the brand "${TEAM_NAME_ACCESSIBLE}" in the header and the footer`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      await expect(
+        page.getByRole('banner').getByRole('link', {
+          name: TEAM_NAME_ACCESSIBLE,
+          exact: true,
+        }),
+      ).toHaveCount(1);
+      await expect(page.getByRole('contentinfo')).toMatchAriaSnapshot(
+        String.raw`- paragraph: /© \d{4} Team DF/`,
+      );
+    });
+  }
+});
