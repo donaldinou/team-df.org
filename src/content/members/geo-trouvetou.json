@@ -1,0 +1,14 @@
+{
+  "pseudo": "Geo_Trouvetou",
+  "aliases": ["Geo"],
+  "category": "fugitifs",
+  "order": 13,
+  "rank": {
+    "fr": "Canard Perdu",
+    "en": "Canard Perdu"
+  },
+  "alt": {
+    "fr": "Canard jaune inventeur en blouse blanche, avec de grosses lunettes rondes. Une ampoule brille au-dessus de sa tête et il tient une carte froissée marquée d'un point d'interrogation: il est perdu.",
+    "en": "Yellow inventor duck in a white lab coat with big round glasses. A light bulb shines above his head and he holds a crumpled map marked with a question mark: he is lost."
+  }
+}

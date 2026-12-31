@@ -1,0 +1,14 @@
+{
+  "pseudo": "Riri_Duck",
+  "aliases": [],
+  "category": "fugitifs",
+  "order": 12,
+  "rank": {
+    "fr": "Canard Péripatéticien",
+    "en": "Canard Péripatéticien"
+  },
+  "alt": {
+    "fr": "Canard jaune tout sourire, avec une casquette rouge et un t-shirt rouge. Rien d'autre.",
+    "en": "Yellow duck all smiles, with a red cap and a red t-shirt. Nothing else."
+  }
+}

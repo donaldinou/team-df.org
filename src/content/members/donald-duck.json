@@ -1,0 +1,14 @@
+{
+  "pseudo": "Donald_Duck",
+  "aliases": ["Do", "DoDo", "Donald", "Donaldinou"],
+  "category": "vieilles-branches",
+  "order": 1,
+  "rank": {
+    "fr": "Canard Râleur",
+    "en": "Canard Râleur"
+  },
+  "alt": {
+    "fr": "Canard jaune ronchon coiffé d'un béret bleu penché, le bec grand ouvert en pleine râlerie. Deux marques de colère rouges flottent de chaque côté de sa tête.",
+    "en": "Grumpy yellow duck in a tilted blue beret, beak wide open in the middle of a rant. Two red anger marks float on each side of his head."
+  }
+}

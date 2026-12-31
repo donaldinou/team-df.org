@@ -20,15 +20,22 @@ const isoDay = z
   .refine(isValidIsoDay, 'Expected a valid YYYY-MM-DD day');
 const count = z.number().int().nonnegative();
 
+/**
+ * The id of an entry (its file name) is the slug of the pseudo. It names the
+ * illustration `src/assets/mascot/members/<id>.svg` and the anchor of the card.
+ */
 export const memberSchema = z.object({
   pseudo: text,
+  /** Other names the history uses for the member (`Flag`, `Gont`...). */
   aliases: z.array(text).default([]),
   category: slug,
+  /** Position on the Team page, 1 for the first member of the first category. */
+  order: z.number().int().positive(),
+  /** The pun is untranslatable: both languages hold the same verbatim text. */
   rank: localized(text),
   bio: localized(text).optional(),
-  // Path of an illustration for now. The content phase may switch to
-  // Astro's image() helper to get optimized, typed images.
-  illustration: text.optional(),
+  /** Accessible description of the illustration of the member. */
+  alt: localized(text),
   fixture,
 });
 

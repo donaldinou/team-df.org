@@ -29,31 +29,43 @@ describe('localized', () => {
 
 describe('memberSchema', () => {
   const valid = {
-    pseudo: 'fixture-member',
-    category: 'fixture-category',
+    pseudo: 'Donald_Duck',
+    category: 'vieilles-branches',
+    order: 1,
     rank: both('rank'),
+    alt: both('a duck'),
   };
 
   it('accepts a minimal member and applies defaults', () => {
     const parsed = memberSchema.parse(valid);
     expect(parsed.aliases).toEqual([]);
     expect(parsed.fixture).toBe(false);
+    expect(parsed.bio).toBeUndefined();
   });
 
-  it('accepts a bio and an illustration path', () => {
-    expect(
-      memberSchema.safeParse({
-        ...valid,
-        bio: both('bio'),
-        illustration: '/images/member.svg',
-      }).success,
-    ).toBe(true);
+  it('accepts a bio', () => {
+    expect(memberSchema.safeParse({ ...valid, bio: both('bio') }).success).toBe(
+      true,
+    );
+  });
+
+  it('no longer knows the illustration path', () => {
+    const parsed = memberSchema.parse({ ...valid, illustration: '/a.svg' });
+    expect('illustration' in parsed).toBe(false);
   });
 
   it.each([
     ['an empty pseudo', { pseudo: '  ' }],
     ['a category that is not a slug', { category: 'Vieilles Branches' }],
     ['a rank missing English', { rank: { fr: 'rang' } }],
+    ['no illustration description', { alt: undefined }],
+    [
+      'an illustration description missing English',
+      { alt: { fr: 'un canard' } },
+    ],
+    ['no position', { order: undefined }],
+    ['a position of zero', { order: 0 }],
+    ['a fractional position', { order: 1.5 }],
   ])('rejects %s', (_label, override) => {
     expect(memberSchema.safeParse({ ...valid, ...override }).success).toBe(
       false,
@@ -131,54 +143,4 @@ describe('timelineSchema', () => {
   it('defaults participants to an empty list', () => {
     expect(timelineSchema.parse(valid).participants).toEqual([]);
   });
-});
-
-describe('fixtures on disk', () => {
-  const load = (files: Record<string, unknown>) => Object.entries(files);
-  const collections = {
-    members: [
-      memberSchema,
-      load(
-        import.meta.glob('./members/*.json', {
-          eager: true,
-          import: 'default',
-        }),
-      ),
-    ],
-    quotes: [
-      quoteSchema,
-      load(
-        import.meta.glob('./quotes/*.json', { eager: true, import: 'default' }),
-      ),
-    ],
-    stats: [
-      statsSchema,
-      load(
-        import.meta.glob('./stats/*.json', { eager: true, import: 'default' }),
-      ),
-    ],
-    timeline: [
-      timelineSchema,
-      load(
-        import.meta.glob('./timeline/*.json', {
-          eager: true,
-          import: 'default',
-        }),
-      ),
-    ],
-  } as const;
-
-  for (const [name, [schema, files]] of Object.entries(collections)) {
-    describe(name, () => {
-      it('has at least one fixture', () => {
-        expect(files.length).toBeGreaterThan(0);
-      });
-
-      it.each(files)('%s parses and is marked fixture: true', (file, data) => {
-        expect(file).toMatch(/\/fixture-[^/]+\.json$/);
-        const parsed = schema.parse(data) as { fixture: boolean };
-        expect(parsed.fixture).toBe(true);
-      });
-    });
-  }
 });

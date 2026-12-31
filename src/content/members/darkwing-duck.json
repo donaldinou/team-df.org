@@ -1,0 +1,14 @@
+{
+  "pseudo": "DarkWing_Duck",
+  "aliases": ["Darkwing"],
+  "category": "fugitifs",
+  "order": 10,
+  "rank": {
+    "fr": "Canard En Sucre",
+    "en": "Canard En Sucre"
+  },
+  "alt": {
+    "fr": "Canard jaune justicier, avec un chapeau mou violet, un masque violet sur les yeux et une grande cape violette. Il tient entre les doigts un petit morceau de sucre blanc.",
+    "en": "Yellow vigilante duck with a purple fedora, a purple mask over his eyes and a big purple cape. He holds a small white sugar cube between his fingers."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "pseudo": "Popop_Duck",
+  "aliases": ["Popop"],
+  "category": "vieilles-branches",
+  "order": 4,
+  "rank": {
+    "fr": "Canard Brancardier",
+    "en": "Canard Brancardier"
+  },
+  "alt": {
+    "fr": "Canard jaune au bonnet rouge, de longues mèches brunes tombant de chaque côté du visage. Il porte un brancard dressé contre lui, la toile ornée d'une croix verte de secours.",
+    "en": "Yellow duck in a red beanie, long brown locks hanging on each side of his face. He carries a stretcher standing against him, its canvas marked with a green rescue cross."
+  }
+}
