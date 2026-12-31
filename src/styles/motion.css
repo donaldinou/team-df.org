@@ -3,6 +3,12 @@
  * 1. only when the system does not ask for reduced motion;
  * 2. only where scroll-driven animations are supported;
  * 3. switched off by the "stop animations" toggle (html[data-motion='off']).
+ *
+ * DRAFT(C-03): no animation library. CSS does the motion (scroll-driven
+ * animations, transitions, scroll-snap); the few scripts (slider, count-up,
+ * crosshair, impacts) only drive state and stay within the script budget.
+ * Use animation longhands next to animation-timeline: the CSS minifier merges
+ * `animation` and `animation-timeline` into a form Chromium rejects.
  */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
@@ -34,6 +40,187 @@
       animation-timeline: view();
       animation-range: entry 0% cover 30%;
     }
+
+    /*
+     * History timeline (DRAFT(C-04)): the line is one segment per event and
+     * each dot pops, both scrubbed by the event entering the viewport (an
+     * entry range ends once the event is fully on screen, so the last events
+     * are complete at the end of the page).
+     */
+    @keyframes timeline-draw {
+      from {
+        scale: 1 0;
+      }
+
+      to {
+        scale: 1 1;
+      }
+    }
+
+    @keyframes timeline-dot {
+      from {
+        scale: 0;
+      }
+
+      to {
+        scale: 1;
+      }
+    }
+
+    .timeline-item::after {
+      transform-origin: top;
+      animation-name: timeline-draw;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .timeline-item::before {
+      animation-name: timeline-dot;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /*
+     * Kill feed (DRAFT(C-04)): the quote bar is wiped in from the right edge as
+     * it enters the viewport. A wipe (no transform, no opacity) cannot widen the
+     * page or blend the text; the end state keeps room for the focus outline.
+     */
+    @keyframes kill-feed-in {
+      from {
+        clip-path: inset(0 0 0 100%);
+      }
+
+      to {
+        clip-path: inset(-6px);
+      }
+    }
+
+    .quotes-track {
+      animation-name: kill-feed-in;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+
+  /*
+   * Hero ducks at rest (DRAFT(C-04)): they breathe (scaleY of the body rig,
+   * 3.6 s) and blink (scaleY of the eyes, every 5 s), each duck on its own
+   * rhythm. Hooks and pivots are the df-* ones of design/mascot/src/CONVENTIONS.md.
+   */
+  @keyframes duck-breathe {
+    0%,
+    100% {
+      transform: scaleY(1);
+    }
+
+    50% {
+      transform: scaleY(1.018);
+    }
+  }
+
+  @keyframes duck-blink {
+    0%,
+    92%,
+    100% {
+      transform: scaleY(1);
+    }
+
+    96% {
+      transform: scaleY(0.08);
+    }
+  }
+
+  .hero-ducks .df-rig-body {
+    transform-origin: 256px 604px;
+    animation: duck-breathe 3.6s ease-in-out infinite;
+  }
+
+  .hero-ducks .df-eye-left,
+  .hero-ducks .df-eye-right {
+    animation: duck-blink 5s ease-in-out infinite;
+  }
+
+  .hero-ducks .df-eye-left {
+    transform-origin: 206px 190px;
+  }
+
+  .hero-ducks .df-eye-right {
+    transform-origin: 306px 190px;
+  }
+
+  .hero-ducks > :nth-child(2) .df-rig-body {
+    animation-delay: -1.2s;
+  }
+
+  .hero-ducks > :nth-child(2) .df-eye-left,
+  .hero-ducks > :nth-child(2) .df-eye-right {
+    animation-duration: 6.5s;
+    animation-delay: -2s;
+  }
+
+  .hero-ducks > :nth-child(3) .df-rig-body {
+    animation-delay: -2.4s;
+  }
+
+  .hero-ducks > :nth-child(3) .df-eye-left,
+  .hero-ducks > :nth-child(3) .df-eye-right {
+    animation-duration: 4.2s;
+    animation-delay: -1s;
+  }
+
+  /*
+   * Card tilt (DRAFT(C-04)): CSS only, 6 degrees around the vertical axis, on
+   * hover (pointers that can hover) and on focus within. A transform moves
+   * nothing around the card. The stop-animations switch is part of the
+   * selector because it only kills animations and transitions, not a
+   * static transform.
+   */
+  html:not([data-motion='off']) .member-card {
+    transition: transform 0.25s ease-out;
+  }
+
+  html:not([data-motion='off']) .member-card:focus-within {
+    transform: perspective(800px) rotateY(6deg);
+  }
+
+  @media (hover: hover) {
+    html:not([data-motion='off']) .member-card:hover {
+      transform: perspective(800px) rotateY(6deg);
+    }
+  }
+
+  /*
+   * Bullet impact (DRAFT(C-04)): a quick pop, then it fades during the last
+   * quarter of its 4 s (the script removes it at the end).
+   */
+  @keyframes impact-life {
+    0% {
+      scale: 1.5;
+      opacity: 0;
+    }
+
+    4% {
+      scale: 1;
+      opacity: 1;
+    }
+
+    75% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .fx-impact {
+    animation: impact-life 4s linear forwards;
   }
 }
 

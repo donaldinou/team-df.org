@@ -92,8 +92,14 @@ const tokens = parseTokens(tokensCss);
       <slot />
     </main>
     <SiteFooter locale={locale} />
+    {/* Decorative layer of the effects (crosshair, bullet impacts): fixed, never takes the pointer, hidden from assistive technology. */}
+    <div class="fx-overlay" data-fx-overlay aria-hidden="true">
+      <div class="fx-crosshair" data-fx-crosshair></div>
+    </div>
     <script>
       import '../scripts/preferences.ts';
+      import '../scripts/crosshair.ts';
+      import '../scripts/impacts.ts';
     </script>
   </body>
 </html>

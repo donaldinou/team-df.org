@@ -1,6 +1,7 @@
 // Client helper shared by the scripts that animate: reads the two things that
 // can forbid motion (prefers-reduced-motion and the "stop animations" toggle)
 // at the time of the call, and tells the listeners when either one changes.
+// DRAFT(C-03): no animation library, see the header of src/styles/motion.css.
 import { motionAllowed as decide } from '../lib/motion.ts';
 
 const root = document.documentElement;

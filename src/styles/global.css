@@ -7,4 +7,5 @@
 @import './timeline.css' layer(components);
 @import './quotes.css' layer(components);
 @import './stats.css' layer(components);
+@import './effects.css' layer(components);
 @import './motion.css';

@@ -1,13 +1,14 @@
 /*
  * Timeline of the History page: a vertical line on the inline start side and
- * one yellow dot per event, drawn on the line. The line colour is checked
- * against the page in tokens.contrast.test.ts.
+ * one yellow dot per event, drawn on the line. The line is one segment per
+ * event (the ::after of each item), end to end, so that motion.css can draw it
+ * as the events scroll into view. The line colour is checked against the page
+ * in tokens.contrast.test.ts.
  */
 .timeline {
   position: relative;
   margin-block-start: 2rem;
-  padding-inline-start: 2rem;
-  border-inline-start: 3px solid var(--color-timeline-line);
+  padding-inline-start: calc(2rem + 3px);
   list-style: none;
 }
 
@@ -31,4 +32,16 @@
   border-radius: 50%;
   background-color: var(--color-accent);
   translate: -50% 0;
+
+  /* Above the line segment (::after), which runs through the middle of the dot. */
+  z-index: 1;
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(-2rem - 3px);
+  inline-size: 3px;
+  background-color: var(--color-timeline-line);
 }

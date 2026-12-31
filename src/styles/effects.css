@@ -1,0 +1,63 @@
+/*
+ * Decorative layer of the effects (DRAFT(C-04)): one fixed overlay that holds
+ * the crosshair and the bullet impacts. It is aria-hidden, never takes the
+ * pointer and never takes part in the page flow, so nothing here can change
+ * the layout. The scripts (src/scripts/crosshair.ts, impacts.ts) feed it; the
+ * overlay is not shown at all without motion.
+ */
+.fx-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-overlay {
+    display: none;
+  }
+}
+
+html[data-motion='off'] .fx-overlay {
+  display: none;
+}
+
+/* The reticle: four ticks around a gap and a dot, centred on the pointer. */
+.fx-crosshair {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  translate: var(--fx-x, 0) var(--fx-y, 0);
+  opacity: 0;
+  color: var(--color-crosshair);
+  background:
+    linear-gradient(currentcolor, currentcolor) 50% 0 / 2px 0.6rem no-repeat,
+    linear-gradient(currentcolor, currentcolor) 50% 100% / 2px 0.6rem no-repeat,
+    linear-gradient(currentcolor, currentcolor) 0 50% / 0.6rem 2px no-repeat,
+    linear-gradient(currentcolor, currentcolor) 100% 50% / 0.6rem 2px no-repeat,
+    radial-gradient(circle, currentcolor 0 2px, transparent 2.5px) center / 100%
+      100% no-repeat;
+  filter: drop-shadow(0 0 1px var(--color-surface));
+}
+
+.fx-overlay[data-crosshair='on'] .fx-crosshair {
+  opacity: 1;
+}
+
+/* A bullet impact: the drawing is a mask, the colour is the impact token. */
+.fx-impact {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  translate: var(--fx-x, 0) var(--fx-y, 0);
+  rotate: var(--fx-angle, 0deg);
+  background-color: var(--color-impact);
+  mask: url('../assets/effects/bullet-hole.svg') center / contain no-repeat;
+}
