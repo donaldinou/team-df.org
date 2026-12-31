@@ -2,7 +2,12 @@
 import type { Locale } from '../../config/site.ts';
 import { getDictionary, interpolate } from '../i18n/index.ts';
 import { formatDate } from '../lib/dates.ts';
-import { formatPercent, gaugeSegments, winRate } from '../lib/stats.ts';
+import {
+  formatPercent,
+  gaugeSegments,
+  statsSummary,
+  winRate,
+} from '../lib/stats.ts';
 
 interface Props {
   locale: Locale;
@@ -31,14 +36,7 @@ const figures = [
   },
   { key: 'draws', value: stats.draws, label: t.draws, className: 'stats-draw' },
 ] as const;
-const summary = interpolate(t.summary, {
-  matches: stats.matches,
-  wins: stats.wins,
-  losses: stats.losses,
-  draws: stats.draws,
-  rate,
-  date,
-});
+const summary = statsSummary(stats, locale);
 ---
 
 <section aria-labelledby="stats-title" class="mt-16">

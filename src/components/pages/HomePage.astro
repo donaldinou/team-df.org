@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import { DISCORD_URL, type Locale } from '../../../config/site.ts';
+import { loadSiteContent } from '../../content/loadContent.ts';
 import { getDictionary } from '../../i18n/index.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
@@ -26,21 +26,16 @@ const { locale } = Astro.props;
 const t = getDictionary(locale);
 const title = t.home.documentTitle;
 
-const members = await getCollection('members');
+const { members, quotes, stats } = await loadSiteContent();
 const founders = FOUNDERS.map((id) => {
   const member = members.find((entry) => entry.id === id);
   if (member === undefined) throw new Error(`Unknown founder "${id}"`);
   return {
     id,
-    title: `${member.data.pseudo}, ${member.data.rank.fr}`,
-    desc: member.data.alt[locale],
+    title: `${member.pseudo}, ${member.rank.fr}`,
+    desc: member.alt[locale],
   };
 });
-const quotes = (await getCollection('quotes'))
-  .map(({ id, data }) => ({ id, ...data }))
-  .sort((a, b) => (a.id < b.id ? -1 : 1));
-const [stats] = await getCollection('stats');
-if (stats === undefined) throw new Error('No statistics in the content');
 
 const jsonLd = [
   organizationJsonLd(),
@@ -114,5 +109,5 @@ const buttonClass =
     </p>
   </section>
   <QuotesCarousel locale={locale} quotes={quotes} />
-  <StatsBlock locale={locale} stats={stats.data} />
+  <StatsBlock locale={locale} stats={stats} />
 </BaseLayout>

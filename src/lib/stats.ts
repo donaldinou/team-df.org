@@ -1,4 +1,6 @@
 import { LOCALE_TAGS, type Locale } from '../../config/site.ts';
+import { getDictionary, interpolate } from '../i18n/index.ts';
+import { formatDate } from './dates.ts';
 
 export interface MatchCounts {
   wins: number;
@@ -44,4 +46,23 @@ export function formatPercent(value: number, locale: Locale): string {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   }).format(value / 100);
+}
+
+/**
+ * The statistics as one sentence: the figures, the win rate and the day they
+ * stopped. It is the text alternative of the stats block and its text in the
+ * llms files.
+ */
+export function statsSummary(
+  stats: MatchCounts & { matches: number; asOf: string },
+  locale: Locale,
+): string {
+  return interpolate(getDictionary(locale).home.stats.summary, {
+    matches: stats.matches,
+    wins: stats.wins,
+    losses: stats.losses,
+    draws: stats.draws,
+    rate: formatPercent(winRate(stats), locale),
+    date: formatDate(stats.asOf, locale, 'day'),
+  });
 }

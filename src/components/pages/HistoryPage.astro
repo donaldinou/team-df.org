@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import type { Locale } from '../../../config/site.ts';
+import { loadSiteContent } from '../../content/loadContent.ts';
 import { getDictionary } from '../../i18n/index.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
@@ -9,9 +9,9 @@ import {
   webPageJsonLd,
   webSiteJsonLd,
 } from '../../lib/jsonld.ts';
-import { memberAnchor, resolveParticipants } from '../../lib/members.ts';
+import { memberAnchor } from '../../lib/members.ts';
 import { pagePath, pageUrl } from '../../lib/routes.ts';
-import { sortTimeline, timelineLabel } from '../../lib/timeline.ts';
+import { timelineLabel } from '../../lib/timeline.ts';
 import Timeline from '../Timeline.astro';
 
 interface Props {
@@ -21,26 +21,17 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDictionary(locale);
 const title = `${t.history.title} | ${t.site.name}`;
-const members = (await getCollection('members')).map(({ id, data }) => ({
-  id,
-  ...data,
-}));
 const teamPath = pagePath('team', locale);
-const events = sortTimeline(
-  (await getCollection('timeline')).map(({ id, data }) => ({ id, ...data })),
-);
-const items = events.map((event) => ({
+const items = (await loadSiteContent()).timeline.map((event) => ({
   id: event.id,
   date: event.date,
   label: timelineLabel(event.date, locale),
   text: event.text[locale],
-  participants: resolveParticipants(members, event.participants).map(
-    (member) => ({
-      id: member.id,
-      pseudo: member.pseudo,
-      href: `${teamPath}${memberAnchor(member.id)}`,
-    }),
-  ),
+  participants: event.participants.map((member) => ({
+    id: member.id,
+    pseudo: member.pseudo,
+    href: `${teamPath}${memberAnchor(member.id)}`,
+  })),
 }));
 const jsonLd = [
   organizationJsonLd(),

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { formatPercent, gaugeSegments, winRate } from './stats.ts';
+import {
+  formatPercent,
+  gaugeSegments,
+  statsSummary,
+  winRate,
+} from './stats.ts';
 
 const final = { matches: 649, wins: 408, losses: 204, draws: 37 };
 
@@ -58,5 +63,21 @@ describe('formatPercent', () => {
     expect(formatPercent(50, 'en')).toBe('50.0%');
     expect(formatPercent(0, 'en')).toBe('0.0%');
     expect(formatPercent(100, 'en')).toBe('100.0%');
+  });
+});
+
+describe('statsSummary', () => {
+  const stats = { ...final, asOf: '2009-08-11' };
+
+  it('says the figures, the win rate and the day in French', () => {
+    expect(statsSummary(stats, 'fr')).toMatch(
+      /^649 matches : 408 victoires, 204 défaites et 37 nuls, soit 62,9\s% de victoires\. Stats arrêtées le 11 août 2009\.$/u,
+    );
+  });
+
+  it('says them in English', () => {
+    expect(statsSummary(stats, 'en')).toBe(
+      '649 matches: 408 wins, 204 losses and 37 draws, a win rate of 62.9%. Stats stopped on August 11, 2009.',
+    );
   });
 });

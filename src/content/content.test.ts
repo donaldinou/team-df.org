@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { buildSiteContent } from '../lib/content.ts';
 import {
   groupMembers,
   resolveMemberName,
@@ -303,6 +304,23 @@ describe('timeline', () => {
       'popop-duck',
       'darkwing-duck',
     ]);
+  });
+});
+
+describe('site content', () => {
+  const content = buildSiteContent({ members, quotes, stats, timeline });
+
+  it('builds from the real entries, in the order of the pages', () => {
+    expect(content.members.map(({ id }) => id)).toEqual(
+      MEMBERS.map(([id]) => id),
+    );
+    expect(content.quotes.map(({ id }) => id)).toEqual(
+      QUOTES.map(([id]) => id),
+    );
+    expect(content.timeline.map(({ id }) => id)).toEqual(
+      TIMELINE.map(([id]) => id),
+    );
+    expect(content.stats.matches).toBe(649);
   });
 });
 

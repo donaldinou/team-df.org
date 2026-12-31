@@ -1,5 +1,6 @@
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../config/site.ts';
 import { getDictionary } from '../i18n/index.ts';
+import type { SiteContent } from './content.ts';
 import { PAGES } from './pages.ts';
 import { pageUrl } from './routes.ts';
 
@@ -35,7 +36,7 @@ export function buildLlmsTxt(): string {
 }
 
 /** llms-full.txt: the same structure with the text of every page inline. */
-export function buildLlmsFullTxt(): string {
+export function buildLlmsFullTxt(content: SiteContent): string {
   const lines = header();
   for (const locale of LOCALES) {
     const dictionary = getDictionary(locale);
@@ -48,7 +49,7 @@ export function buildLlmsFullTxt(): string {
         '',
         page.description(dictionary),
         '',
-        page.body(dictionary),
+        page.body({ locale, dictionary, content }),
         '',
       );
     }

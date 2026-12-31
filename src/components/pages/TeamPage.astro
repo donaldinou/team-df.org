@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import type { Locale } from '../../../config/site.ts';
+import { loadSiteContent } from '../../content/loadContent.ts';
 import { getDictionary } from '../../i18n/index.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
@@ -20,8 +20,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDictionary(locale);
 const title = `${t.team.title} | ${t.site.name}`;
-const entries = await getCollection('members');
-const groups = groupMembers(entries.map(({ id, data }) => ({ id, ...data })));
+const groups = groupMembers((await loadSiteContent()).members);
 const teamUrl = pageUrl('team', locale);
 const jsonLd = [
   organizationJsonLd(),
