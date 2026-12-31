@@ -62,7 +62,13 @@ const summary = statsSummary(stats, locale);
           <span class="stats-label">{t.winRate}</span>
         </div>
       </div>
-      <svg class="stats-gauge" viewBox="0 0 100 6" preserveAspectRatio="none">
+      {/* The scroll reveal fades its element in: it sits on this drawing and never
+          on text, because a half transparent paragraph fails the contrast audit. */}
+      <svg
+        class="stats-gauge scroll-reveal"
+        viewBox="0 0 100 6"
+        preserveAspectRatio="none"
+      >
         <rect class="gauge-win" x="0" y="0" width={segments.wins} height="6" />
         <rect
           class="gauge-loss"
