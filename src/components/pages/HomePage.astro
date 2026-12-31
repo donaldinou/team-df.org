@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import { DISCORD_URL, type Locale } from '../../../config/site.ts';
+import { getDictionary } from '../../i18n/index.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  breadcrumbListJsonLd,
+  organizationJsonLd,
+  webPageJsonLd,
+  webSiteJsonLd,
+} from '../../lib/jsonld.ts';
+import { pagePath, pageUrl } from '../../lib/routes.ts';
+import Mascot from '../Mascot.astro';
+import QuotesCarousel from '../QuotesCarousel.astro';
+import StatsBlock from '../StatsBlock.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+// DRAFT(C-05): the three ducks of the hero are the founders, because the origin
+// story names exactly these three (Flagada_Jones, Donald_Duck, Gontran_Bonheur).
+const FOUNDERS = ['donald-duck', 'gontran-bonheur', 'flagada-jones'] as const;
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const title = t.home.documentTitle;
+
+const members = await getCollection('members');
+const founders = FOUNDERS.map((id) => {
+  const member = members.find((entry) => entry.id === id);
+  if (member === undefined) throw new Error(`Unknown founder "${id}"`);
+  return {
+    id,
+    title: `${member.data.pseudo}, ${member.data.rank.fr}`,
+    desc: member.data.alt[locale],
+  };
+});
+const quotes = (await getCollection('quotes'))
+  .map(({ id, data }) => ({ id, ...data }))
+  .sort((a, b) => (a.id < b.id ? -1 : 1));
+const [stats] = await getCollection('stats');
+if (stats === undefined) throw new Error('No statistics in the content');
+
+const jsonLd = [
+  organizationJsonLd(),
+  webSiteJsonLd(locale),
+  webPageJsonLd({
+    path: pagePath('home', locale),
+    locale,
+    name: title,
+    description: t.site.description,
+  }),
+  breadcrumbListJsonLd([{ name: t.nav.home, url: pageUrl('home', locale) }]),
+];
+const buttonClass =
+  'touch-target font-display inline-flex items-center rounded-md border-2 px-5 text-lg no-underline';
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={t.site.description}
+  page="home"
+  jsonLd={jsonLd}
+>
+  <section class="bg-surface-alt rounded-3xl px-4 py-8 text-center sm:px-10 sm:py-12">
+    <h1 class="mx-auto max-w-3xl text-3xl text-balance sm:text-5xl">
+      {t.site.slogan}
+    </h1>
+    <div class="mx-auto mt-8 grid max-w-md grid-cols-3 gap-3">
+      {founders.map((founder) => (
+        <Mascot
+          id={founder.id}
+          locale={locale}
+          title={founder.title}
+          desc={founder.desc}
+        />
+      ))}
+    </div>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href={pagePath('team', locale)}
+        class:list={[
+          buttonClass,
+          'bg-accent text-accent-fg border-btn-border hover:bg-accent-hover',
+        ]}
+      >
+        {t.home.teamCta}
+      </a>
+      <a
+        href={pagePath('history', locale)}
+        class:list={[
+          buttonClass,
+          'border-control-border bg-surface-raised text-fg',
+        ]}
+      >
+        {t.home.historyCta}
+      </a>
+    </div>
+  </section>
+  <section aria-labelledby="about-title" class="scroll-reveal mt-16">
+    <h2 id="about-title" class="text-3xl">
+      {t.home.aboutTitle}
+    </h2>
+    {t.home.about.map((paragraph) => (
+      <p class="mt-4 max-w-prose text-lg">{paragraph}</p>
+    ))}
+    <p class="mt-4 max-w-prose text-lg">
+      {t.home.discordText}
+      <a href={DISCORD_URL} rel="noopener noreferrer">
+        {t.home.discordLink}
+      </a>
+    </p>
+  </section>
+  <QuotesCarousel locale={locale} quotes={quotes} />
+  <StatsBlock locale={locale} stats={stats.data} />
+</BaseLayout>

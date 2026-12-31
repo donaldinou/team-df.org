@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LOCALES, SITE_URL } from '../../config/site.ts';
+import { getDictionary } from '../i18n/index.ts';
 import { buildLlmsFullTxt, buildLlmsTxt } from './llms.ts';
 import { PAGES } from './pages.ts';
 
@@ -43,9 +44,9 @@ describe('buildLlmsFullTxt', () => {
 
   it('inlines the text of each page with its URL', () => {
     expect(txt).toContain('### Accueil');
-    expect(txt).toContain('Site en construction.');
+    expect(txt).toContain(getDictionary('fr').home.about[0]);
     expect(txt).toContain('### Home');
-    expect(txt).toContain('Site under construction.');
+    expect(txt).toContain(getDictionary('en').home.about[0]);
     expect(txt).toContain(`${SITE_URL}/en/`);
   });
 });

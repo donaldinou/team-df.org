@@ -1,0 +1,88 @@
+---
+import type { Locale } from '../../config/site.ts';
+import { getDictionary, interpolate } from '../i18n/index.ts';
+import { formatDate } from '../lib/dates.ts';
+import { formatPercent, gaugeSegments, winRate } from '../lib/stats.ts';
+
+interface Props {
+  locale: Locale;
+  stats: {
+    matches: number;
+    wins: number;
+    losses: number;
+    draws: number;
+    /** ISO day on which the statistics stopped. */
+    asOf: string;
+  };
+}
+
+const { locale, stats } = Astro.props;
+const t = getDictionary(locale).home.stats;
+const date = formatDate(stats.asOf, locale, 'day');
+const rate = formatPercent(winRate(stats), locale);
+const segments = gaugeSegments(stats);
+const figures = [
+  { key: 'wins', value: stats.wins, label: t.wins, className: 'stats-win' },
+  {
+    key: 'losses',
+    value: stats.losses,
+    label: t.losses,
+    className: 'stats-loss',
+  },
+  { key: 'draws', value: stats.draws, label: t.draws, className: 'stats-draw' },
+] as const;
+const summary = interpolate(t.summary, {
+  matches: stats.matches,
+  wins: stats.wins,
+  losses: stats.losses,
+  draws: stats.draws,
+  rate,
+  date,
+});
+---
+
+<section aria-labelledby="stats-title" class="mt-16">
+  <h2 id="stats-title" class="text-3xl">
+    {t.title}
+  </h2>
+  <div class="stats mt-6">
+    {/* The figures are for the eyes: the full sentence below is what assistive technology reads. */}
+    <div aria-hidden="true">
+      <div class="stats-figures">
+        <div>
+          <span class="stats-value">{stats.matches}</span>
+          <span class="stats-label">{t.matches}</span>
+        </div>
+        {figures.map(({ key, value, label, className }) => (
+          <div class={className} data-stat={key}>
+            <span class="stats-value">{value}</span>
+            <span class="stats-label">{label}</span>
+          </div>
+        ))}
+        <div>
+          <span class="stats-value">{rate}</span>
+          <span class="stats-label">{t.winRate}</span>
+        </div>
+      </div>
+      <svg class="stats-gauge" viewBox="0 0 100 6" preserveAspectRatio="none">
+        <rect class="gauge-win" x="0" y="0" width={segments.wins} height="6" />
+        <rect
+          class="gauge-loss"
+          x={segments.wins}
+          y="0"
+          width={segments.losses}
+          height="6"
+        />
+        <rect
+          class="gauge-draw"
+          x={segments.wins + segments.losses}
+          y="0"
+          width={segments.draws}
+          height="6"
+        />
+      </svg>
+      <p class="text-fg-muted mt-3 text-sm">{interpolate(t.asOf, { date })}</p>
+    </div>
+    <p class="sr-only">{summary}</p>
+  </div>
+</section>

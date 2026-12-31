@@ -1,10 +1,12 @@
-// PROVISIONAL: every string below is a placeholder until the content phase.
+// Texts marked DRAFT(<id>) are drafts that await the owner's validation.
 import type { Dictionary } from './fr.ts';
 
 export const en: Dictionary = {
   site: {
     name: 'Team [*DF*]',
-    description: 'Website of Team [*DF*], under construction.',
+    // DRAFT(T-11): description of the site, used by the home page and llms.txt.
+    description:
+      'Website of Team [*DF*] (Duck Family), a group of friends hooked on Counter-Strike 1.6: the members, cult quotes, stats and the history of the team.',
     // Decided by the owner (content brief). The Open Graph image repeats it.
     slogan:
       "The [*DF*] don't step on toes, they step on necks. (Tin din din !!!)",
@@ -39,9 +41,42 @@ export const en: Dictionary = {
   footer: {
     line: '© {year} {name}',
   },
+  // DRAFT(T-01), DRAFT(T-02), DRAFT(T-03), DRAFT(T-04), DRAFT(T-11), DRAFT(T-13):
+  // presentation, labels, quote block, stats block, accessible names.
   home: {
     title: 'Home',
-    underConstruction: 'Site under construction.',
+    // Decided by the owner: the title of the home page in both languages.
+    documentTitle: 'Team [*DF*] - Duck Family',
+    teamCta: 'Meet the team',
+    historyCta: 'Read the history',
+    aboutTitle: 'Who are the [*DF*]?',
+    about: [
+      'Team [*DF*] is a bunch of geeks hooked on Counter-Strike 1.6 who started a team, with a single rule to get in: find a duck nickname.',
+      'After LANs, matches and plenty of frags, the team has been on hold since 2009. It remains, and will remain, a group of friends.',
+    ],
+    discordText: 'The Discord server is mostly for reunions.',
+    discordLink: 'Join the Discord',
+    quotes: {
+      title: 'Cult quotes',
+      latest: 'Last cult quote',
+      slide: '{n} of {total}',
+      previous: 'Previous quote',
+      next: 'Next quote',
+      goTo: 'Go to quote {n}',
+      pause: 'Pause the automatic rotation',
+      play: 'Resume the automatic rotation',
+    },
+    stats: {
+      title: 'Latest stats',
+      asOf: 'Stats stopped on {date}.',
+      matches: 'matches',
+      wins: 'wins',
+      losses: 'losses',
+      draws: 'draws',
+      winRate: 'win rate',
+      summary:
+        '{matches} matches: {wins} wins, {losses} losses and {draws} draws, a win rate of {rate}. Stats stopped on {date}.',
+    },
   },
   // DRAFT(T-05), DRAFT(T-11): intro, category names, title and description.
   team: {

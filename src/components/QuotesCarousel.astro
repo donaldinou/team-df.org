@@ -1,0 +1,134 @@
+---
+import type { Locale } from '../../config/site.ts';
+import { getDictionary, interpolate } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  /** In reading order: the first one is the last cult quote. */
+  quotes: readonly {
+    id: string;
+    text: { fr: string; en: string };
+    author: string;
+  }[];
+}
+
+const { locale, quotes } = Astro.props;
+const t = getDictionary(locale).home.quotes;
+const total = quotes.length;
+---
+
+<section
+  aria-labelledby="quotes-title"
+  aria-roledescription="carousel"
+  class="mt-16"
+  data-quotes
+>
+  <h2 id="quotes-title" class="text-3xl">
+    {t.title}
+  </h2>
+  <div class="quotes-track mt-6" data-quotes-track>
+    {quotes.map((quote, index) => (
+      <div
+        role="group"
+        aria-roledescription="slide"
+        aria-label={interpolate(t.slide, { n: index + 1, total })}
+        class="quote-card"
+      >
+        {index === 0 && <p class="quote-latest">{t.latest}</p>}
+        <figure class="m-0">
+          <blockquote class="m-0">
+            {/* The original is French: it stays verbatim and keeps lang="fr" on the English pages. */}
+            <p lang="fr" class="quote-text">
+              {quote.text.fr}
+            </p>
+            {locale === 'en' && (
+              <p class="quote-translation">{quote.text.en}</p>
+            )}
+          </blockquote>
+          <figcaption class="quote-author">{quote.author}</figcaption>
+        </figure>
+      </div>
+    ))}
+  </div>
+  {/* Slider controls: hidden until the script that drives them has run. */}
+  <div
+    class="mt-4 flex flex-wrap items-center gap-3"
+    data-reveal
+    data-quotes-controls
+  >
+    <button
+      type="button"
+      data-quotes-previous
+      aria-label={t.previous}
+      class="border-control-border bg-surface-raised text-fg rounded-md border px-3"
+    >
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M10 3 5 8l5 5" />
+      </svg>
+    </button>
+    <ul class="flex list-none items-center gap-1" data-quotes-dots>
+      {quotes.map((_quote, index) => (
+        <li>
+          <button
+            type="button"
+            data-quotes-dot
+            aria-label={interpolate(t.goTo, { n: index + 1 })}
+            aria-current={index === 0 ? 'true' : undefined}
+            class="border-control-border text-fg aria-[current=true]:bg-accent aria-[current=true]:text-accent-fg rounded-md border px-3"
+          >
+            {index + 1}
+          </button>
+        </li>
+      ))}
+    </ul>
+    <button
+      type="button"
+      data-quotes-next
+      aria-label={t.next}
+      class="border-control-border bg-surface-raised text-fg rounded-md border px-3"
+    >
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 3 5 5-5 5" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      data-quotes-pause
+      data-pause-label={t.pause}
+      data-play-label={t.play}
+      aria-label={t.pause}
+      aria-pressed="false"
+      class="border-control-border bg-surface-raised text-fg rounded-md border px-3"
+    >
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="currentColor"
+      >
+        <path d="M4 3h3v10H4zM9 3h3v10H9z" />
+      </svg>
+    </button>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+/*
+ * Stats block of the home page. The figures are plain text (readable without
+ * JavaScript); the gauge is an inline SVG whose geometry sits in attributes
+ * and whose colours come from here.
+ */
+.stats {
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background-color: var(--color-surface-raised);
+}
+
+.stats-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+
+.stats-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.stats-label {
+  color: var(--color-fg-muted);
+}
+
+.stats-win .stats-value {
+  color: var(--color-win);
+}
+
+.stats-loss .stats-value {
+  color: var(--color-loss);
+}
+
+.stats-draw .stats-value {
+  color: var(--color-draw);
+}
+
+.stats-gauge {
+  display: block;
+  inline-size: 100%;
+  block-size: 0.875rem;
+  margin-block-start: 1.25rem;
+  border-radius: 999px;
+}
+
+.stats-gauge rect {
+  stroke: var(--color-surface-raised);
+  stroke-width: 0.5;
+}
+
+.gauge-win {
+  fill: var(--color-win);
+}
+
+.gauge-loss {
+  fill: var(--color-loss);
+}
+
+.gauge-draw {
+  fill: var(--color-draw);
+}

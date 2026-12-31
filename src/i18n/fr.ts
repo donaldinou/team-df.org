@@ -1,11 +1,13 @@
-// PROVISIONAL: every string below is a placeholder until the content phase.
 // French is the source of truth: the `Dictionary` type is derived from it and
 // `en.ts` must satisfy that type (a missing or extra key is a compile error).
 // `{name}` style placeholders are filled in by `interpolate()`.
+// Texts marked DRAFT(<id>) are drafts that await the owner's validation.
 export const fr = {
   site: {
     name: 'Team [*DF*]',
-    description: 'Site de la team [*DF*], en construction.',
+    // DRAFT(T-11): description of the site, used by the home page and llms.txt.
+    description:
+      'Site de la team [*DF*] (Duck Family), une bande de copains accros à Counter-Strike 1.6 : les membres, les phrases cultes, les stats et l’histoire de la team.',
     // Verbatim from the owner (content brief). The Open Graph image repeats it.
     slogan:
       "Les [*DF*] mettent les pieds où ils veulent... Et c'est souvent dans la gueule! (Tin din din !!!)",
@@ -40,9 +42,42 @@ export const fr = {
   footer: {
     line: '© {year} {name}',
   },
+  // DRAFT(T-01), DRAFT(T-02), DRAFT(T-03), DRAFT(T-04), DRAFT(T-11), DRAFT(T-13):
+  // presentation, labels, quote block, stats block, accessible names.
   home: {
     title: 'Accueil',
-    underConstruction: 'Site en construction.',
+    // Decided by the owner: the title of the home page in both languages.
+    documentTitle: 'Team [*DF*] - Duck Family',
+    teamCta: 'Rencontrer la team',
+    historyCta: 'Lire l’histoire',
+    aboutTitle: 'Qui sont les [*DF*] ?',
+    about: [
+      'La team [*DF*], c’est une bande de geeks accros à Counter-Strike 1.6 qui ont monté une team, avec une seule règle pour y entrer : trouver un blaze de canard.',
+      'Après des LAN, des matches et beaucoup de frags, la team est en pause depuis 2009. Elle reste, et restera, un groupe d’amis.',
+    ],
+    discordText: 'Le serveur Discord sert surtout aux retrouvailles.',
+    discordLink: 'Rejoindre le Discord',
+    quotes: {
+      title: 'Phrases cultes',
+      latest: 'Dernière phrase culte',
+      slide: '{n} sur {total}',
+      previous: 'Citation précédente',
+      next: 'Citation suivante',
+      goTo: 'Aller à la citation {n}',
+      pause: 'Mettre en pause le défilement automatique',
+      play: 'Relancer le défilement automatique',
+    },
+    stats: {
+      title: 'Dernières stats',
+      asOf: 'Stats arrêtées le {date}.',
+      matches: 'matches',
+      wins: 'victoires',
+      losses: 'défaites',
+      draws: 'nuls',
+      winRate: 'de victoires',
+      summary:
+        '{matches} matches : {wins} victoires, {losses} défaites et {draws} nuls, soit {rate} de victoires. Stats arrêtées le {date}.',
+    },
   },
   // DRAFT(T-05), DRAFT(T-11): intro, English category names, title and description.
   team: {

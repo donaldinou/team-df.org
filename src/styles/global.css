@@ -5,4 +5,6 @@
 @import './mascot.css' layer(components);
 @import './mascot.generated.css' layer(components);
 @import './timeline.css' layer(components);
+@import './quotes.css' layer(components);
+@import './stats.css' layer(components);
 @import './motion.css';

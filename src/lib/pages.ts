@@ -20,7 +20,7 @@ export const PAGES: readonly PageEntry[] = [
     id: 'home',
     title: (dictionary) => dictionary.home.title,
     description: (dictionary) => dictionary.site.description,
-    body: (dictionary) => dictionary.home.underConstruction,
+    body: (dictionary) => dictionary.home.about.join('\n\n'),
     navLabel: (dictionary) => dictionary.nav.home,
   },
   {
