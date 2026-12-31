@@ -77,9 +77,17 @@
  * Controls that need a script (copy button, slider controls) carry
  * data-reveal: without JavaScript they would be dead buttons, so they are not
  * shown. Outside any layer on purpose: a utility such as `flex` on the control
- * would otherwise win over this rule. The script that reveals them is added
- * with the behaviours.
+ * would otherwise win over this rule.
+ *
+ * With JavaScript, theme-init.js sets data-js before the first paint, so the
+ * control takes its room at once; it stays invisible (and out of the
+ * accessibility tree and the tab order) until its script sets data-ready.
+ * Revealing it therefore never moves the content below (CLS).
  */
 html:not([data-js]) [data-reveal] {
   display: none;
+}
+
+html[data-js] [data-reveal]:not([data-ready]) {
+  visibility: hidden;
 }

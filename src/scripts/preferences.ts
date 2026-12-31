@@ -1,5 +1,7 @@
-// Client module: binds the theme and motion toggles. The controls ship with the
-// `hidden` attribute so visitors without JavaScript never see dead buttons.
+// Client module: binds the theme and motion toggles. The controls carry
+// `data-reveal`: without JavaScript they are not displayed (no dead buttons), and
+// once theme-init.js has set `data-js` their room is reserved but they stay
+// invisible until this module sets `data-ready` on them (no layout shift).
 import {
   parseTheme,
   readPreferences,
@@ -58,7 +60,7 @@ function syncMotion(): void {
 }
 
 for (const group of themeGroups) {
-  group.hidden = false;
+  group.dataset.ready = '';
   group.addEventListener('click', (event) => {
     const button = (event.target as Element).closest<HTMLButtonElement>(
       '[data-theme-value]',
@@ -72,7 +74,7 @@ for (const group of themeGroups) {
 }
 
 for (const button of motionButtons) {
-  button.hidden = false;
+  button.dataset.ready = '';
   button.addEventListener('click', () => {
     state.motion = state.motion === 'off' ? 'on' : 'off';
     applyMotion(state.motion);

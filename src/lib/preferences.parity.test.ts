@@ -33,19 +33,22 @@ describe('public/theme-init.js', () => {
 
   it('applies a saved theme and motion choice', () => {
     expect(run({ [THEME_KEY]: 'dark', [MOTION_KEY]: 'off' })).toEqual({
+      js: '',
       theme: 'dark',
       motion: 'off',
     });
-    expect(run({ [THEME_KEY]: 'light' })).toEqual({ theme: 'light' });
+    expect(run({ [THEME_KEY]: 'light' })).toEqual({ js: '', theme: 'light' });
   });
 
   it('leaves data-theme unset for auto, unknown values and no value', () => {
-    expect(run({ [THEME_KEY]: 'auto' })).toEqual({});
-    expect(run({ [THEME_KEY]: 'neon', [MOTION_KEY]: 'on' })).toEqual({});
-    expect(run({})).toEqual({});
+    expect(run({ [THEME_KEY]: 'auto' })).toEqual({ js: '' });
+    expect(run({ [THEME_KEY]: 'neon', [MOTION_KEY]: 'on' })).toEqual({
+      js: '',
+    });
+    expect(run({})).toEqual({ js: '' });
   });
 
-  it('does not throw when the storage is blocked', () => {
-    expect(run('throws')).toEqual({});
+  it('marks the page as script-enabled even when the storage is blocked', () => {
+    expect(run('throws')).toEqual({ js: '' });
   });
 });

@@ -28,6 +28,11 @@ async function tabSequence(page: Page, count: number): Promise<string[]> {
   return keys;
 }
 
+/** Height in CSS pixels of the site header. */
+const headerHeight = (page: Page): Promise<number> =>
+  page
+    .locator('body > header')
+    .evaluate((element) => element.getBoundingClientRect().height);
 /** Number of CSS animations running on the demo element of the home page. */
 const runningAnimations = (page: Page): Promise<number> =>
   page
@@ -114,6 +119,26 @@ test.describe('theme', () => {
       'aria-pressed',
       'true',
     );
+  });
+});
+
+test.describe('layout shift', () => {
+  test('the header keeps its height when the script reveals the toggles', async ({
+    page,
+  }) => {
+    // Without the module script only theme-init.js runs: data-js is set, the
+    // toggles take their room but stay invisible.
+    await page.route('**/_astro/*.js', (route) => route.abort());
+    await page.goto('/');
+    await expect(html(page)).toHaveAttribute('data-js', '');
+    await expect(page.locator('[data-theme-toggle]')).toBeHidden();
+    await expect(motionButton(page)).toBeHidden();
+    const reserved = await headerHeight(page);
+    await page.unroute('**/_astro/*.js');
+    await page.reload();
+    await expect(page.locator('[data-theme-toggle]')).toBeVisible();
+    await expect(motionButton(page)).toBeVisible();
+    expect(await headerHeight(page)).toBe(reserved);
   });
 });
 
