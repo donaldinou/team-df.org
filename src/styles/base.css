@@ -91,3 +91,11 @@ html:not([data-js]) [data-reveal] {
 html[data-js] [data-reveal]:not([data-ready]) {
   visibility: hidden;
 }
+
+/*
+ * The live region of the copy button is empty until a message comes: with
+ * JavaScript its line is reserved, so the message does not push the page.
+ */
+html[data-js] [data-copy-status] {
+  min-block-size: 1.5rem;
+}
