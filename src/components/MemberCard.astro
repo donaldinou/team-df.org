@@ -1,0 +1,40 @@
+---
+import type { Locale } from '../../config/site.ts';
+import Mascot from './Mascot.astro';
+
+interface Props {
+  locale: Locale;
+  member: {
+    /** Slug of the pseudo: anchor of the card and name of the illustration. */
+    id: string;
+    pseudo: string;
+    rank: { fr: string; en: string };
+    /** Description of the illustration. */
+    alt: { fr: string; en: string };
+    /** DRAFT(C-14): no placeholder text when a member has no biography yet. */
+    bio?: { fr: string; en: string } | undefined;
+  };
+}
+
+const { locale, member } = Astro.props;
+---
+
+<article
+  id={member.id}
+  class="border-border bg-surface-raised scroll-mt-6 rounded-2xl border p-4"
+>
+  <div class="bg-surface-alt mx-auto w-40 rounded-xl p-3">
+    <Mascot
+      id={member.id}
+      locale={locale}
+      title={`${member.pseudo}, ${member.rank.fr}`}
+      desc={member.alt[locale]}
+    />
+  </div>
+  <h3 class="mt-4 text-xl">{member.pseudo}</h3>
+  {/* The rank is a French pun, kept verbatim in both languages. */}
+  <p lang="fr" class="text-fg-muted">
+    {member.rank.fr}
+  </p>
+  {member.bio !== undefined && <p class="mt-3">{member.bio[locale]}</p>}
+</article>

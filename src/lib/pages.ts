@@ -23,4 +23,11 @@ export const PAGES: readonly PageEntry[] = [
     body: (dictionary) => dictionary.home.underConstruction,
     navLabel: (dictionary) => dictionary.nav.home,
   },
+  {
+    id: 'team',
+    title: (dictionary) => dictionary.team.title,
+    description: (dictionary) => dictionary.team.description,
+    body: (dictionary) => dictionary.team.intro,
+    navLabel: (dictionary) => dictionary.nav.team,
+  },
 ];

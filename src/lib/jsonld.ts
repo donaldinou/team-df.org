@@ -1,5 +1,6 @@
 import type {
   BreadcrumbList,
+  CollectionPage,
   Organization,
   WebPage,
   WebSite,
@@ -65,6 +66,46 @@ export function webPageJsonLd(options: {
     url: canonicalUrl(path, locale),
     inLanguage: LOCALE_TAGS[locale],
     isPartOf: { '@id': websiteId(locale) },
+  };
+}
+
+export interface CollectionItem {
+  name: string;
+  /** Absolute URL of the item (a fragment of the page for a card). */
+  url: string;
+}
+
+/**
+ * DRAFT(C-08): a page that lists things, here the pseudonyms of the Team page.
+ * Each item is a name and a URL: there is no `Person` markup on purpose, the
+ * members are known by their pseudonym only.
+ */
+export function collectionPageJsonLd(options: {
+  path: string;
+  locale: Locale;
+  name: string;
+  description?: string;
+  items: readonly CollectionItem[];
+}): WithContext<CollectionPage> {
+  const { path, locale, name, description, items } = options;
+  return {
+    '@context': CONTEXT,
+    '@type': 'CollectionPage',
+    name,
+    ...(description === undefined ? {} : { description }),
+    url: canonicalUrl(path, locale),
+    inLanguage: LOCALE_TAGS[locale],
+    isPartOf: { '@id': websiteId(locale) },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        url: item.url,
+      })),
+    },
   };
 }
 

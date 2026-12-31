@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { SITE_URL } from '../../config/site.ts';
+import { LOCALES, SITE_URL } from '../../config/site.ts';
 import { buildLlmsFullTxt, buildLlmsTxt } from './llms.ts';
+import { PAGES } from './pages.ts';
 
 describe('buildLlmsTxt', () => {
   const txt = buildLlmsTxt();
@@ -26,7 +27,7 @@ describe('buildLlmsTxt', () => {
     const links = [...txt.matchAll(/^- \[[^\]]+\]\(([^)]+)\)/gm)].map(
       (match) => match[1],
     );
-    expect(links).toHaveLength(2);
+    expect(links).toHaveLength(PAGES.length * LOCALES.length);
     for (const link of links) expect(link).toMatch(/^https:\/\//);
   });
 });

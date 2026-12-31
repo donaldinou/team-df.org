@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   breadcrumbListJsonLd,
+  collectionPageJsonLd,
   organizationJsonLd,
   serializeJsonLd,
   webPageJsonLd,
@@ -55,6 +56,71 @@ describe('webPageJsonLd', () => {
   it('leaves the description out when there is none', () => {
     const page = webPageJsonLd({ path: '/', locale: 'fr', name: 'Accueil' });
     expect('description' in page).toBe(false);
+  });
+});
+
+describe('collectionPageJsonLd', () => {
+  const items = [
+    {
+      name: 'Donald_Duck',
+      url: 'https://www.team-df.org/en/team/#donald-duck',
+    },
+    { name: 'Kiwi', url: 'https://www.team-df.org/en/team/#kiwi' },
+  ];
+
+  it('describes a page that holds a numbered list of named items', () => {
+    expect(
+      collectionPageJsonLd({
+        path: '/en/team/',
+        locale: 'en',
+        name: 'The team',
+        description: 'All the ducks',
+        items,
+      }),
+    ).toMatchObject({
+      '@type': 'CollectionPage',
+      name: 'The team',
+      description: 'All the ducks',
+      url: 'https://www.team-df.org/en/team/',
+      inLanguage: 'en-US',
+      isPartOf: { '@id': 'https://www.team-df.org/en/#website' },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: 2,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Donald_Duck',
+            url: items[0]?.url,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Kiwi',
+            url: items[1]?.url,
+          },
+        ],
+      },
+    });
+  });
+
+  it('never marks a member up as a Person', () => {
+    const json = serializeJsonLd(
+      collectionPageJsonLd({ path: '/team/', locale: 'fr', name: 'x', items }),
+    );
+    expect(json).not.toContain('Person');
+  });
+
+  it('leaves the description out when there is none', () => {
+    const page = collectionPageJsonLd({
+      path: '/team/',
+      locale: 'fr',
+      name: 'x',
+      items: [],
+    });
+    expect('description' in page).toBe(false);
+    expect(page.mainEntity).toMatchObject({ numberOfItems: 0 });
   });
 });
 

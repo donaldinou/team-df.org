@@ -1,5 +1,6 @@
 ---
-import { PAGE_SLUGS } from '../../config/site.ts';
+import { PAGE_SLUGS, type PageId } from '../../config/site.ts';
+import PageSwitch from '../components/pages/PageSwitch.astro';
 import { PAGES } from '../lib/pages.ts';
 
 // Every page of the registry but the home page (src/pages/index.astro), in
@@ -10,4 +11,11 @@ export function getStaticPaths() {
     props: { id },
   }));
 }
+interface Props {
+  id: PageId;
+}
+
+const { id } = Astro.props;
 ---
+
+<PageSwitch id={id} locale="fr" />

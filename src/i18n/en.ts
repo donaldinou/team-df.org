@@ -15,6 +15,7 @@ export const en: Dictionary = {
   nav: {
     label: 'Main navigation',
     home: 'Home',
+    team: 'Team',
   },
   skipLink: 'Skip to content',
   language: {
@@ -40,6 +41,21 @@ export const en: Dictionary = {
   home: {
     title: 'Home',
     underConstruction: 'Site under construction.',
+  },
+  // DRAFT(T-05), DRAFT(T-11): intro, category names, title and description.
+  team: {
+    title: 'The team',
+    description:
+      'All the ducks of Team [*DF*], sorted by category with their rank: the old-timers, the fugitives and the fans.',
+    intro:
+      'The [*DF*] are first and foremost a bunch of friends. Here are all the ducks of the team, sorted by category, each with their rank.',
+    rankNote:
+      'The ranks are deliberate puns in French, so they stay in French.',
+    categories: {
+      'vieilles-branches': 'The old-timers',
+      fugitifs: 'The Fugitives',
+      fans: 'The Fans',
+    },
   },
   notFound: {
     title: 'Page not found',

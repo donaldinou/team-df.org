@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '../../../config/site.ts';
+import { getDictionary } from '../../i18n/index.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  breadcrumbListJsonLd,
+  collectionPageJsonLd,
+  organizationJsonLd,
+  webSiteJsonLd,
+} from '../../lib/jsonld.ts';
+import { groupMembers, memberAnchor } from '../../lib/members.ts';
+import { pagePath, pageUrl } from '../../lib/routes.ts';
+import MemberCard from '../MemberCard.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const title = `${t.team.title} | ${t.site.name}`;
+const entries = await getCollection('members');
+const groups = groupMembers(entries.map(({ id, data }) => ({ id, ...data })));
+const teamUrl = pageUrl('team', locale);
+const jsonLd = [
+  organizationJsonLd(),
+  webSiteJsonLd(locale),
+  collectionPageJsonLd({
+    path: pagePath('team', locale),
+    locale,
+    name: title,
+    description: t.team.description,
+    items: groups.flatMap(({ members }) =>
+      members.map(({ id, pseudo }) => ({
+        name: pseudo,
+        url: `${teamUrl}${memberAnchor(id)}`,
+      })),
+    ),
+  }),
+  breadcrumbListJsonLd([
+    { name: t.nav.home, url: pageUrl('home', locale) },
+    { name: t.team.title, url: teamUrl },
+  ]),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={t.team.description}
+  page="team"
+  jsonLd={jsonLd}
+>
+  <h1 class="text-4xl">{t.team.title}</h1>
+  <p class="mt-4 max-w-prose text-lg">{t.team.intro}</p>
+  <p class="text-fg-muted mt-2 max-w-prose">{t.team.rankNote}</p>
+  {groups.map(({ category, members }) => (
+    <section aria-labelledby={`category-${category}`} class="mt-12">
+      <h2 id={`category-${category}`} class="text-3xl">
+        {t.team.categories[category]}
+      </h2>
+      <ul class="mt-6 grid list-none gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {members.map((member) => (
+          <li>
+            <MemberCard locale={locale} member={member} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>

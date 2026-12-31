@@ -16,6 +16,7 @@ export const fr = {
   nav: {
     label: 'Navigation principale',
     home: 'Accueil',
+    team: 'Team',
   },
   skipLink: 'Aller au contenu',
   language: {
@@ -41,6 +42,20 @@ export const fr = {
   home: {
     title: 'Accueil',
     underConstruction: 'Site en construction.',
+  },
+  // DRAFT(T-05), DRAFT(T-11): intro, English category names, title and description.
+  team: {
+    title: 'La team',
+    description:
+      'Tous les canards de la team [*DF*], rangés par catégorie avec leur rang : les vieilles branches, les fugitifs et les fans.',
+    intro:
+      'Les [*DF*], c’est avant tout une bande de copains. Voici tous les canards de la team, rangés par catégorie, chacun avec son rang.',
+    rankNote: 'Les rangs sont des jeux de mots voulus.',
+    categories: {
+      'vieilles-branches': 'Les vieilles branches',
+      fugitifs: 'Les Fugitifs',
+      fans: 'Les Fans',
+    },
   },
   notFound: {
     title: 'Page introuvable',
