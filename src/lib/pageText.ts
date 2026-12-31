@@ -1,11 +1,12 @@
 // The text of each page as Markdown, for llms-full.txt: what a reader finds on
-// the page, from the dictionary and the content. The joined contact address is
-// never part of it, only its obfuscated spelling.
+// the page, from the dictionary and the content. The contact address is never
+// part of it, joined or obfuscated: a machine reads "[at]" and "[dot]" as easily
+// as "@", so the contact section only points to the legal notice.
 import { DISCORD_URL, HOSTING, type Locale } from '../../config/site.ts';
 import { interpolate, type Dictionary } from '../i18n/index.ts';
-import { obfuscateAddress } from './contact.ts';
 import type { SiteContent } from './content.ts';
 import { groupMembers } from './members.ts';
+import { pageUrl } from './routes.ts';
 import { statsSummary } from './stats.ts';
 import { timelineLabel } from './timeline.ts';
 
@@ -89,11 +90,7 @@ export function legalText({ locale, dictionary }: PageContext): string {
         address: HOSTING.address,
       }),
     ),
-    section(
-      legal.contactTitle,
-      interpolate(legal.contact, { at: legal.at, dot: legal.dot }),
-      obfuscateAddress(locale),
-    ),
+    section(legal.contactTitle, pageUrl('legal', locale)),
     section(legal.dataTitle, ...legal.data),
     section(legal.trademarksTitle, ...legal.trademarks),
     section(legal.rightsTitle, ...legal.rights),

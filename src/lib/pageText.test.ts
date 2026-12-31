@@ -11,6 +11,7 @@ import {
   teamText,
   type PageContext,
 } from './pageText.ts';
+import { pageUrl } from './routes.ts';
 
 const context = (locale: 'fr' | 'en'): PageContext => ({
   locale,
@@ -68,13 +69,17 @@ describe('historyText', () => {
 
 describe('legalText', () => {
   it.each(LOCALES)(
-    'gives the obfuscated address, never the joined one (%s)',
+    'gives no contact address, joined or obfuscated, only the legal notice URL (%s)',
     (locale) => {
       const text = legalText(context(locale));
-      expect(text).toContain(obfuscateAddress(locale));
+      expect(text).toContain(
+        `#### ${getDictionary(locale).legal.contactTitle}`,
+      );
+      expect(text).toContain(pageUrl('legal', locale));
       expect(text).not.toContain(joinAddress());
-      // The sentence that explains the spelling holds a lone @, never an address.
+      expect(text).not.toContain(obfuscateAddress(locale));
       expect(text).not.toMatch(/\S@\S/u);
+      expect(text).not.toMatch(/\[(at|arobase)\]/u);
     },
   );
 
